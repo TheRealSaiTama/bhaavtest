@@ -1,0 +1,6 @@
+# Things the docs don't promise, tried on purpose. Latest model only.
+# undocumented: true lets a line use a tag outside the 12 supported ones.
+suite: probes
+models: [latest]
+lines:
+  - {id: emphasis-tag, track: en, undocumented: true, expect: [happy], stress: "believe", stress_options: ["cannot", "believe", "won"], text: "<happy>I cannot [emphasis]believe[/emphasis] we won this!"}

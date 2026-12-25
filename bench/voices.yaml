@@ -1,0 +1,15 @@
+# Which voice reads each track.
+# v4 is used for both Sarvam's latest TTS model and v4 Flash, so those two are compared on the same voice.
+# v3 has its own voice list, so a v3 clip is never the exact same voice.
+hi:
+  language: hi-IN
+  v4: roopa_hi_companion
+  v3: roopa
+hinglish:
+  language: hi-IN
+  v4: roopa_hi_companion
+  v3: roopa
+en:
+  language: en-IN
+  v4: aparna_en_companion
+  v3: simran

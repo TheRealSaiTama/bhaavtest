@@ -1,0 +1,12 @@
+# The words give nothing away, so a listener can only get the emotion from the voice.
+# The latest model reads every line once per delivery. Flash and v3 have no emotion tags,
+# so they only read the plain version.
+suite: neutral
+deliveries: [plain, happy, sad, angry, fear, confused, whisper]
+lines:
+  - {id: hi-1, track: hi, text: "वो आ गए हैं, बाहर खड़े हैं।"}
+  - {id: hi-2, track: hi, text: "चिट्ठी आज सुबह आ गई, मेज़ पर रखी है।"}
+  - {id: hinglish-1, track: hinglish, text: "उसका message आया है, अभी-अभी read किया।"}
+  - {id: hinglish-2, track: hinglish, text: "Results आ गए हैं, list बाहर लगी है।"}
+  - {id: en-1, track: en, text: "They're here, standing outside."}
+  - {id: en-2, track: en, text: "The letter came this morning, it's on the table."}

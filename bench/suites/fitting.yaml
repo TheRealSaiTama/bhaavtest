@@ -1,0 +1,24 @@
+# The words fit the emotion. This shows each model at its best.
+# Tags are removed before a line goes to Flash or v3.
+suite: fitting
+lines:
+  - {id: hi-happy, track: hi, expect: [happy], text: "<happy>अरे वाह, हम सच में जीत गए!"}
+  - {id: hi-sad, track: hi, expect: [sad], text: "<sad>अब वो कभी लौटकर नहीं आएँगे... घर बहुत सूना लगता है।"}
+  - {id: hi-angry, track: hi, expect: [angry], text: "<angry>कितनी बार कहा है, मेरी चीज़ों को हाथ मत लगाओ!"}
+  - {id: hi-fear, track: hi, expect: [fear], text: "<fear>कोई है घर में... सीढ़ियों पर क़दमों की आवाज़ आ रही है!"}
+  - {id: hi-confused, track: hi, expect: [confused], text: "<confused>रुको... ये यहाँ कैसे आया, इसे तो अलमारी में रखा था?"}
+  - {id: hi-whisper, track: hi, expect: [whisper], text: "<whisper>धीरे बोलो, बच्चा अभी-अभी सोया है।"}
+
+  - {id: hinglish-happy, track: hinglish, expect: [happy], text: "<happy>Guys, मेरा selection हो गया, finally job मिल गई!"}
+  - {id: hinglish-sad, track: hinglish, expect: [sad], text: "<sad>उसने मेरा number ही block कर दिया... इतने साल की दोस्ती थी।"}
+  - {id: hinglish-angry, track: hinglish, expect: [angry], text: "<angry>तीन घंटे हो गए wait करते-करते, और अब कह रहे हो system down है!"}
+  - {id: hinglish-fear, track: hinglish, expect: [fear], text: "<fear>Phone switch off आ रहा है... रात के दो बज गए, वो अभी तक घर नहीं पहुँची!"}
+  - {id: hinglish-confused, track: hinglish, expect: [confused], text: "<confused>Wait... meeting तो Monday को थी ना, फिर सब आज क्यों आए हैं?"}
+  - {id: hinglish-whisper, track: hinglish, expect: [whisper], text: "<whisper>Surprise है, उसको बिल्कुल पता नहीं चलना चाहिए।"}
+
+  - {id: en-happy, track: en, expect: [happy], text: "<happy>Oh my god, we actually did it!"}
+  - {id: en-sad, track: en, expect: [sad], text: "<sad>I still have his number... I know he's never going to pick up."}
+  - {id: en-angry, track: en, expect: [angry], text: "<angry>I told you three times, do not touch my things!"}
+  - {id: en-fear, track: en, expect: [fear], text: "<fear>Somebody's in the house... I can hear them on the stairs!"}
+  - {id: en-confused, track: en, expect: [confused], text: "<confused>Hold on... if you're here, then who's driving the car?"}
+  - {id: en-whisper, track: en, expect: [whisper], text: "<whisper>Keep your voice down, the baby just fell asleep."}

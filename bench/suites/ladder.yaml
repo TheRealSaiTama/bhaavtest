@@ -1,0 +1,26 @@
+# The 5-level slider. Three scenes, each getting harder from level 1 to 5.
+#   1 one clean emotion
+#   2 stress on one word. There is no documented emphasis tag, so a pause sets it up
+#   3 Hinglish, with Hindi in its own script
+#   4 the same words as level 3 in Roman script. Sarvam's docs advise against this,
+#     so it measures what ignoring that advice costs. It is not a bug hunt
+#   5 fast switch: whisper, then angry, then happy with a laugh
+suite: ladder
+lines:
+  - {id: cricket-1, scene: cricket, level: 1, track: hi, expect: [happy], text: "<happy>हम मैच जीत गए, यक़ीन नहीं हो रहा!"}
+  - {id: cricket-2, scene: cricket, level: 2, track: hi, expect: [happy], stress: "हमने", stress_options: ["मैच", "हमने", "जीता"], text: "<happy>ये मैच... हमने जीता है!"}
+  - {id: cricket-3, scene: cricket, level: 3, track: hinglish, expect: [happy, laugh], text: "<happy>Last over में twelve runs चाहिए थे, और हमने chase कर लिया! [LAUGH]"}
+  - {id: cricket-4, scene: cricket, level: 4, track: hinglish, expect: [happy, laugh], text: "<happy>Last over mein twelve runs chahiye the, aur humne chase kar liya! [LAUGH]"}
+  - {id: cricket-5, scene: cricket, level: 5, track: hi, expect: [whisper, angry, happy, laugh], text: "<whisper>सुनो, बस आख़िरी गेंद बची है। <angry>अरे, सामने से हटो, कुछ दिख नहीं रहा! <happy>छक्का! हम जीत गए! [LAUGH]"}
+
+  - {id: latenight-1, scene: latenight, level: 1, track: hi, expect: [fear], text: "<fear>रात के दो बजे कोई घंटी बजा रहा है!"}
+  - {id: latenight-2, scene: latenight, level: 2, track: hi, expect: [fear], stress: "अंदर", stress_options: ["घंटी", "अंदर", "बजी"], text: "<fear>घंटी तो... अंदर से बजी है!"}
+  - {id: latenight-3, scene: latenight, level: 3, track: hinglish, expect: [fear, sigh, plain], text: "<fear>Camera check करो, gate के बाहर कोई खड़ा है!</fear> [SIGH] Relax, delivery वाला है।"}
+  - {id: latenight-4, scene: latenight, level: 4, track: hinglish, expect: [fear, sigh, plain], text: "<fear>Camera check karo, gate ke baahar koi khada hai!</fear> [SIGH] Relax, delivery wala hai."}
+  - {id: latenight-5, scene: latenight, level: 5, track: hi, expect: [whisper, angry, happy, laugh], text: "<whisper>चुप रहो, कोई सीढ़ियाँ चढ़ रहा है। <angry>कौन है वहाँ, सामने आओ! <happy>अरे, तुम हो! डरा ही दिया था। [LAUGH]"}
+
+  - {id: office-1, scene: office, level: 1, track: hi, expect: [angry], text: "<angry>छुट्टी के दिन फिर काम भेज दिया!"}
+  - {id: office-2, scene: office, level: 2, track: hi, expect: [angry], stress: "आज", stress_options: ["काम", "आज", "चाहिए"], text: "<angry>ये काम... आज ही चाहिए उनको!"}
+  - {id: office-3, scene: office, level: 3, track: hinglish, expect: [angry, sigh], text: "<angry>Friday night को mail आया है, Monday तक पूरा project चाहिए! [SIGH]"}
+  - {id: office-4, scene: office, level: 4, track: hinglish, expect: [angry, sigh], text: "<angry>Friday night ko mail aaya hai, Monday tak poora project chahiye! [SIGH]"}
+  - {id: office-5, scene: office, level: 5, track: hi, expect: [whisper, angry, happy, laugh], text: "<whisper>धीरे बोलो, बॉस पीछे खड़े हैं। <angry>किसने कहा कि ये काम मेरा है! <happy>अच्छा, मज़ाक था? [LAUGH] जान ही निकाल दी थी।"}
