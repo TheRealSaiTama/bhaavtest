@@ -2,18 +2,25 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { load } from "@/lib/player";
+import { load, type Loaded } from "@/lib/player";
 import { poster } from "@/lib/poster";
 import { leaving, Roll, type RollVoice } from "@/lib/roll";
+import { renderer } from "@/lib/scene";
+import { BELIEF } from "@/lib/score";
 import { BHAAV, bhaav, bhaavName, toDo, TRACKS, USUAL, type Question, type Reveal, type Track } from "@/lib/types";
 import { useDeck } from "@/lib/useDeck";
 import { PlayIcon, StopIcon } from "./Icon";
 
+import { Kinetic } from "./Kinetic";
+import { Said } from "./Said";
 import { CopyLink, ShareRow } from "./Share";
+import { Voice3D } from "./Voice3D";
 
 interface Answered { question: Question; answer: string; reveal: Reveal }
 
 const useBrowserLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
+/** From disbelief to belief: ink, then paper, then the lamp. */
+const BELIEF_INK = ["#16181a", "#565c5a", "#c3c8c4", "#ffe58a", "#ffd23a"];
 const PEEK = 24; // --peek in globals.css
 const buzz = (ms: number) => { try { navigator.vibrate?.(ms); } catch { /* not every phone allows it */ } };
 
@@ -24,7 +31,7 @@ async function fetchRound(tracks: Track[]): Promise<Question[]> {
   return questions;
 }
 
-/** The whole test: paper, pen, seven inks, and the truth. */
+/** The whole game: paper, one voice you can turn, seven inks, and the truth. */
 export function Machine({ questions, available, speaks, source, sample, title, back, aside }: {
   /** `available` is what the picker offers. Leave it empty when everyone should hear the same round. */
   questions: Question[]; available: Track[]; speaks: Track[]; source: "arena" | "link" | "bot"; sample?: { key: string; delivery: string };
@@ -54,7 +61,8 @@ export function Machine({ questions, available, speaks, source, sample, title, b
 
   const question = round[at];
   const deck = useDeck(question?.clips ?? []);
-  const who = question?.kind === "who";
+  const who = question?.kind === "who", sold = question?.kind === "sold";
+  const [demo, setDemo] = useState<Loaded | undefined>();
   const heard = deck.heard.size;
   const ready = Boolean(question) && heard === question!.clips.length;
   const idle = opened && at === 0 && heard === 0 && answers.length === 0;
@@ -66,6 +74,7 @@ export function Machine({ questions, available, speaks, source, sample, title, b
     const b = box.current!, low = panel.current ?? band.current;
     const below = low === band.current && !heard ? PEEK : low?.offsetHeight ?? 0;
     b.style.setProperty("--low", `${below}px`);
+    b.style.setProperty("--ceil", `${idle ? Math.round(printed.current!.lastElementChild!.getBoundingClientRect().bottom - b.getBoundingClientRect().top) : 64}px`);
     // On a phone, or beside the studio, the first stroke sits under the button instead of behind it.
     const above = idle && (b.clientWidth <= 820 || aside) ? printed.current!.lastElementChild!.getBoundingClientRect().bottom - b.getBoundingClientRect().top : 0;
     return [above, b.clientHeight - below];
@@ -86,7 +95,8 @@ export function Machine({ questions, available, speaks, source, sample, title, b
     const watch = new ResizeObserver(fit);
     watch.observe(box.current!);
     fit();
-    if (sample) load(sample.key).then((c) => r.sample(c.trace, bhaav(sample.delivery).ink), () => {});
+    if (renderer()) { r.quiet = true; if (sample) load(sample.key).then(setDemo, () => {}); }
+    else if (sample) load(sample.key).then((c) => r.sample(c.trace, bhaav(sample.delivery).ink), () => {});
     return () => { watch.disconnect(); r.destroy(); };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -186,14 +196,15 @@ export function Machine({ questions, available, speaks, source, sample, title, b
       if (e.metaKey || e.ctrlKey || e.altKey || on.closest("input, select, textarea") || !now.question) return;
       if (e.key === " " && !on.closest("button, a")) { e.preventDefault(); now.play(0); }
       if (e.key === "Enter" && now.reveal && !on.closest("button, a")) now.next();
-      const n = Number(e.key), choice = now.who ? now.question.clips[n - 1] : BHAAV[n - 1]?.id;
+      const n = Number(e.key), choice = now.who ? now.question.clips[n - 1] : now.question.kind === "sold" ? BELIEF[n - 1] && String(n) : BHAAV[n - 1]?.id;
       if (choice) void now.choose(choice);
     };
     addEventListener("keydown", press);
     return () => removeEventListener("keydown", press);
   }, []);
 
-  const scored = useMemo(() => answers.filter((a) => !a.reveal.check), [answers]);
+  const scored = useMemo(() => answers.filter((a) => !a.reveal.check && a.question.kind !== "sold"), [answers]);
+  const believed = answers.find((a) => a.question.kind === "sold")?.answer;
   const right = scored.filter((a) => a.reveal.correct).length;
 
   // Everyone else on the same voices, leaving out the answers just given.
@@ -237,15 +248,17 @@ export function Machine({ questions, available, speaks, source, sample, title, b
     }
   }
 
-  const ask = who ? "Which one is the human?" : "What do you hear?";
+  const ask = who ? "Which one is the human?" : sold ? `Did you believe ${question!.scene!.who}?` : "What do you hear?";
+  // Before anyone plays, a finished voice turns on the stand. Then it makes way for the blind one.
+  const showing = idle && demo ? demo : deck.clips?.[deck.active], acting = idle && demo ? sample!.delivery : sold ? question!.scene!.delivery : reveal && !reveal.check ? reveal.delivery : null;
   return (
     <section ref={box} className={`machine${done ? " done" : ""}${aside ? " split" : ""}${title ? " titled" : ""}`}
       onPointerMove={(e) => { if (e.pointerType === "mouse") { const b = box.current!.getBoundingClientRect(); roll.current?.point(e.clientX - b.left, e.clientY - b.top); } }}>
       <canvas ref={canvas} className="roll" role="img" aria-label="A roll of paper. A pen draws each voice as it plays." />
 
       {opened && <div className="printed" ref={printed} inert={!idle}>
-        <h1>{title ? title : source === "link" ? (questions[0]?.kind === "who" ? "Which one is the human?" : "What is this voice feeling?") : "Did humans hear it?"}</h1>
-        <p>{who ? "One of these voices is a person. The other is an AI." : "An AI was told to act one feeling. Play it and say what you hear."}</p>
+        <Kinetic as="h1">{title ? title : source === "link" ? (questions[0]?.kind === "who" ? "Which one is the human?" : "What is this voice feeling?") : "Did humans hear it?"}</Kinetic>
+        <p>{who ? "One of these voices is a person. The other is an AI." : back ? "An AI is up for the part. Hear three blind takes and one scene, and say what you felt." : "An AI was told to act one feeling. Play it and say what you hear."}</p>
         <div className="row">
           {(question?.clips ?? [""]).map((c, i, all) => (
             <button key={c || i} className="play" disabled={!deck.clips} onClick={() => play(i)}><PlayIcon />{all.length > 1 ? `Play voice ${i + 1}` : "Play the voice"}</button>
@@ -259,6 +272,9 @@ export function Machine({ questions, available, speaks, source, sample, title, b
           </fieldset>
         )}
       </div>}
+
+      {!done && (question || demo) && <div className="solid" data-idle={idle || undefined} data-scene={(sold && !idle && !reveal) || undefined}><Voice3D clip={showing} feeling={acting} deck={deck} index={deck.active} waits={!(idle && demo)} /></div>}
+      {sold && !idle && !reveal && <div className="scene-line"><Said text={question!.scene!.text} lang={question!.scene!.lang} clip={deck.clips?.[0]} deck={deck} />{heard > 0 && question!.scene!.en && <p className="subtitle">{question!.scene!.en}</p>}</div>}
 
       {aside && <aside className="aside" inert={!idle}>{aside}</aside>}
 
@@ -281,10 +297,13 @@ export function Machine({ questions, available, speaks, source, sample, title, b
       )}
 
       {question && (
-        <div ref={band} className={`band${heard ? " up" : ""}${who ? " two" : ""}`} role="group" aria-label={ask}>
+        <div ref={band} className={`band${heard ? " up" : ""}${who ? " two" : sold ? " five" : ""}`} role="group" aria-label={ask}>
           {who ? question.clips.map((c, i) => (
             <button key={c} data-key={c} className="slab" disabled={!ready || Boolean(answer && problem !== "vote")} aria-pressed={answer === c} style={{ "--ink": i ? "var(--rule)" : "var(--ink-black)", "--on": i ? "var(--ink-black)" : "var(--light)" } as React.CSSProperties}
               onPointerDown={() => buzz(6)} onClick={() => choose(c)}><span>Voice {i + 1} is human</span></button>
+          )) : sold ? BELIEF.map((b, i) => (
+            <button key={b} data-key={String(i + 1)} className="slab" disabled={!ready || Boolean(answer && problem !== "vote")} aria-pressed={answer === String(i + 1)} style={{ "--ink": BELIEF_INK[i], "--on": i < 2 ? "var(--light)" : "var(--ink-black)" } as React.CSSProperties}
+              onPointerDown={() => buzz(6)} onClick={() => choose(String(i + 1))}><span>{b}</span></button>
           )) : BHAAV.map((b) => (
             <button key={b.id} data-key={b.id} className="slab" disabled={!ready || Boolean(answer && problem !== "vote")} aria-pressed={answer === b.id} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties}
               onPointerDown={() => buzz(6)} onClick={() => choose(b.id)}><span>{b.en}</span><span lang="hi">{b.hi}</span></button>
@@ -295,11 +314,11 @@ export function Machine({ questions, available, speaks, source, sample, title, b
 
       {reveal && question && (
         <div ref={panel} className="truth" tabIndex={-1} aria-live="polite"
-          style={{ "--ink": reveal.check ? "var(--rule)" : bhaav(reveal.delivery).ink, "--on": reveal.check ? "var(--ink-black)" : bhaav(reveal.delivery).text } as React.CSSProperties}>
+          style={{ "--ink": reveal.check ? "var(--rule)" : sold ? BELIEF_INK[Number(answer) - 1] : bhaav(reveal.delivery).ink, "--on": reveal.check || (sold && Number(answer) > 2) ? "var(--ink-black)" : sold ? "var(--light)" : bhaav(reveal.delivery).text } as React.CSSProperties}>
           <Truth reveal={reveal} answer={answer!} question={question} />
-          {!reveal.check && <Flags key={question.q} q={question.q} words={reveal.words} />}
+          {!reveal.check && !sold && <Flags key={question.q} q={question.q} words={reveal.words} />}
           <div className="go">
-            <button className="next" onClick={next} disabled={waiting}>{lastOfLink ? "Play a full round" : at + 1 < round.length ? "Next voice" : "See your sheet"}</button>
+            <button className="next" onClick={next} disabled={waiting}>{lastOfLink ? "Play a full round" : at + 1 < round.length ? "Next voice" : back ? "Hear the verdict" : "See your sheet"}</button>
             {problem === "round" && <p role="alert">The next round didn&apos;t load. Try again.</p>}
           </div>
         </div>
@@ -317,9 +336,10 @@ export function Machine({ questions, available, speaks, source, sample, title, b
             ))}
           </ol>
           <div className="score" ref={panel}>
-            <h2>You heard {right} of {scored.length}</h2>
+            <Kinetic>{`You heard ${right} of ${scored.length}`}</Kinetic>
+            {believed && <p className="belief-said">And you believed the character: <strong>{BELIEF[Number(believed) - 1]!.toLowerCase()}</strong>.</p>}
             <div className="row">
-              {from === "bot" && back ? <Link className="next" href={back}>See what others heard</Link> : <button className="next" onClick={share}>Share your sheet</button>}
+              {from === "bot" && back ? <Link className="next" href={back}>See how they did</Link> : <button className="next" onClick={share}>Share your sheet</button>}
               <ShareRow path={from === "bot" && back ? `${back}/test` : `/score/${right}-${scored.length}`} text={text} />
             </div>
             <div className="row">
@@ -340,9 +360,15 @@ export function Machine({ questions, available, speaks, source, sample, title, b
 function Truth({ reveal, answer, question }: { reveal: Reveal; answer: string; question: Question }) {
   const who = question.kind === "who", told = bhaav(reveal.delivery);
   if (reveal.check) return (
-    <div className="verdict"><h2>{reveal.correct ? "You were listening" : "That was a check"}</h2>
-      <p>{reveal.correct ? "That one was an attention check. It doesn't affect your score." : `The clip asked for ${bhaavName(reveal.truth)}. Your answers won't count towards the results.`}</p></div>
+    <div className="verdict"><h2>{reveal.correct ? "Still with us" : "That one was a decoy"}</h2>
+      <p>{reveal.correct ? "That clip told you which button to press. It doesn't affect your score." : `The clip asked for ${bhaavName(reveal.truth)}. Your answers won't count towards the results.`}</p></div>
   );
+  if (question.kind === "sold") {
+    const all = Object.entries(reveal.tally ?? {}), of = all.reduce((s, [, n]) => s + n, 0), yes = all.reduce((s, [k, n]) => s + (Number(k) >= 4 ? n : 0), 0);
+    return <div className="verdict"><h2>{BELIEF[Number(answer) - 1]}</h2>
+      <p>{of >= 5 ? `${yes} of ${of} listeners mostly or completely believed this scene.` : `${question.scene!.who}: ${question.scene!.idea}.`} This was {reveal.model}.</p>
+      <p className="spoken" lang={reveal.lang}>{reveal.words}</p></div>;
+  }
   const total = Object.values(reveal.tally ?? {}).reduce((a, b) => a + b, 0), agreed = reveal.tally?.[reveal.truth] ?? 0;
   return (
     <div className={who ? "verdict long" : "verdict"}>

@@ -5,7 +5,7 @@ import { usualPitch } from "@/lib/ink";
 import { BHAAV } from "@/lib/types";
 import { useDeck } from "@/lib/useDeck";
 import { PlayIcon, StopIcon } from "./Icon";
-import { Stroke } from "./Stroke";
+import { Voice3D } from "./Voice3D";
 
 /** One voice, one sentence, every feeling. The clips run in step, so moving between them never loses the place. */
 export function Feelings({ clips }: { clips: { delivery: string; key: string }[] }) {
@@ -32,7 +32,7 @@ export function Feelings({ clips }: { clips: { delivery: string; key: string }[]
             <li key={r.id}>
               <button disabled={!deck.clips} aria-pressed={on} onClick={() => (on ? deck.stop() : deck.playing ? deck.select(i) : deck.play(i))} style={{ "--ink": r.ink } as React.CSSProperties}>
                 <span className="feeling">{r.en}<span lang="hi">{r.hi}</span></span>
-                <Stroke clip={deck.clips?.[i]} color={r.ink} usual={usual} seconds={seconds} deck={deck} index={i} />
+                <Voice3D clip={deck.clips?.[i]} feeling={r.id} usual={usual} seconds={seconds} deck={deck} index={i} />
                 <span className="cue">{on ? <StopIcon /> : <PlayIcon />}</span>
               </button>
             </li>

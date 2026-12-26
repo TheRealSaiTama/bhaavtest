@@ -27,7 +27,7 @@ async function call(path: string, body: object | FormData, seconds: number): Pro
       status = r.status; detail = await r.text().catch(() => "");
     } catch (e) { detail = e instanceof Error ? e.name : "network"; }
     const again = status === 0 || status === 429 || status >= 500;
-    if (again && attempt < 3) { await new Promise((ok) => setTimeout(ok, 700 * attempt ** 2)); continue; }
+    if (again && attempt < 4) { await new Promise((ok) => setTimeout(ok, 700 * attempt ** 2)); continue; }
     const kind = again ? "busy" : [401, 402, 403, 404, 422].includes(status) ? "closed" : "refused";
     console.error(`Sarvam ${path} ${status} ${hide(detail)}`);
     throw new SarvamFailed(kind, `${path} ${status}`);
@@ -35,7 +35,7 @@ async function call(path: string, body: object | FormData, seconds: number): Pro
 }
 
 export async function chat(system: string, user: string, schema: object): Promise<unknown> {
-  const r = await call("/v2/chat/completions", { model: "sarvam-105b-conversations", max_tokens: 1200, temperature: 0.7,
+  const r = await call("/v2/chat/completions", { model: "sarvam-105b-conversations", max_tokens: 1800, temperature: 0.8,
     messages: [{ role: "system", content: system }, { role: "user", content: user }],
     response_format: { type: "json_schema", json_schema: { name: "bot", schema, strict: true } } }, 40);
   const text = (r.choices as { message?: { content?: string } }[] | undefined)?.[0]?.message?.content ?? "";
@@ -59,12 +59,13 @@ export async function translate(english: string, l: Language, voice: string): Pr
   return "";
 }
 
-export async function judge(state: string, question: string): Promise<number> {
-  const r = await call("/v2/systemone", { model: "sarvam-prism", state, questions: { answer: { type: "noul", instructions: question } } }, 15);
-  const n = (r.answers as { answer?: { noul?: number } } | undefined)?.answer?.noul;
-  if (typeof n !== "number") throw new SarvamFailed("busy", "no answer");
-  return n;
+/** Prism answers any number of questions about one text in a single request, which matters because it limits how often you can ask. */
+async function judgeAll(state: string, questions: string[]): Promise<number[]> {
+  const r = await call("/v2/systemone", { model: "sarvam-prism", state, questions: Object.fromEntries(questions.map((q, i) => [`q${i}`, { type: "noul", instructions: q }])) }, 15);
+  const answers = r.answers as Record<string, { noul?: number }> | undefined;
+  return questions.map((_, i) => { const n = answers?.[`q${i}`]?.noul; if (typeof n !== "number") throw new SarvamFailed("busy", "no answer"); return n; });
 }
+export const judge = async (state: string, question: string) => (await judgeAll(state, [question]))[0]!;
 
 const SAME = "Text A is what a speaker was asked to say. Text B is what a listener wrote down. Ignoring spelling, punctuation, spacing, script (English words may be written in an Indian script) and numbers written as digits or words, does text B contain exactly the same spoken words as text A, with none missing, added, changed or spelled out letter by letter?";
 
@@ -75,9 +76,13 @@ export async function checkWords(wav: Buffer, asked: string, l: Language): Promi
   form.set("model", "saaras:v4"); form.set("mode", "verbatim"); form.set("language_code", l.code);
   const r = await call("/speech-to-text", form, 30), heard = typeof r.transcript === "string" ? r.transcript.trim() : "";
   const c = compare(asked, heard);
-  const sure = c.same || !heard ? null : await judge(`Text A: ${asked}\nText B: ${heard}`, SAME).catch(() => null);
-  return { heard, missed: c.missed, ...verdict(c, heard, sure) };
+  const sure = c.same || !heard || (!c.loose && !c.missed.length) ? null : await judge(`Text A: ${asked}\nText B: ${heard}`, SAME).catch(() => null);
+  return { heard, missed: c.missed, ...verdict(c, heard, sure, /\d/.test(asked)) };
 }
 
 /** True if we shouldn't build or say this. If Prism can't answer, we don't take the risk. */
-export const unsafe = async (text: string) => (await Promise.all(SAFETY.map((q) => judge(text, q)))).some((n) => n >= 0.5);
+export async function unsafe(text: string): Promise<boolean> {
+  const groups = SAFETY.map((q) => [q].flat()), all = await judgeAll(text, groups.flat());
+  let at = 0;
+  return groups.some((g) => Math.min(...all.slice(at, at += g.length)) >= 0.5);
+}

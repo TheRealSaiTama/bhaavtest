@@ -70,8 +70,10 @@ export interface Clip {
 /** What the browser gets before answering. It never says what the answer is. */
 export interface Question {
   q: string;
-  kind: "guess" | "who";
+  kind: "guess" | "who" | "sold";
   clips: string[];
+  /** Only for "sold". By then the words and the feeling aren't a secret. */
+  scene?: { who: string; idea: string; text: string; lang: string; en: string; delivery: string };
 }
 
 export interface Reveal {

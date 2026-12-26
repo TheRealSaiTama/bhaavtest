@@ -4,7 +4,7 @@
 
 Speech tests usually check whether the words came out right. They don't check whether a whisper sounds like a whisper, or whether anger sounds angry. BhaavTest asks human listeners instead, using clips from Sarvam's latest TTS model next to plain readings and real people.
 
-You can also bring your own bot. Describe a voice in one line, and Sarvam writes it, crash-tests it with five hard lines, and hands it to real people who say what they felt.
+You can also bring your own bot. Say who you want to hear, and Sarvam casts them, gives them five scenes in their own dialect, and lets real people decide if they believed it.
 
 Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track.
 
@@ -20,28 +20,43 @@ Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track
 | The same sentence in 10 Indian languages, translated with Mayura | Working |
 | Every word checked with Saaras and Prism, next to what people heard | Working |
 | Results: a confusion matrix, each language, and clips with right words but the wrong feeling | Working, fills up as people answer |
-| Crash lab: plain, directed and human versions in step, drawn as ink strokes | Working |
+| Crash lab: plain, directed and human versions in step, drawn as solids you can turn | Working |
 | Stress ladder with a 1 to 5 lever | Working |
-| Voice studio: describe a bot, hear it break, compare models, publish it for a blind test | Working |
+| Live auditions: cast a character, direct five scenes, compare models, publish it for blind judging | Working |
+| 3D voices that move with the sound, and a 3D board of what people heard | Working |
 | Four ready-made voices that need no key and no database | Working |
 
 The site has 343 clips so far: 259 from the latest model, 45 from v4 Flash and 39 from v3. Saaras found the right words in 340 of them. There are no listening results yet. Every listening number we publish will come from real clips and real listeners, with the number of answers shown next to it.
 
-## How a voice becomes ink
+## A voice you can turn
 
-The site draws every voice from its own audio, in the browser. Height is pitch and thickness is loudness. Breath and whisper have no pitch, so they print as dry specks. The same clip always makes the same stroke.
+Every clip is drawn as a solid, like something turned on a lathe. Each slice is a moment of the audio: its size is loudness, its outline is the spectrum of that moment, and its height is pitch. The same clip always makes the same shape (`web/lib/form.ts`). While it plays, it grows with the real sound coming out of your speakers, and the feeling changes how it's built: anger grows teeth, sadness sags, fear shakes, a whisper is mostly air.
 
-While you are still guessing, the pen only shows loudness, so the drawing can't give the answer away.
+While you are still guessing, only loudness shows, in black, so the shape can't give the answer away.
 
-## The voice studio
+It's plain WebGL2 with no 3D library (`web/lib/scene.ts`). One context draws every object on the page, nothing is drawn off screen, and the loop stops when nothing moves. Without WebGL2 the site draws flat ink strokes instead, and with reduced motion switched on it keeps still.
 
-`/studio` turns one line, such as "a strict Delhi gym trainer who roasts your squat form", into a tested voice bot in a few seconds.
+The results use the same engine as a pegboard: rows are what the voice was told, columns are what people heard, and pegs are people. Every board can also be read as a table.
 
-1. **Sarvam 105B writes the character** in English, then says its lines the way that person would in their own language: a system prompt, a voice, a usual feeling, a hello, and five lines built to break a voice. They are anger, two languages at once, money with hyphens, a quiet emergency, and quick turns.
-2. **The latest model acts them out.** Any line can be compared with v4 Flash and v3 saying the same words.
+## Live auditions
+
+`/studio` turns one line, such as "a Haryanvi gym coach roasting your squat", into a character who performs in a few seconds.
+
+1. **Sarvam 105B writes the character in their own tongue.** It decides who they are, how they talk and what's going wrong in front of them, and only then what they say. Naming a place brings in a dialect guide (`web/lib/dialects.ts`), so a coach from Rohtak says सै and कोन्या, and an auto driver from Dadar says अपुन and इधरिच. English subtitles are written last, in a separate step, so they can't shape the line.
+2. **They play five scenes:** they snap, two languages tangle in one breath, money comes up, they drop to a hush, and everything happens at once. These are the hard cases for a voice model, played as real moments. Any scene can be switched to v4 Flash or v3 while it plays.
 3. **Saaras writes down what it heard**, and Prism settles spelling differences. A line is "unclear" unless Prism is at least 90% sure and no word is missing. On its own, Prism once passed a price that was read out letter by letter.
-4. **Mayura puts the hello into ten Indian languages.**
-5. **Publishing** gives the bot its own page and a blind test. Its own lines would give the feeling away, so listeners hear it say a neutral sentence three ways. The badge says "Machine-checked, N of 10 listeners" until ten people have answered. Machines judge the words, and only people judge the feeling.
+4. **Mayura carries their hello into ten Indian languages.**
+5. **Strangers judge it blind.** They hear one neutral sentence three ways and name the feeling, then hear one scene and say how far they believed it.
+
+### Did the voice sell the character?
+
+| Part | Who decides | Share of the score |
+| --- | --- | --- |
+| Feeling: did people name the feeling the voice was given? | Listeners | 40% |
+| Character: did they believe it, from "not for a second" to "completely"? | Listeners | 40% |
+| Words: did every word come through? | Saaras and Prism | 20% |
+
+There's no score until ten people have judged both the feeling and the character. Until then the page says how many have. Pace and loudness are measured and shown, but not scored, because there's no right speed for a person. The sums are in `web/lib/score.ts`.
 
 ### Limits
 
@@ -131,7 +146,7 @@ To put it online:
 
 1. Create a [Supabase](https://supabase.com) project, open the SQL Editor, and run `web/supabase.sql` and then `web/supabase-studio.sql`.
 2. Import this repo in [Vercel](https://vercel.com) and set the root directory to `web`.
-3. Add the settings from `web/.env.example` under Environment Variables, then deploy. The three studio settings are optional: without them, the studio shows only its ready-made voices.
+3. Add the settings from `web/.env.example` under Environment Variables, then deploy. The three studio settings are optional: without them, only the ready-made voices perform.
 
 Without Supabase the game still works online, but it tells people their answers aren't being saved.
 
@@ -174,7 +189,7 @@ People are only stored as a random code. To remove someone, run `bench\human.py 
 | Product | What it does here |
 | --- | --- |
 | Sarvam's latest TTS model, v4 Flash and v3 | Speak every test line (`bench/run.py`) and every studio voice (`web/lib/sarvam.ts`) |
-| Sarvam 105B | Writes studio bots: character, prompt, voice, hello and five hard lines (`web/lib/studio.ts`) |
+| Sarvam 105B | Writes each character: who they are, their dialect, voice, hello, five scenes and subtitles (`web/lib/studio.ts`) |
 | Mayura | Translates the neutral line (`bench/translate.py`) and each bot's hello |
 | Saaras | Writes down every clip, so lost or changed words are caught (`bench/listen.py`, `web/lib/sarvam.ts`) |
 | Prism | Decides whether a different spelling is still the same word, and turns away unsafe ideas |

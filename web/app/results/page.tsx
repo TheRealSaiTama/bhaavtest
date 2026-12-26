@@ -3,6 +3,10 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { PlayOne } from "@/components/PlayOne";
 import { clips, heard } from "@/lib/bank";
+import { Board3D } from "@/components/Board3D";
+import { Kinetic } from "@/components/Kinetic";
+import { appraise, BELIEF, type Tally } from "@/lib/score";
+import { presets } from "@/lib/studioServer";
 import { ENOUGH, results, VERIFIED, type Row, type Score } from "@/lib/results";
 import { store } from "@/lib/store";
 import { BHAAV, bhaav, bhaavName, toDo } from "@/lib/types";
@@ -19,10 +23,14 @@ export default async function Results() {
   try { rows = (await store?.rows()) ?? null; } catch (e) { console.error(e); }
   const r = results(clips, heard, rows ?? []);
   const known = r.feeling.of >= ENOUGH;
+  // The characters' votes come out of the same answers, so this page asks the database only once.
+  const votes: Record<string, Tally> = {};
+  for (const v of rows ?? []) if (v.source === "bot") (votes[v.question] ??= {})[v.answer] = (votes[v.question]![v.answer] ?? 0) + v.n;
+  const cast = presets.map((bot) => ({ bot, a: appraise(bot, votes) }));
 
   return (
     <article className="page results">
-      <h1>The words passed. Did the feeling?</h1>
+      <Kinetic as="h1">The words passed. Did the feeling?</Kinetic>
 
       <section aria-label="Words and feeling">
         <div className="gap">
@@ -40,9 +48,9 @@ export default async function Results() {
       </section>
 
       <section>
-        <h2>What it was told, what people heard</h2>
-        <p>Each row is a feeling the voice was told to act. The squares show what people heard, sized by share, with the number of answers below. If every feeling lands, the ink sits on the diagonal.</p>
-        <table className="matrix">
+        <Kinetic>What it was told, what people heard</Kinetic>
+        <p>Each row is a feeling the voice was told to act, and each peg is made of people. If every feeling lands, all the pegs stand in the coloured holes.</p>
+        <Board3D rows={r.matrix} table={<table className="matrix">
           <colgroup><col />{BHAAV.map((b) => <col key={b.id} />)}</colgroup>
           <thead><tr><th scope="col">Told to act</th>{BHAAV.map((b) => <th key={b.id} scope="col" style={{ "--ink": b.ink } as React.CSSProperties}><b>{b.en}</b><span /></th>)}</tr></thead>
           <tbody>
@@ -56,8 +64,19 @@ export default async function Results() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table>} />
       </section>
+
+      {cast.length > 0 && <section>
+        <Kinetic>Who sold the character?</Kinetic>
+        <p>A feeling is one thing. After their blind takes, each character plays a scene, and people say how far they believed it. A score out of 100 opens at {VERIFIED} listeners.</p>
+        <ul className="cast">{cast.map(({ bot, a }) => (
+          <li key={bot.id} style={{ "--ink": bhaav(bot.style).ink, "--on": bhaav(bot.style).text, "--share": `${a.sold ?? 0}%` } as React.CSSProperties}>
+            <Link href={`/bot/${bot.id}`}><strong>{bot.name}</strong><span>{bot.idea}</span>
+              <b>{a.sold !== null ? a.sold : a.listeners ? `${a.listeners} of ${VERIFIED}` : "Waiting"}</b>
+              <small>{a.sold !== null ? "out of 100" : a.listeners ? "listeners so far" : "for a first listener"}{a.belief.of ? `. Believed: ${BELIEF[Math.round(a.belief.mean) - 1]!.toLowerCase()}` : ""}</small></Link>
+          </li>))}</ul>
+      </section>}
 
       <section>
         <h2>One sentence, {r.languages.filter((l) => l.id !== "hinglish" && l.id !== "en").length} Indian languages</h2>
@@ -78,7 +97,7 @@ export default async function Results() {
       </section>
 
       <section>
-        <h2>Right words, wrong feeling</h2>
+        <Kinetic>Right words, wrong feeling</Kinetic>
         {r.missed.length ? (
           <ul className="finds">
             {r.missed.slice(0, 12).map((m) => (
@@ -94,7 +113,7 @@ export default async function Results() {
 
       {r.faults.length > 0 && (
         <section>
-          <h2>What Saaras caught</h2>
+          <Kinetic>What Saaras caught</Kinetic>
           <p>Saaras checked all {r.everyClip.of} clips on this site, including the ones from older models. {r.faults.length === 1 ? "One" : r.faults.length} came back with different words.</p>
           <ul className="finds">
             {r.faults.map((f) => (
@@ -108,7 +127,7 @@ export default async function Results() {
       )}
 
       <section>
-        <h2>How we count</h2>
+        <Kinetic>How we count</Kinetic>
         <p>Only blind rounds count, not votes from shared links. Your first answer on each clip counts once. Anyone who misses an attention check is left out. When Saaras spells a word differently, like &ldquo;मैसेज&rdquo; for &ldquo;message&rdquo;, Prism decides whether it&apos;s the same word.</p>
       </section>
     </article>

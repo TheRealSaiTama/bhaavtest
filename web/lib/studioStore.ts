@@ -18,7 +18,7 @@ interface StudioStore {
   recent(n: number): Promise<{ id: string; name: string; idea: string; track: string; style: string }[]>;
   attach(bot: string, slot: string, take: Take): Promise<void>;
   /** A clip somebody already paid for, or null. */
-  take(key: string): Promise<{ take: Take; blind: boolean } | null>;
+  take(key: string): Promise<{ take: Take; blind: boolean; scene: boolean } | null>;
   putAudio(key: string, wav: Buffer): Promise<void>;
   audio(key: string): Promise<Buffer | null>;
   /** Checks every cap and books the cost in one step, so requests arriving together can't slip past. */
@@ -54,7 +54,7 @@ function supabase(url: string, key: string): StudioStore {
     async attach(bot, slot, take) { ok(await db.from("bot_clips").upsert({ bot, slot, key: take.key, take }, { onConflict: "bot,slot" })); },
     async take(key) {
       const rows = ok(await db.from("bot_clips").select("slot,take").eq("key", key).limit(20)) ?? [];
-      return rows.length ? { take: rows[0]!.take as Take, blind: rows.some((r) => (r.slot as string).startsWith("blind-")) } : null;
+      return rows.length ? { take: rows[0]!.take as Take, blind: rows.some((r) => (r.slot as string).startsWith("blind-")), scene: rows.some((r) => (r.slot as string).startsWith("line-")) } : null;
     },
     async putAudio(key, wav) { ok(await db.storage.from("bot-clips").upload(`${key}.wav`, wav, { contentType: "audio/wav", upsert: true })); },
     async audio(key) {
@@ -96,7 +96,7 @@ function localFiles(): StudioStore {
     attach: (bot, slot, take) => change((d) => { (d.clips[bot] ??= {})[slot] = take; }),
     async take(key) {
       const all = Object.values((await read()).clips).flatMap((c) => Object.entries(c)).filter(([, t]) => t.key === key);
-      return all.length ? { take: all[0]![1], blind: all.some(([slot]) => slot.startsWith("blind-")) } : null;
+      return all.length ? { take: all[0]![1], blind: all.some(([slot]) => slot.startsWith("blind-")), scene: all.some(([slot]) => slot.startsWith("line-")) } : null;
     },
     async putAudio(key, wav) { await mkdir(join(dir, "audio"), { recursive: true }); await writeFile(join(dir, "audio", `${key}.wav`), wav); },
     async audio(key) { try { return await readFile(join(dir, "audio", `${key}.wav`)); } catch { return null; } },

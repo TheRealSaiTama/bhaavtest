@@ -6,7 +6,7 @@ import { BHAAV, bhaav, bhaavName, toDo, TRACKS, type LabLine, type Track } from 
 import { useDeck } from "@/lib/useDeck";
 import { PlayIcon, StopIcon } from "./Icon";
 import { CopyLink } from "./Share";
-import { Stroke } from "./Stroke";
+import { Voice3D } from "./Voice3D";
 
 const LEVELS = ["One emotion", "One stressed word", "Hinglish", "Roman script", "Fast switch"];
 const SCENES: Record<string, string> = { cricket: "Last over", latenight: "2 am doorbell", office: "Friday deadline" };
@@ -97,7 +97,7 @@ function Lanes({ line, take, setTake }: { line: LabLine; take: number; setTake: 
               <button disabled={i < 0 || !deck.clips} aria-pressed={on} onClick={() => (on ? deck.stop() : deck.playing ? deck.select(i) : deck.play(i))}>
                 <span className="lane-name">{i >= 0 && (on ? <StopIcon /> : <PlayIcon />)}{l.name}</span>
                 <span className="lane-note">{l.note}{l.clip && <><br />{l.clip.lufs?.toFixed(1).replace("-", "\u2212")} LUFS, {l.clip.duration.toFixed(1)} s</>}</span>
-                {i >= 0 && <Stroke clip={deck.clips?.[i]} color={l.ink} usual={l.name === "Human" ? null : usual} seconds={seconds} deck={deck} index={i} />}
+                {i >= 0 && <Voice3D clip={deck.clips?.[i]} feeling={l.name === "Plain" ? "plain" : line.delivery} usual={l.name === "Human" ? null : usual} seconds={seconds} deck={deck} index={i} />}
               </button>
             </li>
           );

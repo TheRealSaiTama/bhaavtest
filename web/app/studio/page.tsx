@@ -4,7 +4,7 @@ import { Studio } from "@/components/Studio";
 import { open, presets } from "@/lib/studioServer";
 import { studioStore } from "@/lib/studioStore";
 
-export const metadata: Metadata = { title: "Voice studio", description: "Describe a voice bot. Sarvam writes five lines to break it, speaks them and checks every word. Then real people judge the feeling." };
+export const metadata: Metadata = { title: "Live auditions", description: "Say who you want to hear. They play five scenes in their own tongue, and strangers decide if they believed it." };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ voice?: string }> }) {
   await connection();

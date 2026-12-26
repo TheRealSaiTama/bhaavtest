@@ -12,15 +12,15 @@ export function StudioDoor({ presets, open }: { presets: { id: string; name: str
   const [idea, setIdea] = useState(""), router = useRouter();
   return (
     <div className="door">
-      <h2>Crash-test a voice bot</h2>
-      <p>{open ? "Describe one. Sarvam writes five lines to break it, acts them out and checks every word." : "Sarvam wrote these four, five lines to break each one, and checked every word. Pick one to hear."}</p>
+      <h2>Cast a voice</h2>
+      <p>{open ? "Say who you want to hear. They walk in talking like themselves and play five scenes." : "Four characters, five scenes each. Pick one, then decide if you believe them."}</p>
       {open && <form onSubmit={(e) => {
         e.preventDefault();
         if (idea.trim()) try { sessionStorage.setItem(HANDOFF, idea.trim()); } catch { /* the studio page still opens */ }
         router.push("/studio");
       }}>
-        <input aria-label="Describe the voice" maxLength={LIMITS.idea} value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A strict gym trainer in Hinglish" />
-        <button className="next">Build it</button>
+        <input aria-label="Who's walking in?" maxLength={LIMITS.idea} value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A Haryanvi gym coach" />
+        <button className="next">Call them in</button>
       </form>}
       <ul>{presets.map((p) => <li key={p.id}><Link href={`/studio?voice=${p.id}`} style={{ "--ink": bhaav(p.style).ink, "--on": bhaav(p.style).text } as React.CSSProperties}><strong>{p.tag}</strong><span>{p.name}, {p.speaks}</span></Link></li>)}</ul>
     </div>

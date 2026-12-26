@@ -185,6 +185,8 @@ export class Roll {
 
   destroy() { cancelAnimationFrame(this.frame); this.frame = 0; this.gone = true; }
   private gone = false;
+  /** The 3D voice is on show instead, so the paper only carries rules until the final sheet. */
+  quiet = false;
 
   private wake() {
     if (!this.frame && !this.gone) { this.last = performance.now(); this.frame = requestAnimationFrame(this.tick); }
@@ -262,10 +264,10 @@ export class Roll {
     for (let x = Math.floor(C / step) * step; x < C + W + step; x += step) { g.beginPath(); g.arc(x - C, floor - HOLE / 2, 3.5, 0, 7); g.fill(); }
     g.globalAlpha = 1;
 
-    for (const v of this.voices) this.paintVoice(v, plain);
+    for (const v of this.voices) if (!this.quiet || this.sheetAt) this.paintVoice(v, plain);
     // The rail the pen hangs from.
     g.fillStyle = INK; g.fillRect(0, this.top - 1, W, 2);
-    if (this.pen.on > 0.01) this.paintPen();
+    if (this.pen.on > 0.01 && !this.quiet) this.paintPen();
   }
 
   private gap(v: Voice) { return Math.min((this.floor.at - this.ceiling.at - 120) / v.lanes, this.tall * 0.8); }

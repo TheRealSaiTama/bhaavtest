@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     const id = newId();
     const bot = await paid(id, "build", 0, async () => {
       await allow(idea);
-      const setup = await write(l, `The idea: ${idea}`);
+      const setup = await write(l, idea);
       return { id, idea, track: l.id, greetings: {}, published: false, ...setup } satisfies SavedBot;
     });
     await studioStore!.create(await listener(), bot);

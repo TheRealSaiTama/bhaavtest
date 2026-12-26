@@ -1,6 +1,7 @@
 "use client";
 
 import { clipUrl } from "./studio";
+import { form, type Form } from "./form";
 import { trace, type Trace } from "./trace";
 
 let shared: AudioContext | null = null;
@@ -13,6 +14,34 @@ function context(): AudioContext {
     if (session) session.type = "playback";
   }
   return shared;
+}
+
+let ear: { node: AnalyserNode; wave: Float32Array<ArrayBuffer> } | null = null;
+/** Everything plays through here, so the 3D voice can move with what's really coming out. */
+function out(): AudioNode {
+  if (!ear) {
+    const node = context().createAnalyser();
+    node.fftSize = 1024;
+    node.connect(context().destination);
+    ear = { node, wave: new Float32Array(node.fftSize) };
+  }
+  return ear.node;
+}
+/** Loudness right now, 0 to about 0.4. */
+export function level(): number {
+  if (!ear) return 0;
+  ear.node.getFloatTimeDomainData(ear.wave);
+  let sum = 0;
+  for (const v of ear.wave) sum += v * v;
+  return Math.sqrt(sum / ear.wave.length);
+}
+
+const forms = new WeakMap<Loaded, Form>();
+/** The clip as a solid. Worked out once, and only when something wants to draw it. */
+export function formOf(clip: Loaded, usual?: number | null): Form {
+  let made = usual ? undefined : forms.get(clip);
+  if (!made) { made = form(clip.buffer.getChannelData(0), clip.buffer.sampleRate, clip.trace, usual); if (!usual) forms.set(clip, made); }
+  return made;
 }
 
 /** Call this inside a tap. Phones only let sound start from one, and a clip may still be loading. */
@@ -69,7 +98,7 @@ export class Deck {
       const source = ctx.createBufferSource(), gain = ctx.createGain();
       source.buffer = buffer;
       gain.gain.value = i === active ? 1 : 0;
-      source.connect(gain).connect(ctx.destination);
+      source.connect(gain).connect(out());
       source.start(this.began);
       return { source, gain };
     });

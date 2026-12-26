@@ -13,7 +13,7 @@ export async function POST(request: Request) {
     if (!l || prompt.length < 8) throw new Bad("The prompt is empty. Say who the voice is and how it speaks.");
     if (prompt !== bot.prompt) await allow(prompt);
     // Booked at 60 characters, so nobody can ask for new lines all day.
-    const setup = await paid(bot.id, "rewrite", 60, () => write(l, `The idea: ${bot.idea}\nKeep this name: ${bot.name}\nFollow this system prompt: ${prompt}`));
+    const setup = await paid(bot.id, "rewrite", 60, () => write(l, bot.idea, `Keep this name: ${bot.name}\nFollow this system prompt: ${prompt}`));
     const next = { ...bot, ...setup, name: bot.name, prompt, track: l.id, voice: l.id === bot.track ? bot.voice : setup.voice, greetings: {}, published: false };
     await studioStore!.save(next);
     return { bot: { ...next, takes } };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Feelings } from "@/components/Feelings";
+import { Kinetic } from "@/components/Kinetic";
 import { Machine } from "@/components/Machine";
 import { StudioDoor } from "@/components/StudioDoor";
 import { bank } from "@/lib/bank";
@@ -31,8 +32,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
       {one && (
         <section className="seven">
-          <h2 lang="hi">{one.words}</h2>
-          <p>One AI voice says this sentence {WAYS[one.clips.length] ?? one.clips.length} ways, at one loudness. Press a stroke to hear it, then press another while it plays.</p>
+          <Kinetic lang="hi">{one.words}</Kinetic>
+          <p>One AI voice says this sentence {WAYS[one.clips.length] ?? one.clips.length} ways, at one loudness. Press one to hear it, then press another while it plays. Drag to turn them.</p>
           <Feelings clips={one.clips} />
         </section>
       )}

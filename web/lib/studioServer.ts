@@ -11,7 +11,7 @@ import { studioStore, type Owned, type Spend } from "./studioStore";
 import type { Track } from "./types";
 
 export const presets = presetData as unknown as Bot[];
-const presetTakes = new Map(presets.flatMap((b) => Object.entries(b.takes).map(([slot, take]) => [take.key, { take, blind: slot.startsWith("blind-") }] as const)));
+const presetTakes = new Map(presets.flatMap((b) => Object.entries(b.takes).map(([slot, take]) => [take.key, { take, blind: slot.startsWith("blind-"), scene: slot.startsWith("line-") }] as const)));
 
 const dayBuilds = () => { const n = Number(process.env.STUDIO_DAILY_BUILDS ?? 40); return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0; };
 /** Off without a key, a database or a daily allowance. The ready-made voices need none of them. */
@@ -83,7 +83,7 @@ export async function find(id: string): Promise<Owned | null> {
   const found = await studioStore?.get(id);
   return found && !found.hidden ? found : null;
 }
-export async function blindTake(key: string): Promise<Take | null> {
-  const found = presetTakes.get(key) ?? (/^[0-9a-f]{24}$/.test(key) ? await studioStore?.take(key) : null);
-  return found?.blind ? found.take : null;
-}
+const asked = async (key: string) => presetTakes.get(key) ?? (/^[0-9a-f]{24}$/.test(key) ? await studioStore?.take(key) : null) ?? null;
+export async function blindTake(key: string): Promise<Take | null> { const t = await asked(key); return t?.blind ? t.take : null; }
+/** One of a character's own scenes, which people are asked to believe or not. */
+export async function sceneTake(key: string): Promise<Take | null> { const t = await asked(key); return t?.scene ? t.take : null; }

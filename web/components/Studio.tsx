@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { borrowed, current, KINDS, language, LANGUAGES, LIMITS, TEN, voiceLike, type Bot, type Take } from "@/lib/studio";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { borrowed, current, language, LANGUAGES, LIMITS, TEN, voiceLike, type Bot, type Take } from "@/lib/studio";
 import { BHAAV, bhaav, type Track } from "@/lib/types";
+import { Kinetic } from "./Kinetic";
 import { PlayOne } from "./PlayOne";
 import { ShareRow } from "./Share";
-import { Lanes, Rolling } from "./Trial";
+import { Rolling, Stage } from "./Stage";
 
 async function send<T>(path: string, body: object, method = "POST"): Promise<T> {
   const r = await fetch(`/api/studio/${path}`, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
@@ -106,69 +107,68 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
     setBusy("");
   }
 
+  const pick = (p: Bot) => {
+    setBot(p); setProblems({}); setTook(null);
+    requestAnimationFrame(() => result.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  };
+  const locked = ready || !open;
+
   return (
     <article className="page studio">
-      <h1>Crash-test a voice bot</h1>
-      <p className="lead">{open ? "Describe it." : "Pick one of these four."} Sarvam writes five lines to break it, acts them out and checks every word. Then real people say if they felt it.{!open && " Building new voices is switched off right now."}</p>
+      <Kinetic as="h1">Cast a voice</Kinetic>
+      <p className="lead">{open ? "Say who you want to hear. They walk in talking like themselves, play five scenes, and strangers decide if they believed it." : "These four are ready to perform. Play their scenes, then decide if you believe them. New casting is closed right now."}</p>
 
       {open && <form className="idea" onSubmit={(e) => { e.preventDefault(); if (idea.trim()) void build(idea.trim(), track); }}>
-        <label className="sr" htmlFor="idea">Describe the voice</label>
-        <textarea id="idea" rows={2} maxLength={LIMITS.idea} value={idea} placeholder="A strict Delhi gym trainer who roasts my form" onChange={(e) => setIdea(e.target.value.replace(/\n/g, " "))}
+        <label className="sr" htmlFor="idea">Who&apos;s walking in?</label>
+        <textarea id="idea" rows={2} maxLength={LIMITS.idea} value={idea} placeholder="A Haryanvi gym coach who can&apos;t watch one more bad squat" onChange={(e) => setIdea(e.target.value.replace(/\n/g, " "))}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
         <div className="row">
-          <label className="pick">It speaks
+          <label className="pick">Speaks
             <select value={track} onChange={(e) => setTrack(e.target.value as Track)}>{LANGUAGES.map((l) => <option key={l.id} value={l.id}>{l.name}{l.guest ? ", Hindi voice" : ""}</option>)}</select>
           </label>
-          <button className="next" disabled={!idea.trim() || busy === "write"}>Build it</button>
+          <button className="next" disabled={!idea.trim() || busy === "write"}>Call them in</button>
         </div>
+        <p className="hint">Name a place and they&apos;ll talk like it: Rohtak, Dadar, Madurai, Old Hyderabad, Thrissur.</p>
         {problems.build && <p className="notice" role="alert">{problems.build}</p>}
       </form>}
 
-      {presets.length > 0 && <div className="shelf" role="group" aria-label="Ready-made voices">
+      {presets.length > 0 && <div className="shelf" role="group" aria-label="Already cast">
         {presets.map((p) => { const b = bhaav(p.style); return (
-          <button key={p.id} aria-pressed={bot?.id === p.id} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties}
-            onClick={() => { setBot(p); setProblems({}); setTook(null); requestAnimationFrame(() => result.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })); }}>
+          <button key={p.id} aria-pressed={bot?.id === p.id} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties} onClick={() => pick(p)}>
             <strong>{p.name}</strong><span>{p.idea}</span></button>); })}
       </div>}
 
       <section ref={result} className="made" aria-live="off">
-        {busy === "write" && <Rolling>Sarvam 105B is writing the bot and five lines to break it</Rolling>}
+        {busy === "write" && <div className="green-room"><Rolling>Sarvam 105B is getting them into character</Rolling></div>}
         {bot && <>
-          <header className="bot-head">
-            <h2>{bot.name}</h2>
-            <p>{bot.idea}</p>
-            {took !== null && <p><strong>Built, spoken and checked in {Math.max(2, Math.round(took / 1000))} seconds.</strong></p>}
-          </header>
+          <Stage key={`${bot.id}/${bot.track}`} bot={bot} waiting={waiting} problems={problems} {...(locked ? {} : { direct: {
+            speak: (slot: string) => void speak(bot.id, slot),
+            change: (i: number, line: { text?: string; delivery?: string }) => void save({ lines: bot.lines.map((y, j) => (j === i ? { ...y, ...line } : y)) }, `line-${i}`) } })}>
+            <Kinetic as="h2">{bot.name}</Kinetic>
+            <p className="lead">{bot.scene ?? bot.idea}</p>
+            {took !== null && <p className="took">On stage in {Math.max(2, Math.round(took / 1000))} seconds</p>}
+          </Stage>
 
-          <Settings key={`${bot.id}/${bot.track}/${bot.prompt}`} bot={bot} locked={ready || !open} busy={busy} onSave={save} onRewrite={rewrite} problem={problems.setup} />
-
-          <section aria-label="Five lines to break it">
-            <h3>Five lines to break it</h3>
-            <ol className="trials">
-              {bot.lines.map((x, i) => <TrialRow key={`${bot.id}/${bot.track}/${i}`} bot={bot} i={i} locked={ready || !open} waiting={waiting} problem={problems[`line-${i}`] || problems[`compare-${i}-flash`] || problems[`compare-${i}-v3`]}
-                onSpeak={(slot) => speak(bot.id, slot)} onLine={(line) => save({ lines: bot.lines.map((y, j) => (j === i ? { ...y, ...line } : y)) }, `line-${i}`)} />)}
-            </ol>
-          </section>
-
-          <Greetings bot={bot} locked={ready || !open} waiting={waiting} problems={problems} onSpeak={(slot) => speak(bot.id, slot)} />
+          <Settings key={`${bot.id}/${bot.track}/${bot.prompt}`} bot={bot} locked={locked} busy={busy} onSave={save} onRewrite={rewrite} problem={problems.setup} />
+          <Greetings bot={bot} locked={locked} waiting={waiting} problems={problems} onSpeak={(slot) => speak(bot.id, slot)} />
 
           <section className="judge">
-            <h3>Did people feel it?</h3>
+            <Kinetic as="h3">{`Would strangers believe ${bot.name}?`}</Kinetic>
             {bot.published ? <>
-              <p>{bot.name} has its own page. Send the blind test to a few people, and the badge fills up as they answer.</p>
-              <div className="row"><Link className="next" href={`/bot/${bot.id}/test`}>Take the blind test</Link><Link className="plain-button" href={`/bot/${bot.id}`}>Open its page</Link></div>
-              <div className="row"><ShareRow path={`/bot/${bot.id}/test`} text={`I built a voice bot called ${bot.name}. Can you hear what it's feeling?`} /></div>
+              <p>{bot.name} has a page of their own. Send the audition to a few people. After ten, you&apos;ll know if the voice sold the character.</p>
+              <div className="row"><Link className="next" href={`/bot/${bot.id}/test`}>Judge it blind</Link><Link className="plain-button" href={`/bot/${bot.id}`}>Open their page</Link></div>
+              <div className="row"><ShareRow path={`/bot/${bot.id}/test`} text={`${bot.name} is auditioning. Do you believe the voice?`} /></div>
             </> : <>
-              <p>Its own lines give the feeling away, so listeners hear it say one neutral sentence three ways. It gets a public page and a link to share.</p>
-              <div className="row"><button className="next" disabled={!open || Boolean(busy)} onClick={publish}>{busy === "publish" ? "Publishing" : "Test it on real people"}</button></div>
+              <p>Their scenes give the feeling away, so listeners first hear them say one neutral sentence three ways. Then they get a scene, and one question: did you believe it?</p>
+              <div className="row"><button className="next" disabled={!open || Boolean(busy)} onClick={publish}>{busy === "publish" ? "Opening the doors" : "Let strangers judge"}</button></div>
             </>}
             {problems.publish && <p role="alert">{problems.publish}</p>}
           </section>
-          {ready && open && <p className="lead">This one was made earlier. <button className="quiet-link" onClick={() => { setIdea(bot.idea); setTrack(bot.track); void build(bot.idea, bot.track); }}>Build a fresh one from the same idea</button></p>}
+          {ready && open && <p className="lead">This one was cast earlier. <button className="quiet-link" onClick={() => { setIdea(bot.idea); setTrack(bot.track); void build(bot.idea, bot.track); }}>Audition someone new for the same part</button></p>}
         </>}
       </section>
 
-      {recent.length > 0 && <section className="made"><h3>Voices people built</h3><ul className="finds">{recent.map((r) => <li key={r.id}><div><p className="said">{r.name}</p><p>{r.idea}</p></div><Link className="plain-button" href={`/bot/${r.id}`}>Hear it</Link></li>)}</ul></section>}
+      {recent.length > 0 && <section className="made"><h3>Cast by other people</h3><ul className="finds">{recent.map((r) => <li key={r.id}><div><p className="said">{r.name}</p><p>{r.idea}</p></div><Link className="plain-button" href={`/bot/${r.id}`}>Hear them</Link></li>)}</ul></section>}
     </article>
   );
 }
@@ -179,53 +179,22 @@ function Settings({ bot, locked, busy, problem, onSave, onRewrite }: {
 }) {
   const [prompt, setPrompt] = useState(bot.prompt), [track, setTrack] = useState(bot.track), l = language(bot.track)!;
   const changed = prompt.trim() !== bot.prompt || track !== bot.track;
-  if (locked) return <div className="setup"><div><h3>System prompt</h3><p className="prompt">{bot.prompt}</p></div><dl><div><dt>Language</dt><dd>{l.name}</dd></div><div><dt>Voice</dt><dd>{l.voices.find((v) => v.id === bot.voice)?.name}</dd></div><div><dt>Usual feeling</dt><dd>{bhaav(bot.style).en}</dd></div></dl></div>;
+  if (locked) return <div className="setup"><div><h3>Who they are</h3><p className="prompt">{bot.prompt}</p></div><dl><div><dt>Language</dt><dd>{l.name}</dd></div><div><dt>Voice</dt><dd>{l.voices.find((v) => v.id === bot.voice)?.name}</dd></div><div><dt>Usual feeling</dt><dd>{bhaav(bot.style).en}</dd></div></dl></div>;
   return (
     <div className="setup">
       <div>
-        <h3><label htmlFor="prompt">System prompt</label></h3>
+        <h3><label htmlFor="prompt">Who they are</label></h3>
         <textarea id="prompt" className="prompt" rows={7} maxLength={LIMITS.prompt} value={prompt} onChange={(e) => setPrompt(e.target.value)} />
       </div>
       <div className="knobs">
         <label className="pick">Language<select value={track} onChange={(e) => setTrack(e.target.value as Track)}>{LANGUAGES.map((x) => <option key={x.id} value={x.id}>{x.name}{x.guest ? ", Hindi voice" : ""}</option>)}</select></label>
         <label className="pick">Voice<select value={bot.voice} disabled={Boolean(busy) || track !== bot.track} onChange={(e) => onSave({ voice: e.target.value })}>{l.voices.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select></label>
         <label className="pick">Usual feeling<select value={bot.style} disabled={Boolean(busy)} onChange={(e) => onSave({ style: e.target.value })}>{BHAAV.map((b) => <option key={b.id} value={b.id}>{b.en}</option>)}</select></label>
-        {changed && <button className="next" disabled={Boolean(busy)} onClick={() => onRewrite(prompt.trim(), track)}>{busy === "rewrite" ? "Writing" : "Write new lines"}</button>}
-        {busy === "rewrite" && <Rolling>Sarvam 105B is writing new lines</Rolling>}
+        {changed && <button className="next" disabled={Boolean(busy)} onClick={() => onRewrite(prompt.trim(), track)}>{busy === "rewrite" ? "Rewriting" : "Write new scenes"}</button>}
+        {busy === "rewrite" && <Rolling>Sarvam 105B is getting them back into character</Rolling>}
         {problem && <p className="notice" role="alert">{problem}</p>}
       </div>
     </div>
-  );
-}
-
-function TrialRow({ bot, i, locked, waiting, problem, onSpeak, onLine }: {
-  bot: Bot; i: number; locked: boolean; waiting: ReadonlySet<string>; problem: string | undefined;
-  onSpeak: (slot: string) => void; onLine: (line: { text?: string; delivery?: string }) => void;
-}) {
-  const line = bot.lines[i]!, kind = KINDS.find((k) => k.id === line.kind)!, l = language(bot.track)!, b = bhaav(line.delivery);
-  const [text, setText] = useState(line.text);
-  useEffect(() => setText(line.text), [line.text]);
-  const main = `line-${i}`, older = [`compare-${i}-flash`, `compare-${i}-v3`], now = current(bot, main);
-  const takes = useMemo(() => [main, ...older].flatMap((s) => current(bot, s) ?? []), [bot, i]); // eslint-disable-line react-hooks/exhaustive-deps
-  const speaking = waiting.has(main), comparing = older.some((s) => waiting.has(s)), missed = now?.check?.words === "right" ? [] : now?.check?.missed ?? [];
-  return (
-    <li>
-      <div className="trial-head"><h4>{kind.name}</h4><p>{kind.why}</p></div>
-      <div className="trial-line">
-        {locked ? <p className="said" lang={l.code}>{line.text.split(" ").map((w, n) => <span key={n}>{missed.includes(n) ? <mark>{w}</mark> : w} </span>)}</p>
-          : <textarea className="said" lang={l.code} rows={1} maxLength={LIMITS.line} value={text} aria-label={`Line ${i + 1}, ${kind.name}`} onChange={(e) => setText(e.target.value.replace(/\n/g, " "))} />}
-        {line.en && <p>{line.en}</p>}
-        <div className="row">
-          {!locked && <label className="ink-pick" style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties}><span className="sr">Say it</span>
-            <select value={line.delivery} disabled={speaking} onChange={(e) => onLine({ delivery: e.target.value })}>{BHAAV.map((x) => <option key={x.id} value={x.id}>{x.en}</option>)}</select></label>}
-          {!locked && text.trim() !== line.text && text.trim() && <button className="play small" onClick={() => onLine({ text: text.trim() })}>Say the new line</button>}
-          {!locked && !now && !speaking && text.trim() === line.text && <button className="play small" onClick={() => onSpeak(main)}>{bot.takes[main] ? "Say it again" : "Say it"}</button>}
-          {!locked && now && takes.length < 3 && !comparing && <button className="plain-button" onClick={() => older.filter((s) => !current(bot, s)).forEach(onSpeak)}>Compare with older models</button>}
-        </div>
-        {problem && <p className="notice" role="alert">{problem}</p>}
-      </div>
-      <Lanes takes={takes} waiting={speaking ? "Speaking, then checking the words" : comparing ? "Asking v4 Flash and v3" : undefined} />
-    </li>
   );
 }
 
@@ -233,9 +202,9 @@ export function Greetings({ bot, locked, waiting, problems, onSpeak }: { bot: Bo
   const rows = [language(bot.track)!, ...TEN.filter((l) => l.id !== bot.track)];
   const some = Object.keys(bot.greetings).length > 0;
   return (
-    <section aria-label="Its greeting in other languages">
-      <h3>Its hello, in {TEN.length} Indian languages</h3>
-      <p>&ldquo;{bot.greetingEn}&rdquo; Translated by Mayura, from English.</p>
+    <section aria-label="Their hello in other languages">
+      <h3>The same hello in {TEN.length} languages</h3>
+      <p>&ldquo;{bot.greetingEn}&rdquo; They wrote their own. Mayura carried it into the others.</p>
       <ul className="finds hellos">
         {rows.map((l) => {
           const slot = `greet-${l.id}`, text = l.id === bot.track ? bot.greeting : bot.greetings[l.id], take = current(bot, slot);

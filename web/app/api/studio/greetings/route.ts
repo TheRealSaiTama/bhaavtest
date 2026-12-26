@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => null) as { bot?: unknown } | null;
     const { takes: _, ...bot } = await mine(body?.bot);
     const todo = TEN.filter((l) => l.id !== bot.track && !bot.greetings[l.id]);
-    if (todo.length) {
+    if (todo.length && bot.greetingEn) {
       const said = { ...bot.greetings };
       await paid(bot.id, "text", Math.ceil((bot.greetingEn.length * todo.length) / 4), async () => { // translation costs far less than speech
         for (let i = 0; i < todo.length; i += 2) // Mayura limits how fast you can ask

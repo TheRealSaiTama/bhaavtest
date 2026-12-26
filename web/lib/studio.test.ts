@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { appraise, ballots } from "./score.ts";
+import { DIALECTS, dialectOf } from "./dialects.ts";
 import { namesPrivateModel } from "./guard.ts";
 import { level, LEVEL, lufs, readWav, writeWav } from "./loudness.ts";
-import { blindSet, clean, clipUrl, compare, current, inScript, KINDS, language, LANGUAGES, readDraft, readSetup, strays, tagged, verdict, voiceLike, woman, type Bot, type Take } from "./studio.ts";
+import { blindSet, brief, clean, clipUrl, compare, current, inScript, KINDS, language, LANGUAGES, readRole, rough,  strays, tagged, verdict, voiceLike, withMeaning, woman, type Bot, type Take } from "./studio.ts";
 
 const asked = "धीरे बोलो, बच्चा अभी-अभी सोया है।";
 test("words that match pass without asking Prism", () => {
@@ -28,6 +30,13 @@ test("a borrowed word with an Indian ending is left to Prism", () => {
   assert.deepEqual(compare("ছায়াকে তোর phone খেতে দেব", "ছায়াকে তোর ফোন খেতে দেবো").missed, []);
   assert.deepEqual(compare("तू train करने का वादा करे", "तू ट्रेन करने का वाक करे").missed, [4]); // v3 really did this
 });
+test("dialect that Saaras spelled the standard way was still said", () => {
+  const right = (a: string, b: string, sure: number | null = null) => verdict(compare(a, b), b, sure, /\d/.test(a)).words;
+  assert.equal(right("इब यो घी तेरे बदन में कोन्या पचै, लट्ठ तोड़ण लाग रही सै", "इब यो घी तेरे बदन में कोन्या पचे लट्ठ तोड़न लाग रही सै"), "right");
+  assert.equal(right("अरे यो squat क्यूँ बिगाड़ दिया", "अरे यो स्क्वाड क्यों बिगाड़ दिया", 0.87), "right");
+  assert.equal(right("अभी ₹5000 दो", "अभी पाँच शून्य शून्य शून्य दो", 0.84), "unsure"); // money needs more certainty
+  assert.equal(right("ज़्यादा मज़बूत घुटने भी", "ज़्यादा मज़बूत घुटने ही", 0.88), "unsure");
+});
 test("a doubled word written down as one word was still said", () => {
   assert.deepEqual(compare("गर्दी हळू-हळू पुढे सरकतीये", "गर्दी हळूहळू पुढे सरकतीये").missed, []);
   const c = compare("गर्दी हळू-हळू पुढे", "गर्दी हळू माइनस हळू पुढे");
@@ -43,21 +52,43 @@ test("small spelling differences aren't missing words", () => {
   assert.deepEqual(compare("அவர்கள் இங்கே, வெளியே நிற்கிறார்கள்.", "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்").missed, []);
 });
 
-const draft = () => ({ scene: "", name: "Coach_Balwant", prompt: "You are a coach.", voice: "nobody", style: "angry", greeting: "Come on!", ...Object.fromEntries(KINDS.map((k) => [k.id, "Go down"])), turns_delivery: "fear", numbers_delivery: "angry" }) as Record<string, unknown>;
-const said = () => ({ greeting: "चलो!", ...Object.fromEntries(KINDS.map((k) => [k.id, "नीचे <angry>जाओ"])) }) as Record<string, unknown>;
-test("a reply is only used when it's complete, and tags in it are removed", () => {
-  const l = language("hinglish")!, d = readDraft(draft(), l)!, s = readSetup(d, said(), l)!;
-  assert.equal(s.name, "Coach Balwant");
-  assert.equal(s.voice, l.voices[0]!.id);
-  assert.equal(s.lines[0]!.text, "नीचे angry जाओ");
-  assert.equal(s.lines.find((x) => x.kind === "whisper")!.delivery, "whisper");
-  assert.equal(s.lines.find((x) => x.kind === "turns")!.delivery, "fear");
-  assert.equal(s.lines.find((x) => x.kind === "numbers")!.delivery, "sad");
-  assert.equal(readDraft({ ...draft(), turns: undefined }, l), null);
-  assert.equal(readDraft({ ...draft(), numbers: "the bill was ₹450. _delivery: slow and heavy" }, l)!.lines.find((x) => x.kind === "numbers")!.en, "The bill was ₹450.");
-  assert.equal(readDraft(null, l), null);
-  assert.equal(readSetup(d, { ...said(), greeting: "<>" }, l), null);
-  assert.equal(readSetup(readDraft(draft(), language("en")!)!, null, language("en")!)!.greeting, "Come on!");
+const role = (more = {}) => ({ who: "A man of 45 from Rohtak who coaches wrestlers.", speaker: "man", talk: "", scene: "A boy bends his back.", name: "Tau Coach", voice: "nobody", style: "angry", greeting: "अरे रै छोरे, यो के सै?",
+  escalation: "तन्ने लट्ठ का बेरा सै के?", codeswitch: "यो squat का form कसूता खराब सै।", codeswitch_delivery: "confused", numbers: "मन्ने ₹५०० की शर्त हारी थी।", numbers_delivery: "angry", whisper: "चुप, ताऊ सुण लेगा।", turns: "बैठ! उठ! फेर बैठ!", turns_delivery: "fear", prompt: "You are Tau Coach.", ...more }) as Record<string, unknown>;
+const hing = language("hinglish")!;
+test("a character is only used when it's complete, clean and in one voice", () => {
+  const r = readRole(role(), hing)!;
+  assert.equal(r.voice, "ratan_hi_sports");
+  assert.equal(readRole(role({ speaker: "woman", who: "A woman of 60." }), hing)!.voice, "roopa_hi_companion");
+  assert.equal(r.lines.find((x) => x.kind === "whisper")!.delivery, "whisper");
+  assert.equal(r.lines.find((x) => x.kind === "turns")!.delivery, "fear");
+  assert.equal(r.lines.find((x) => x.kind === "numbers")!.delivery, "sad"); // angry isn't one of its feelings
+  assert.equal(r.lines.find((x) => x.kind === "numbers")!.text, "मन्ने ₹500 की शर्त हारी थी।");
+  assert.equal(rough(r, hing), 0);
+  assert.equal(readRole(role({ whisper: undefined }), hing), null);
+  assert.equal(readRole(role({ name: "ताऊ पहलवान" }), hing), null);
+  assert.equal(readRole(null, hing), null);
+  assert.equal(readRole(role({ greeting: "<angry>आ जा (laughs) _delivery: loud" }), hing)!.greeting, "angry आ जा");
+});
+test("the best try is the one that sounds most like the person", () => {
+  const n = (more: object) => rough(readRole(role(more), hing)!, hing);
+  assert.ok(n({ numbers: "पाँच सौ की शर्त हारी थी।" }) > 0);
+  assert.ok(n({ turns: "बैठ जा अब।" }) > 0);
+  assert.ok(n({ escalation: "तू काय करतोस, माझी गाडी आहे?" }) >= 6); // Marathi, when Mumbai Hindi was asked for
+  assert.ok(n({ greeting: "रै छोरे, यो के करण लाग रह्या सै?" }) > 0); // copied from the guide
+  assert.ok(n({ who: "She is a woman of 60 from Pune." }) > 0);
+});
+test("subtitles are English or nothing, and they never touch the line", () => {
+  const r = readRole(role(), hing)!, s = withMeaning(r, { greeting: "hey boy, what is this?", escalation: "तन्ने बेरा सै", codeswitch: "This form is awful.", numbers: "I lost a ₹500 bet.", whisper: "Quiet, uncle will hear.", turns: "Sit. Up. Again." });
+  assert.equal(s.greetingEn, "Hey boy, what is this?");
+  assert.equal(s.lines[0]!.en, "");
+  assert.deepEqual(s.lines.map((x) => x.text), r.lines.map((x) => x.text));
+});
+test("naming a place changes how they talk", () => {
+  assert.equal(dialectOf("A Haryanvi gym coach", "hinglish")!.name, "Haryanvi");
+  assert.equal(dialectOf("A tea stall uncle in Madurai", "ta")!.name, "Madurai Tamil");
+  assert.equal(dialectOf("A tea stall uncle in Madurai", "hi"), null);
+  for (const l of LANGUAGES) assert.ok(brief(l, "a tailor", () => 0.99).includes("How this person talks: "));
+  for (const d of DIALECTS) for (const t of d.track) assert.ok(inScript(d.like, language(t)!), d.name);
 });
 test("Roman-script Tamil is caught, and mixed Hinglish is fine", () => {
   assert.ok(!inScript("Vanakkam, ungalukku udhavathaan", language("ta")!));
@@ -122,4 +153,18 @@ test("the ready-made voices are complete, up to date and need nothing from Sarva
     b.lines.forEach((_, i) => assert.ok(current(b, `line-${i}`), `${b.name} line ${i}`));
     assert.ok(!/otp|\bpin\b|password/i.test(b.lines.map((x) => x.en).join(" ")));
   }
+});
+
+const spoken = (over: Partial<Take>): Take => ({ key: "k", text: "a b c d", lang: "hi-IN", voice: "v", model: "latest", delivery: "angry", seconds: 2, ms: 900, lufs: -18, check: { heard: "", words: "right", by: "Saaras", missed: [] }, ...over });
+const cast = { id: "x", idea: "", name: "Tau", prompt: "", track: "hinglish", voice: "v", style: "angry", greeting: "", greetingEn: "", greetings: {}, published: true, lines: [{ kind: "turns", text: "a b c d", en: "", delivery: "angry" }],
+  takes: { "line-0": spoken({ key: "scene" }), "blind-angry": spoken({ key: "one" }), "blind-sad": spoken({ key: "two", delivery: "sad" }) } } as unknown as Bot;
+test("no score until ten people have judged the feeling and the character", () => {
+  assert.equal(appraise(cast, {}).sold, null);
+  assert.equal(appraise(cast, { one: { angry: 10 }, two: { sad: 10 } }).sold, null); // nobody was asked if they believed it
+  assert.equal(appraise(cast, { one: { angry: 10 }, two: { sad: 9 }, "sold-scene": { 5: 12 } }).sold, null);
+  const best = appraise(cast, { one: { angry: 10 }, two: { sad: 10 }, "sold-scene": { 5: 10 } });
+  assert.equal(best.sold, 100); assert.ok(best.verified); assert.equal(best.belief.mean, 5);
+  // Half the feelings heard and a middling belief, with every word right: 20 + 20 + 20.
+  assert.equal(appraise(cast, { one: { angry: 5, sad: 5 }, two: { sad: 5, plain: 5 }, "sold-scene": { 3: 10 } }).sold, 60);
+  assert.deepEqual(ballots(cast), ["one", "two", "sold-scene"]);
 });
