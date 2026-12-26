@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { appraise, ballots } from "./score.ts";
+import { faceUrl, LOOK, readLook } from "./look.ts";
 import { DIALECTS, dialectOf } from "./dialects.ts";
 import { namesPrivateModel } from "./guard.ts";
 import { level, LEVEL, lufs, readWav, writeWav } from "./loudness.ts";
-import { blindSet, brief, clean, clipUrl, compare, current, inScript, KINDS, language, LANGUAGES, readRole, rough,  strays, tagged, verdict, voiceLike, withMeaning, woman, type Bot, type Take } from "./studio.ts";
+import { blindSet, brief, clean, clipUrl, compare, current, inScript, KINDS, language, LANGUAGES, LIMITS, readRole, readTelling, retellBrief, rough, shorten, STORIES, strays, tagged, verdict, voiceLike, withMeaning, woman, type Bot, type Take } from "./studio.ts";
 
 const asked = "धीरे बोलो, बच्चा अभी-अभी सोया है।";
 test("words that match pass without asking Prism", () => {
@@ -53,16 +54,14 @@ test("small spelling differences aren't missing words", () => {
 });
 
 const role = (more = {}) => ({ who: "A man of 45 from Rohtak who coaches wrestlers.", speaker: "man", talk: "", scene: "A boy bends his back.", name: "Tau Coach", voice: "nobody", style: "angry", greeting: "अरे रै छोरे, यो के सै?",
-  escalation: "तन्ने लट्ठ का बेरा सै के?", codeswitch: "यो squat का form कसूता खराब सै।", codeswitch_delivery: "confused", numbers: "मन्ने ₹५०० की शर्त हारी थी।", numbers_delivery: "angry", whisper: "चुप, ताऊ सुण लेगा।", turns: "बैठ! उठ! फेर बैठ!", turns_delivery: "fear", prompt: "You are Tau Coach.", ...more }) as Record<string, unknown>;
+  angry: "बैठ जा सीधा! तेरा squat देख कै भैंस भी हाँस पड़ी सै। इब तू उसतै माफी माँग!", happy: "छोरे नै आज ₹५०० की शर्त जीत ली सै! पूरी गली नाचै सै, अर मैं सबतै आगै!", sad: "पुराना संदूक खोल्या था। भीतर बाबू का जूता मिल्या सै। आज भी उसमें मिट्टी सै।", fear: "रै, यो ताला किसनै खोल्या? भीतर कोए सांस लेवै सै। मेरी सीटी बी गायब सै!", whisper: "चुप, ताऊ सुण लेगा। लाड्डू मन्ने खाए सैं। दोष बिल्ली पै गेर दे।", prompt: "You are Tau Coach.", ...more }) as Record<string, unknown>;
 const hing = language("hinglish")!;
 test("a character is only used when it's complete, clean and in one voice", () => {
   const r = readRole(role(), hing)!;
   assert.equal(r.voice, "ratan_hi_sports");
   assert.equal(readRole(role({ speaker: "woman", who: "A woman of 60." }), hing)!.voice, "roopa_hi_companion");
-  assert.equal(r.lines.find((x) => x.kind === "whisper")!.delivery, "whisper");
-  assert.equal(r.lines.find((x) => x.kind === "turns")!.delivery, "fear");
-  assert.equal(r.lines.find((x) => x.kind === "numbers")!.delivery, "sad"); // angry isn't one of its feelings
-  assert.equal(r.lines.find((x) => x.kind === "numbers")!.text, "मन्ने ₹500 की शर्त हारी थी।");
+  assert.deepEqual(r.lines.map((x) => [x.kind, x.delivery]), STORIES.map((k) => [k.id, k.id]));
+  assert.ok(r.lines[1]!.text.includes("₹500"));
   assert.equal(rough(r, hing), 0);
   assert.equal(readRole(role({ whisper: undefined }), hing), null);
   assert.equal(readRole(role({ name: "ताऊ पहलवान" }), hing), null);
@@ -71,17 +70,41 @@ test("a character is only used when it's complete, clean and in one voice", () =
 });
 test("the best try is the one that sounds most like the person", () => {
   const n = (more: object) => rough(readRole(role(more), hing)!, hing);
-  assert.ok(n({ numbers: "पाँच सौ की शर्त हारी थी।" }) > 0);
-  assert.ok(n({ turns: "बैठ जा अब।" }) > 0);
-  assert.ok(n({ escalation: "तू काय करतोस, माझी गाडी आहे?" }) >= 6); // Marathi, when Mumbai Hindi was asked for
+  assert.ok(n({ sad: "बाबू का जूता।" }) > 0);
+  assert.ok(n({ happy: "Aaj toh kamaal ho gaya bhai! Poori gali naach rahi hai! Sabse aage main!" }) > 0);
+  assert.ok(n({ angry: "तू काय करतोस, माझी गाडी आहे? बाजूला हो!" }) >= 6); // Marathi, when Mumbai Hindi was asked for
   assert.ok(n({ greeting: "रै छोरे, यो के करण लाग रह्या सै?" }) > 0); // copied from the guide
   assert.ok(n({ who: "She is a woman of 60 from Pune." }) > 0);
 });
 test("subtitles are English or nothing, and they never touch the line", () => {
-  const r = readRole(role(), hing)!, s = withMeaning(r, { greeting: "hey boy, what is this?", escalation: "तन्ने बेरा सै", codeswitch: "This form is awful.", numbers: "I lost a ₹500 bet.", whisper: "Quiet, uncle will hear.", turns: "Sit. Up. Again." });
+  const r = readRole(role(), hing)!, s = withMeaning(r, { greeting: "hey boy, what is this?", angry: "तन्ने बेरा सै", happy: "The boy won a ₹500 bet!", sad: "Father's shoe still has mud on it.", fear: "Who opened this lock?", whisper: "tera mera ye sab hai aur kya", look_beard: "full", look_hat: "crown" });
   assert.equal(s.greetingEn, "Hey boy, what is this?");
   assert.equal(s.lines[0]!.en, "");
+  assert.equal(s.lines[4]!.en, ""); // Hindi typed in English letters isn't a subtitle
+  assert.equal(s.look!.beard, "full");
   assert.deepEqual(s.lines.map((x) => x.text), r.lines.map((x) => x.text));
+});
+test("a story that runs long ends on a whole sentence", () => {
+  const t = "एक बात सुण। भैंस नै आज मेरी सीटी खा ली सै! इब जद भी वा सांस लेवै सै, पूरी गली squat मारण लाग जावै सै।";
+  assert.equal(shorten(t, 60), "एक बात सुण। भैंस नै आज मेरी सीटी खा ली सै!");
+  assert.equal(shorten(t, 500), t);
+});
+test("a new telling is checked like everything else they say", () => {
+  const good = { twist: "", story: "भैंस नै मेरी सीटी खा ली सै! इब वा सांस लेवै तो गली squat मारै सै", meaning: "The buffalo ate my whistle!" };
+  assert.deepEqual(readTelling(good, hing), { text: `${good.story}।`, en: good.meaning });
+  assert.equal(readTelling({ ...good, story: "Bhains ne meri seeti kha li hai bhai log" }, hing), null);
+  assert.equal(readTelling({ ...good, story: `${good.story} `.repeat(4) }, hing), null); // cut short, it wouldn't match its subtitle
+  assert.ok(readTelling({ ...good, story: `${good.story}। `.repeat(4) }, hing, true)!.text.length <= LIMITS.story);
+  assert.equal(readTelling(null, hing), null);
+  assert.match(retellBrief(hing, { idea: "a Haryanvi coach", prompt: "You are Tau." }, "sad", ["He lost his shoe."], () => 0), /He lost his shoe\./);
+});
+test("every character gets a face, even when 105B forgets parts of it", () => {
+  for (const name of ["Tau", "Billa Coach", "Dadi Champa", "x"]) for (const w of [true, false]) {
+    const l = readLook({ hair: "a crown", clothes: "saree" }, name, w);
+    for (const [k, all] of Object.entries(LOOK)) assert.ok((all as readonly string[]).includes(l[k as keyof typeof LOOK]), `${name} ${k}`);
+    assert.equal(l.clothes, "saree"); if (w) assert.equal(l.beard, "none");
+    assert.deepEqual(readLook(null, name, w), readLook(null, name, w));
+  }
 });
 test("naming a place changes how they talk", () => {
   assert.equal(dialectOf("A Haryanvi gym coach", "hinglish")!.name, "Haryanvi");
@@ -151,6 +174,11 @@ test("the ready-made voices are complete, up to date and need nothing from Sarva
       assert.ok(readFileSync(new URL(`../public${clipUrl(take.key)}`, import.meta.url)).length > 5000);
     }
     b.lines.forEach((_, i) => assert.ok(current(b, `line-${i}`), `${b.name} line ${i}`));
+    assert.deepEqual(b.lines.map((x) => x.kind), STORIES.map((k) => k.id));
+    // A new telling is a file too, so asking for one calls nobody.
+    b.lines.forEach((x, i) => b.spare![i]!.forEach((o) => { assert.notEqual(o.line.text, x.text); assert.equal(o.line.delivery, x.delivery); assert.ok(current({ ...b, lines: b.lines.map((y, k) => (k === i ? o.line : y)), takes: { [`line-${i}`]: o.take } }, `line-${i}`)); assert.ok(readFileSync(new URL(`../public${clipUrl(o.take.key)}`, import.meta.url)).length > 5000); }));
+    for (const f of ["rest", "talk", ...STORIES.map((k) => k.id)] as const) assert.ok(readFileSync(new URL(`../public${faceUrl(b.portrait![f as "rest"]!)}`, import.meta.url)).length > 5000);
+    assert.deepEqual(readLook(b.look, b.name, woman(b.voice)), b.look);
     assert.ok(!/otp|\bpin\b|password/i.test(b.lines.map((x) => x.en).join(" ")));
   }
 });

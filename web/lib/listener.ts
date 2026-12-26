@@ -13,3 +13,5 @@ export async function listener(): Promise<string> {
   jar.set(NAME, id, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 365, path: "/" });
   return id;
 }
+/** The same ID, for pages, which may read a cookie but can't set one. */
+export async function seen(): Promise<string | null> { const v = (await cookies()).get(NAME)?.value; return v && UUID.test(v) ? v : null; }

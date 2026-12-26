@@ -36,6 +36,31 @@ export function level(): number {
   return Math.sqrt(sum / ear.wave.length);
 }
 
+let bins: Uint8Array<ArrayBuffer> | null = null;
+/** How loud and how bright the sound is right now. Bright vowels like "ee" stretch a mouth, dark ones like "oo" round it. */
+export function sound(): { level: number; bright: number } {
+  if (!ear) return { level: 0, bright: 0.5 };
+  bins ??= new Uint8Array(ear.node.frequencyBinCount);
+  ear.node.getByteFrequencyData(bins);
+  const hz = ear.node.context.sampleRate / ear.node.fftSize, sum = (lo: number, hi: number) => { let s = 0; for (let i = Math.floor(lo / hz); i < hi / hz; i++) s += bins![i]!; return s / ((hi - lo) / hz); };
+  const low = sum(250, 900), high = sum(1700, 3400);
+  return { level: level(), bright: low + high < 8 ? 0.5 : Math.min(1, Math.max(0, (high / (low + 1) - 0.25) * 1.25)) };
+}
+
+/** The shutter meeting in the middle: a low thump with a little rattle on top. */
+export function thud() {
+  try {
+    const ctx = context(), t = ctx.currentTime, body = ctx.createOscillator(), low = ctx.createGain(), rattle = ctx.createBufferSource(), high = ctx.createGain(), tone = ctx.createBiquadFilter();
+    body.frequency.setValueAtTime(130, t); body.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+    low.gain.setValueAtTime(0.5, t); low.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    const noise = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate), d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.035)) * (0.6 + 0.4 * Math.sin(i / 90));
+    rattle.buffer = noise; tone.type = "bandpass"; tone.frequency.value = 1400; high.gain.value = 0.16;
+    body.connect(low).connect(ctx.destination); rattle.connect(tone).connect(high).connect(ctx.destination);
+    body.start(t); body.stop(t + 0.32); rattle.start(t);
+  } catch { /* it's only a sound */ }
+}
+
 const forms = new WeakMap<Loaded, Form>();
 /** The clip as a solid. Worked out once, and only when something wants to draw it. */
 export function formOf(clip: Loaded, usual?: number | null): Form {

@@ -1,0 +1,42 @@
+{
+ "kusum": {
+  "portrait": {
+   "confused": "/f/kusum-confused-09997a3b.webp",
+   "happy": "/f/kusum-happy-986a5963.webp",
+   "rest": "/f/kusum-rest-7cfe6bfa.webp",
+   "talk": "/f/kusum-talk-cec08dec.webp"
+  }
+ },
+ "dard": {
+  "portrait": {
+   "confused": "/f/dard-confused-b5c23008.webp",
+   "happy": "/f/dard-happy-3ea8e65f.webp",
+   "rest": "/f/dard-rest-f833ad02.webp",
+   "talk": "/f/dard-talk-c3bd670e.webp"
+  }
+ },
+ "shinde": {
+  "portrait": {
+   "confused": "/f/shinde-confused-9ddd5271.webp",
+   "happy": "/f/shinde-happy-ce4db0eb.webp",
+   "rest": "/f/shinde-rest-1f124e4a.webp",
+   "talk": "/f/shinde-talk-dc097703.webp"
+  }
+ },
+ "taar": {
+  "portrait": {
+   "confused": "/f/taar-confused-6ec2c151.webp",
+   "happy": "/f/taar-happy-c2a2357b.webp",
+   "rest": "/f/taar-rest-baffaae7.webp",
+   "talk": "/f/taar-talk-ceef107e.webp"
+  }
+ },
+ "googly": {
+  "portrait": {
+   "confused": "/f/googly-confused-a8098c31.webp",
+   "happy": "/f/googly-happy-65c0ee0a.webp",
+   "rest": "/f/googly-rest-84ceaaca.webp",
+   "talk": "/f/googly-talk-2d8196e4.webp"
+  }
+ }
+}

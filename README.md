@@ -4,7 +4,7 @@
 
 Speech tests usually check whether the words came out right. They don't check whether a whisper sounds like a whisper, or whether anger sounds angry. BhaavTest asks human listeners instead, using clips from Sarvam's latest TTS model next to plain readings and real people.
 
-You can also bring your own bot. Say who you want to hear, and Sarvam casts them, gives them five scenes in their own dialect, and lets real people decide if they believed it.
+You can also bring your own bot. Say who you want to hear, and Sarvam casts them. They get a face that speaks, five stories in their own dialect, and an interrogation by five AI judges. Then real people decide if they believed it.
 
 Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track.
 
@@ -22,7 +22,9 @@ Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track
 | Results: a confusion matrix, each language, and clips with right words but the wrong feeling | Working, fills up as people answer |
 | Crash lab: plain, directed and human versions in step, drawn as solids you can turn | Working |
 | Stress ladder with a 1 to 5 lever | Working |
-| Live auditions: cast a character, direct five scenes, compare models, publish it for blind judging | Working |
+| Live auditions: cast a character, hear five stories, ask for a new one, compare models, publish it for blind judging | Working |
+| Portraits that lip-sync, blink and change expression with the voice | Working |
+| Judge lab: five AI judges question the character out loud, one by one | Working |
 | 3D voices that move with the sound, and a 3D board of what people heard | Working |
 | Four ready-made voices that need no key and no database | Working |
 
@@ -40,13 +42,35 @@ The results use the same engine as a pegboard: rows are what the voice was told,
 
 ## Live auditions
 
-`/studio` turns one line, such as "a Haryanvi gym coach roasting your squat", into a character who performs in a few seconds.
+`/studio` turns one line, such as "a Haryanvi gym coach roasting your squat", into a character with a face who performs in a few seconds.
 
 1. **Sarvam 105B writes the character in their own tongue.** It decides who they are, how they talk and what's going wrong in front of them, and only then what they say. Naming a place brings in a dialect guide (`web/lib/dialects.ts`), so a coach from Rohtak says सै and कोन्या, and an auto driver from Dadar says अपुन and इधरिच. English subtitles are written last, in a separate step, so they can't shape the line.
-2. **They play five scenes:** they snap, two languages tangle in one breath, money comes up, they drop to a hush, and everything happens at once. These are the hard cases for a voice model, played as real moments. Any scene can be switched to v4 Flash or v3 while it plays.
+2. **They tell five tiny stories:** angry, happy, sad, scared and whispered. Each starts in the middle and ends on a sting, because 105B has to decide the twist before it writes the story. **New story** on any of them writes and records a fresh one, and it's told what it has already used. Any story can be switched to v4 Flash or v3 while it plays.
 3. **Saaras writes down what it heard**, and Prism settles spelling differences. A line is "unclear" unless Prism is at least 90% sure and no word is missing. On its own, Prism once passed a price that was read out letter by letter.
 4. **Mayura carries their hello into ten Indian languages.**
-5. **Strangers judge it blind.** They hear one neutral sentence three ways and name the feeling, then hear one scene and say how far they believed it.
+5. **Strangers judge it blind.** They hear one neutral sentence three ways and name the feeling, then hear one story and say how far they believed it.
+
+### A face that speaks
+
+105B picks what the character looks like along with who they are. The site draws that face at once and moves it from the sound itself: loudness opens the jaw, brightness widens the lips, and the feeling sets the brows, the eyes and the shape of the rings around the head (`web/lib/rig.ts`).
+
+If there's a Gemini key, an image model then paints the same character: one resting frame, one mid-word with the eyes shut, and one for each feeling. The frames line up, so the browser finds the mouth, jaw and eyes by comparing them, cuts them out, and moves them with the voice (`web/lib/mask.ts`). Without a key, or when Gemini says no, the drawn face stays. Gemini only paints. Every word and every voice comes from Sarvam.
+
+### The judge lab
+
+`/judges/[voice]` puts the character in front of five judges, one after another. Sarvam 105B writes a situation out of that character's own life for each of them. The character answers out loud in their dialect, and the judge reacts with two marks.
+
+| Judge | Looks at |
+| --- | --- |
+| Masterni Kusum | Dialect |
+| Ustad Dard | Emotional punch |
+| Havaldar Shinde | Realism |
+| DJ Taar | Delivery, from the measured pace, pitch and loudness |
+| Nani Googly | Staying in character when the question makes no sense |
+
+The judges are a text model. They read the words, what Saaras wrote down and what we measured, and they can't hear. So their marks sit next to the human votes and never go into the score. What was measured also puts a ceiling on what they can give: lost words cap "believed" at 5, and a flat shout caps "feeling" at 6. A reaction that quotes a number nobody measured is thrown away. The rules are in `web/lib/judges.ts`.
+
+The four ready-made voices play a saved run, with no calls to anyone.
 
 ### Did the voice sell the character?
 
@@ -69,6 +93,9 @@ Every visitor's build costs real credits, so the server books the cost in the da
 | New voices for everyone | 40 a day (`STUDIO_DAILY_BUILDS`), 100 in total |
 | Characters spoken for one voice | 1,600 |
 | Characters spoken for everyone | 20,000 a day, 50,000 in total |
+| Portrait frames painted | 11 for one voice, 150 a day for everyone (`PORTRAIT_DAILY`) |
+
+New stories and judge runs count towards the 1,600 characters. The last 170 are kept back for the blind test, so a voice can always be published.
 
 The same words in the same voice are only ever paid for once. Ideas, edited lines and published bots are checked for sexual content, hate, scams and real people before anything is spoken or shown.
 
@@ -146,7 +173,7 @@ To put it online:
 
 1. Create a [Supabase](https://supabase.com) project, open the SQL Editor, and run `web/supabase.sql` and then `web/supabase-studio.sql`.
 2. Import this repo in [Vercel](https://vercel.com) and set the root directory to `web`.
-3. Add the settings from `web/.env.example` under Environment Variables, then deploy. The three studio settings are optional: without them, only the ready-made voices perform.
+3. Add the settings from `web/.env.example` under Environment Variables, then deploy. The studio settings are optional: without them, only the ready-made voices perform, and without the Gemini key every face is drawn.
 
 Without Supabase the game still works online, but it tells people their answers aren't being saved.
 
@@ -189,12 +216,14 @@ People are only stored as a random code. To remove someone, run `bench\human.py 
 | Product | What it does here |
 | --- | --- |
 | Sarvam's latest TTS model, v4 Flash and v3 | Speak every test line (`bench/run.py`) and every studio voice (`web/lib/sarvam.ts`) |
-| Sarvam 105B | Writes each character: who they are, their dialect, voice, hello, five scenes and subtitles (`web/lib/studio.ts`) |
+| Sarvam 105B | Writes each character: who they are, their dialect, voice, hello, look, five stories and subtitles (`web/lib/studio.ts`). Plays all five judges, and answers them in character (`web/lib/judges.ts`) |
 | Mayura | Translates the neutral line (`bench/translate.py`) and each bot's hello |
 | Saaras | Writes down every clip, so lost or changed words are caught (`bench/listen.py`, `web/lib/sarvam.ts`) |
 | Prism | Decides whether a different spelling is still the same word, and turns away unsafe ideas |
 
-Every voice is AI-generated unless the site marks it as human.
+Portraits are painted by Gemini 3.1 Flash Image and animated in the browser. Nothing else on the site uses it.
+
+Every voice and portrait is AI-generated unless the site marks it as human.
 
 ## Credits
 

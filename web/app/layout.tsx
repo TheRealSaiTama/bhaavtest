@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Mark } from "@/components/Mark";
 import { Nav } from "@/components/Nav";
+import { Shutter } from "@/components/Shutter";
 import "@fontsource-variable/anek-devanagari/standard.css";
 import "@fontsource-variable/anek-bangla/standard.css";
 import "@fontsource-variable/anek-gujarati/standard.css";
@@ -33,9 +34,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <Nav />
         </header>
         <main id="content" tabIndex={-1}>{children}</main>
+        <Shutter />
         <footer className="foot">
           <p className="brand"><Mark size={26} /> BhaavTest</p>
-          <p>Built by Team SaiTama for the Sarvam Year-End Hackathon 2026. Every voice is AI-generated unless it&apos;s marked as human. <a href="https://github.com/TheRealSaiTama/bhaavtest">See the code</a></p>
+          <p>Built by Team SaiTama for the Sarvam Year-End Hackathon 2026. Every voice and portrait is AI-generated unless it&apos;s marked as human. <a href="https://github.com/TheRealSaiTama/bhaavtest">See the code</a></p>
         </footer>
       </body>
     </html>

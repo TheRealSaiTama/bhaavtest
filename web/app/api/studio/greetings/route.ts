@@ -18,7 +18,9 @@ export async function POST(request: Request) {
           await Promise.all(todo.slice(i, i + 2).map(async (l) => { const t = clean(await translate(bot.greetingEn, l, voiceLike(l, bot.voice).id), LIMITS.line + 60); if (t) said[l.id] = t; }));
       });
       bot.greetings = said;
-      await studioStore!.save({ ...bot, greetings: said });
+      // Translating takes a while, and a story may have been rewritten since.
+      const { takes: __, portrait: ___, ...now } = await mine(bot.id);
+      await studioStore!.save({ ...now, greetings: { ...now.greetings, ...said } });
     }
     return { greetings: bot.greetings };
   });

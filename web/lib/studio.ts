@@ -1,4 +1,5 @@
 import { DIALECTS, talk } from "./dialects.ts";
+import { LOOK, readLook, type Look, type Portrait } from "./look.ts";
 import { BHAAV, type Track } from "./types.ts";
 
 /** What the studio knows without calling anyone. Pure, so every rule here can be tested. */
@@ -42,17 +43,26 @@ export const strays = (t: string, l: Language) => [...t].some((ch) => /\p{L}/u.t
 /** The ten the greeting is put into. Hinglish and English are ways of writing, not extra translations. */
 export const TEN = LANGUAGES.filter((l) => l.id !== "hinglish" && l.id !== "en");
 
-export type Kind = "escalation" | "codeswitch" | "numbers" | "whisper" | "turns";
-export const KINDS: { id: Kind; name: string; why: string }[] = [
+export type Feeling = "angry" | "happy" | "sad" | "fear" | "whisper";
+/** Characters cast before the stories came along have these four instead. */
+type Older = "escalation" | "codeswitch" | "numbers" | "turns";
+export type Kind = Feeling | Older;
+export const STORIES: { id: Feeling; name: string; why: string }[] = [
+  { id: "angry", name: "They snap", why: "The moment patience runs out." },
+  { id: "happy", name: "Best day ever", why: "Good news they can't keep inside." },
+  { id: "sad", name: "It still hurts", why: "The thing they don't talk about." },
+  { id: "fear", name: "Did you hear that?", why: "Something is wrong, and it's close." },
+  { id: "whisper", name: "Keep this between us", why: "Urgent, and nobody else should hear." },
+];
+export const KINDS: { id: Kind; name: string; why: string }[] = [...STORIES,
   { id: "escalation", name: "They snap", why: "The moment patience runs out." },
   { id: "codeswitch", name: "Two tongues, one breath", why: "Home language and English, tangled the way people really talk." },
   { id: "numbers", name: "Money comes up", why: "Rupees, said like they hurt." },
-  { id: "whisper", name: "Keep this between us", why: "Urgent, and nobody else should hear." },
   { id: "turns", name: "All at once", why: "Quick bursts, no time to think." },
 ];
 
 export interface Line { kind: Kind; text: string; en: string; delivery: string }
-export interface Setup { name: string; prompt: string; voice: string; greeting: string; greetingEn: string; style: string; lines: Line[] }
+export interface Setup { look?: Look; air?: string; name: string; prompt: string; voice: string; greeting: string; greetingEn: string; style: string; lines: Line[] }
 export interface Verdict { heard: string; words: "right" | "wrong" | "unsure"; by: string; missed: number[] }
 /** One generated clip. `ms` is how long Sarvam took to make it. */
 export interface Take { key: string; text: string; lang: string; voice: string; model: StudioModel; delivery: string; seconds: number; ms: number; lufs: number | null; check: Verdict | null }
@@ -65,12 +75,24 @@ export interface Bot extends Setup {
   scene?: string;
   /** Ready-made voices only: who this is, in two words. */
   tag?: string;
+  /** Stories they've told before, in English, so a new telling is really new. */
+  told?: string[];
+  /** How they look, in one line for the painter. */
+  air?: string;
+  /** The drawn face, picked with the character. */
+  look?: Look;
+  /** Paintings of the same face, once they're ready. */
+  portrait?: Portrait;
+  /** Ready-made voices only: their face cut out, for lists. */
+  still?: string;
+  /** Ready-made voices only: other tellings of a story, by its place in `lines`. They're files, so a new telling costs nothing. */
+  spare?: Record<string, { line: Line; take: Take }[]>;
   /** Clips by the job they do: "line-0", "greet-ta", "compare-0-v3", "blind-angry". */
   takes: Record<string, Take>;
 }
 
 export const DELIVERIES = BHAAV.map((b) => b.id as string);
-export const LIMITS = { idea: 160, prompt: 700, line: 110, name: 40 };
+export const LIMITS = { idea: 160, prompt: 700, line: 110, story: 170, name: 40 };
 
 // Per day unless it says otherwise. Characters are what Sarvam charges for.
 export const CAPS = { visitorBuilds: 3, addressBuilds: 12, allBuilds: 100, botChars: 1600, dayChars: 20_000, allChars: 50_000 };
@@ -86,58 +108,83 @@ export const REFUSALS: Record<Refusal, string> = {
 /* ---- Writing the bot ---- */
 const delivery = { type: "string", enum: DELIVERIES };
 const text = { type: "string" }, object = (properties: Record<string, object>) => ({ type: "object", additionalProperties: false, required: Object.keys(properties), properties });
-/** The feelings each kind can have. They barely overlap, so five scenes never all come out angry. */
-const FELT: Record<Kind, string[]> = { escalation: ["angry"], codeswitch: ["happy", "confused"], numbers: ["sad", "fear", "confused", "happy"], whisper: ["whisper"], turns: ["happy", "angry", "fear"] };
-const felt = (k: Kind) => ({ type: "string", enum: FELT[k] });
 /** In the order a writer thinks: who this is, how they talk, what's happening, and only then what they say. Nothing here is a translation. */
 export const roleSchema = (l: Language) => object({
   who: text, speaker: { type: "string", enum: ["man", "woman"] }, talk: text, scene: text, name: { type: "string", pattern: "^[A-Z][A-Za-z' -]{2,28}$" }, voice: { type: "string", enum: l.voices.map((v) => v.id) }, style: delivery, greeting: text,
-  escalation: text, codeswitch: text, codeswitch_delivery: felt("codeswitch"), numbers: text, numbers_delivery: felt("numbers"), whisper: text, turns: text, turns_delivery: felt("turns"), prompt: text,
+  ...Object.fromEntries(STORIES.flatMap((k) => [[`${k.id}_twist`, text], [k.id, text]])), prompt: text,
 });
-/** What each line means, asked for afterwards, so English never shapes the line itself. */
-export const MEANING_SCHEMA = object({ greeting: text, ...Object.fromEntries(KINDS.map((k) => [k.id, text])) });
+/** What each story means, asked for afterwards, so English never shapes the story itself. Their face is cast in the same breath. */
+export const MEANING_SCHEMA = object({ greeting: text, ...Object.fromEntries(STORIES.map((k) => [k.id, text])), air: text, ...Object.fromEntries(Object.entries(LOOK).map(([k, v]) => [`look_${k}`, { type: "string", enum: v }])) });
+export const RETELL_SCHEMA = object({ twist: text, story: text, meaning: text });
 
 const WOMEN = ["roopa", "ritu", "simran", "aparna", "pooja", "chaitra", "suchitra", "ishita", "rupali", "kavitha"];
 export const woman = (voice: string) => WOMEN.includes(voice.split("_")[0]!);
 
-/** The model copies whatever example it's given, so each request gets one way for money to come up, and no figures. */
-const MONEY = ["a bet they lost", "what somebody standing nearby still owes them", "a price they beat down this morning", "the most anyone ever paid them", "what they'd pay to make this stop", "what the thing that just broke cost them", "a prize they won years ago and never shut up about", "what the rival next door dares to charge", "what they found in an old pocket", "what one hour of this is costing them"];
+/** What sets each story off. The model copies whatever example it's given, so every request draws one at random, and none has a figure in it. */
+const SPARKS: Record<Feeling, string[]> = {
+  angry: ["somebody used their most precious tool for something disgusting", "the same person made the same mistake again, in front of everyone", "somebody took credit for their work", "somebody called their work easy", "a relative arrived with free advice", "somebody touched the one thing nobody may touch", "a cheap copy of them has opened next door", "somebody fell asleep in the middle of their best moment"],
+  happy: ["the person who always doubted them just came to ask for help", "something they'd given up on suddenly worked", "the whole lane is talking about them today", "an old rival had to clap", "they got back something they lost years ago", "they beat somebody half their age", "somebody famous in their small world said their name", "the food came out exactly the way their mother made it"],
+  sad: ["an old photo fell out of something they were cleaning", "the one person who understood their work isn't around any more", "nobody came to the thing they prepared for all week", "their old tool broke, and it was a gift", "they heard a song from the year everything changed", "their child called, and hung up too soon", "the place where they learned everything has been torn down", "somebody younger kindly told them to rest"],
+  fear: ["something that was locked is now open", "they hear their own voice from the next room", "a sound that stops every time they stop", "the animal that is scared of nothing is hiding", "somebody they know is at the door, but that person left town years ago", "the light goes, and one thing in the room is still moving", "a thing they threw away this morning is back in its place", "somebody has written their name in the dust"],
+  whisper: ["they know who really did it", "they've hidden something, and somebody is about to sit on it", "the important person in the room is a fraud", "they broke it, and somebody else is getting the blame", "they've seen what's in the box", "the secret behind their famous trick is embarrassing", "they overheard a plan that isn't meant to be heard", "somebody in this room is only pretending to be asleep"],
+};
+export const spark = (k: Feeling, random = Math.random) => SPARKS[k][Math.floor(random() * SPARKS[k].length)]!;
+export const RULES = "Use things they can touch or smell, their tools, their food, a neighbour's name, a body part, an animal. Exaggerate wildly. Make people laugh out loud or make the hair stand up. No advice, no explaining, no customer-service politeness, no apps unless it's their job. Threats are ridiculous punishments, never bloody: no weapons, no wounds, nothing cut or broken off anyone. Only use a dialect word if you're sure what it means. No swear words, nothing gross, no curses on anyone's family, and nothing about gods, anyone's religion or caste, or how fat, thin, dark or pretty anyone is. They never ask for an OTP, a PIN, a password or a card number.";
+const SHAPE = `A story is a tiny scene, said out loud to one person while it's happening. Two or three short sentences, 14 to 22 words and never more than 150 letters in all, with full stops, commas, question marks and exclamation marks so an actor knows where to breathe. First sentence: we're already in the middle, with a named person or object. Then something specific happens. The last sentence is the twist, and it's the shortest and the best.`;
+const TWIST = "in English, under 12 words: the one detail nobody sees coming. Not the obvious ending, the second or third one you think of.";
+export const scriptOf = (l: Language) => (l.id === "hinglish" ? "Hindi words in Devanagari, English words in Latin letters" : l.script ? `the ${l.name} script, with an English word in Latin letters only if this person would really say it in English` : "Latin letters");
 
 export function brief(l: Language, idea: string, random = Math.random): string {
-  const script = l.id === "hinglish" ? "Hindi words in Devanagari, English words in Latin letters" : l.script ? `the ${l.name} script, with an English word in Latin letters only if this person would really say it in English` : "Latin letters";
   return `You write dialogue for Indian films. You grew up in this character's lane, so nobody you write ever sounds translated. You think in their tongue from the first word.
 
 How this person talks: ${talk(idea, l.id)}
-Write it in ${script}. Spell words the way they're spoken.
+Write it in ${scriptOf(l)}. Spell words the way they're spoken.
 
 Fill these in order.
 who: in English. Their age, their place, their trade, and the one thing they care about far too much.
-speaker: a man or a woman, the same as in who. Every verb they use about themselves has to match.
+speaker: a man or a woman, the same as in who, and whatever the idea leads people to expect. Every verb they use about themselves has to match.
 talk: six short phrases this person says all day, in their own tongue, separated by commas.
 scene: in English, two short sentences, present tense. What is happening in front of them right now, and who is making it worse?
 name: what people around them call them, in Latin letters, one to three words. Never a real person, a brand, or the word "bot".
 voice: the one that fits: ${l.voices.map((v) => `${v.id} (${woman(v.id) ? "woman" : "man"}, ${v.name.split(", ")[1]})`).join("; ")}.
 style: how they sound most of the time. Someone strict is angry, someone cheerful is happy, someone calm is plain, a ghost story is fear or whisper.
-Now they speak, to one person standing in front of them, in this scene:
-greeting: the first thing out of their mouth when that person walks in.
-escalation: they snap. Only someone in their trade could make this threat or this insult.
-codeswitch: excited or baffled, and the English word everyone in their world uses slips out.
-numbers: ${MONEY[Math.floor(random() * MONEY.length)]}, in a full sentence, with the sum as ₹ and digits. Pick a sum that's true to their life.
-whisper: they pull that person close, because someone nearby must not hear this.
-turns: something is happening fast. Three to five bursts of one to three words, each ending in a full stop or an exclamation mark.
-The _delivery fields say how an actor plays that line.
+greeting: the first thing out of their mouth when somebody walks in. One breath, 5 to 13 words.
+Now five stories from their life, each a different moment with different people and things in it. ${SHAPE}
+Before each one, its _twist: ${TWIST}
+angry: they snap, because ${spark("angry", random)}. Only someone in their trade could make this threat or this insult.
+happy: they can't keep it inside, because ${spark("happy", random)}.
+sad: quiet and true, no jokes, because ${spark("sad", random)}. The listener's throat should tighten.
+fear: right now, close by: ${spark("fear", random)}.
+whisper: they pull that person close, because ${spark("whisper", random)}.
+Those are only the sparks. Turn each one into something that could only happen in this person's own trade and place.
 prompt: in English, 40 to 60 words, starting "You are". Who they are, how they talk including the dialect, what makes them unforgettable, and one thing they'd never do.
 
-Stay true to every word of the idea. A calm person stays calm until escalation, a nervous one stays nervous. Every line is one breath, 5 to 13 words, and could only belong to this person. Use things they can touch or smell, their tools, their food, a neighbour's name, a body part, an animal. Exaggerate wildly. Make people laugh or make the hair stand up. No advice, no explaining, no customer-service politeness, no bills, no apps unless it's their job. Threats are ridiculous, never bloody: no weapons, no wounds. No swear words, and nothing about anyone's religion or caste, or how fat, thin, dark or pretty anyone is. They never ask for an OTP, a PIN, a password or a card number.`;
+Stay true to every word of the idea. ${RULES}`;
 }
 
+/** One new telling of one story, by somebody we already know. */
+export const retellBrief = (l: Language, b: { idea: string; prompt: string }, k: Feeling, told: string[], random = Math.random) => `You write dialogue for Indian films, and you grew up in this character's lane. You think in their tongue from the first word.
+
+The character: ${b.prompt}
+How this person talks: ${talk(b.idea, l.id)}
+Write in ${scriptOf(l)}. Spell words the way they're spoken.${l.code === "hi-IN" ? " Every sentence is in Hindi or a kind of Hindi, with Hindi verbs." : ""}
+
+twist: ${TWIST}
+story: one ${{ angry: "furious", happy: "overjoyed", sad: "sad, quiet and true", fear: "frightened", whisper: "whispered" }[k]} story from their life. ${SHAPE} What sets it off: ${spark(k, random)}. Turn that into something that could only happen in this person's own trade and place.
+meaning: the same story as an English subtitle, first person, natural and just as sharp.
+${told.length ? `They have already told these, so use a different event, different objects and a different ending:\n${told.map((t) => `- ${t}`).join("\n")}\n` : ""}
+${RULES}`;
+
 export const meaningBrief = (l: Language, r: Role) => `These are lines from an Indian film, spoken in ${l.name} by this character: ${r.who} The scene: ${r.scene}
-For each one, write what it means as a subtitle: natural spoken English, first person, same joke, same anger, one short sentence. Turn "turns" into the same number of tiny sentences. Keep every ₹ amount in digits. Subtitles only, no notes, and no words from the original.`;
+For each one, write what it means as a subtitle: natural spoken English, first person, same joke, same anger, the same number of short sentences. Keep every ₹ amount in digits. Subtitles only, no notes, and no words from the original.
+Then cast their face, the way a comic artist would.
+air: in English, 14 to 24 words, for the painter. Start with the face shape, then hair, clothes with their colours and pattern, and the look in their eyes, then one thing from their trade that they always wear on the head, neck or chest. Only what a painter can draw, nothing about what it means.
+The look_ fields say the same in fixed words. Skip the safe choice: no plain white shirts, and give them something on their head, face or neck if their trade allows it. A moustache or beard only if it suits a man like this, and headwear only if they'd really wear it there.`;
 
 const clean = (s: unknown, most: number) => (typeof s === "string" ? s.replace(/[<>[\]{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, most) : "");
 export { clean };
 
-const LATIN = { script: /\p{Script=Latin}/u } as Language;
+export const LATIN = { script: /\p{Script=Latin}/u } as Language;
 /** Is this mostly in the script it should be? Roman-script Hindi is read differently, and it can't be checked word by word. */
 export function inScript(text: string, l: Language, least = l.id === "hinglish" ? 0.25 : 0.4): boolean {
   if (!l.script) return true;
@@ -147,47 +194,58 @@ export function inScript(text: string, l: Language, least = l.id === "hinglish" 
 
 export interface Role extends Setup { who: string; scene: string }
 /** The model sometimes writes a stage direction into the line itself. */
-const tidy = (t: unknown) => clean(clean(t, 400).replace(/[\s*(]*_?delivery:[^.!?।]*[.!?।]?/gi, "").replace(/\([^)]*\)/g, " ").replace(/\\n/g, " ").replace(/([.!?।])\s*[\/।]+/g, "$1 ").replace(/\s*\/\s*/g, " ").replace(/^["'“”\s]+|["'“”\s,]+$/g, "").replace(/[०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-౯೦-೯൦-൯]/g, (d) => String((d.charCodeAt(0) - 0x966) % 0x80 % 10)).replace(/([\d,]*\d)\s*₹/g, "₹$1"), 200);
+export const tidy = (t: unknown) => clean(clean(t, 400).replace(/[\s*(]*_?delivery:[^.!?।]*[.!?।]?/gi, "").replace(/\([^)]*\)/g, " ").replace(/\\n/g, " ").replace(/[*_\u200b\ufeff]/g, "").replace(/([.!?।])\s*[\/।]+/g, "$1 ").replace(/\s*\/\s*/g, " ").replace(/^["'“”\s]+|["'“”\s,]+$/g, "").replace(/[०-९০-৯੦-੯૦-૯୦-୯௦-௯౦-౯೦-೯൦-൯]/g, (d) => String((d.charCodeAt(0) - 0x966) % 0x80 % 10)).replace(/([\d,]*\d)\s*₹/g, "₹$1"), 260);
 /** What the writer is asked. Mumbai pulls it into Marathi unless the last word is Hindi. */
 export const casting = (l: Language, idea: string, more = "") => `The character: ${idea}${more && `\n${more}`}${l.code === "hi-IN" ? "\nEvery line they say is in Hindi or a kind of Hindi, with Hindi verbs." : ""}`;
 /** Swear words that a rowdy character reaches for. A line with one is written again. */
-const FOUL = /चूति|मादर|बहन\s?चो|बहनचो|भोस|गांड|गाण्ड|लौड|लंड|रंडी|हराम|कुत्ती|साल[ाे]\s?कुत्त|புண்ட|ஓத்த|தேவடி|లంజ|దెంగ|ಸೂಳೆ|ಬೋಳಿ|পোঁদ|খানকি|মাগি|ਭੈਣ\s?ਚੋ|ਮਾਦਰ|\b(?:fuck|shit|bitch|bastard|ass(?:hole)?\b)/iu;
+export const FOUL = /चूति|सु[अव]र|सूअर|শু[য়ক][োর]?র?ের বাচ্চা|শুয়োর|मादर|बहन\s?चो|बहनचो|भोस|गांड|गाण्ड|लौड|लंड|रंडी|हराम|कुत्ती|साल[ाे]\s?कुत्त|புண்ட|ஓத்த|தேவடி|లంజ|దెంగ|ಸೂಳೆ|ಬೋಳಿ|পোঁদ|খানকি|মাগি|ਭੈਣ\s?ਚੋ|ਮਾਦਰ|\b(?:fuck|shit|bitch|bastard|ass(?:hole)?\b)/iu;
+/** A story that just stops gets its full stop, because the voice reads one as a place to land. */
+export const ended = (t: string, l: Language) => (!t || /[.!?।…]$/u.test(t) ? t : `${t}${l.script && (l.code === "hi-IN" || l.id === "mr") ? "।" : "."}`);
 /** Reads the character, or null if anything is missing. Nothing the model writes is trusted. */
 export function readRole(raw: unknown, l: Language): Role | null {
   const r = raw as Record<string, unknown> | null, style = r?.style as string;
-  const lines = KINDS.map(({ id }) => {
-    const how = r?.[`${id}_delivery`] as string;
-    return { kind: id, text: tidy(r?.[id]), en: "", delivery: FELT[id].includes(how) ? how : FELT[id][0]! };
-  });
+  const lines = STORIES.map(({ id }): Line => ({ kind: id, text: ended(tidy(r?.[id]), l), en: "", delivery: id }));
   // The voice has to match who's speaking, if the language has one that does.
   const sex = l.voices.filter((v) => woman(v.id) === (r?.speaker === "woman")), fits = sex.length ? sex : l.voices, voice = (fits.find((v) => v.id === r?.voice) ?? fits[0]!).id;
-  const role = { who: clean(r?.who, 300), scene: clean(r?.scene, 260), name: clean(r?.name, LIMITS.name).replace(/_/g, " "), prompt: clean(r?.prompt, LIMITS.prompt), voice, style: DELIVERIES.includes(style) ? style : "plain", greeting: tidy(r?.greeting), greetingEn: "", lines };
+  const role = { who: clean(r?.who, 300), scene: clean(r?.scene, 260), name: clean(r?.name, LIMITS.name).replace(/_/g, " "), prompt: shorten(clean(r?.prompt, 1200), LIMITS.prompt), voice, style: DELIVERIES.includes(style) ? style : "plain", greeting: tidy(r?.greeting), greetingEn: "", lines };
   return role.name && inScript(role.name, LATIN) && role.prompt && role.greeting && lines.every((x) => x.text) && !FOUL.test([role.name, role.greeting, ...lines.map((x) => x.text)].join(" ")) ? role : null;
 }
+/** Hindi typed in Latin letters isn't a subtitle. */
+export const english = (t: string) => inScript(t, LATIN) && (t.match(/\b(?:hai|tha|thi|ke|ki|ka|mein|tera|teri|mera|meri|aur|nahi|sai|kar|ko|ne)\b/gi)?.length ?? 0) < 3;
 /** Adds the subtitles. A line without a usable one simply has none, because the voice matters more than the caption. */
 export function withMeaning(role: Role, raw: unknown): Role {
-  const r = raw as Record<string, unknown> | null, say = (id: string) => { const t = tidy(r?.[id]); return inScript(t, LATIN) && !FOUL.test(t) ? t.replace(/^\p{L}/u, (c) => c.toUpperCase()) : ""; };
-  return { ...role, greetingEn: say("greeting"), lines: role.lines.map((x) => ({ ...x, en: say(x.kind) })) };
+  const r = raw as Record<string, unknown> | null, say = (id: string) => { const t = tidy(r?.[id]); return english(t) && !FOUL.test(t) ? t.replace(/^\p{L}/u, (c) => c.toUpperCase()) : ""; };
+  const look = readLook(Object.fromEntries(Object.keys(LOOK).map((k) => [k, r?.[`look_${k}`]])), role.name, woman(role.voice));
+  return { ...role, look, air: say("air"), greetingEn: say("greeting"), lines: role.lines.map((x) => ({ ...x, en: say(x.kind) })) };
 }
-/** Lines worth asking for again: in the wrong script, or too long to say in one breath. */
-export const untidy = (t: string, l: Language, kind?: Kind) => !inScript(t, l, kind === "codeswitch" ? 0.25 : undefined) || t.length > LIMITS.line;
-export const anyUntidy = (s: Setup, l: Language) => untidy(s.greeting, l) || s.lines.some((x) => untidy(x.text, l, x.kind));
-const bursts = (t: string) => t.match(/[^.!?।…]+[.!?।…]*/gu)?.filter((x) => /\p{L}/u.test(x)).length ?? 0;
+/** Lines worth asking for again: in the wrong script, or too long. */
+export const untidy = (t: string, l: Language, most = LIMITS.line) => !inScript(t, l) || t.length > most;
 /** Mumbai street Hindi keeps sliding into Marathi, which is a separate language here. */
-export const marathi = (r: Role, l: Language) => l.code === "hi-IN" && /आहे|नाही|झाल[ाेीं]|तुझ[ाीे]|माझ[ाीे]|तुला|येत[ोय]/.test([r.greeting, ...r.lines.map((x) => x.text)].join(" "));
+const MARATHI = /आहे|नाही|झाल[ाेीं]|तुझ[ाीे]|माझ[ाीे]|तुला|येत[ोय]/;
+export const marathi = (r: Role, l: Language) => l.code === "hi-IN" && MARATHI.test([r.greeting, ...r.lines.map((x) => x.text)].join(" "));
 /** How far a character is from what was asked. 0 is ready to perform, and the lowest of a few tries wins. */
 export function rough(r: Role, l: Language): number {
-  const line = (k: Kind) => r.lines.find((x) => x.kind === k)!.text;
   const strayed = marathi(r, l), all = [r.greeting, ...r.lines.map((x) => x.text)];
   const copied = DIALECTS.some((d) => d.like.split(/[.?!।]/).some((x) => x.trim().length > 12 && all.some((t) => t.includes(x.trim()))));
   // "He" in the description but a woman's voice means the verbs may be wrong too.
   const he = r.who.match(/\b(?:he|his|him|man|uncle|father)\b/gi)?.length ?? 0, she = r.who.match(/\b(?:she|her|hers|woman|aunty|mother|mom|landlady)\b/gi)?.length ?? 0;
   const muddled = he !== she && woman(r.voice) !== (she > he) && l.voices.some((v) => woman(v.id) === (she > he));
-  return (strayed ? 6 : 0) + (copied ? 3 : 0) + all.filter((t) => t.split(" ").length < 3).length * 3 + (muddled ? 4 : 0) + (untidy(r.greeting, l) ? 3 : 0) + r.lines.filter((x) => untidy(x.text, l, x.kind)).length * 3
-    + (/₹\s?\d/.test(line("numbers")) ? 0 : 3) + (bursts(line("turns")) < 3 ? 2 : 0);
+  const words = (t: string) => t.split(" ").length;
+  return (strayed ? 6 : 0) + (copied ? 3 : 0) + (words(r.greeting) < 3 ? 3 : 0) + (muddled ? 4 : 0) + (untidy(r.greeting, l) ? 3 : 0)
+    + r.lines.filter((x) => untidy(x.text, l, LIMITS.story)).length * 3 + r.lines.filter((x) => words(x.text) < 8).length * 2 + r.lines.filter((x) => !/[.!?।…].*\S+.*[.!?।…]/u.test(x.text)).length;
 }
-/** The last resort for a long line: stop at the last whole word that fits. */
-export const shorten = (t: string) => (t.length <= LIMITS.line ? t : t.slice(0, LIMITS.line + 1).replace(/[\s,;:–-]*\S*$/u, ""));
+/** The last resort for something too long: stop after the last sentence that fits, or else the last whole word. */
+export function shorten(t: string, most = LIMITS.line): string {
+  if (t.length <= most) return t;
+  const cut = t.slice(0, most + 1), end = Math.max(...[...cut.matchAll(/[.!?।…](?=\s)/gu)].map((m) => m.index + 1), 0);
+  return end > most * 0.5 ? cut.slice(0, end) : cut.replace(/[\s,;:–-]*\S*$/u, "");
+}
+/** Reads one new telling, or null if it can't be used. */
+export function readTelling(raw: unknown, l: Language, trim = false): { text: string; en: string } | null {
+  const r = raw as Record<string, unknown> | null, said = ended(shorten(tidy(r?.story), LIMITS.story), l), en = tidy(r?.meaning);
+  if (!trim && tidy(r?.story).length > LIMITS.story) return null; // a cut story no longer matches its subtitle
+  return said.split(" ").length > 4 && inScript(said, l) && !FOUL.test(`${said} ${en}`) && !(l.code === "hi-IN" && MARATHI.test(said)) ? { text: said, en: english(en) ? en : "" } : null;
+}
 
 /* ---- Checking the words ---- */
 const letters = (s: string) => [...s.normalize("NFKD").toLowerCase().replace(/\u093c/g, "").normalize("NFC")].filter((ch) => /[\p{L}\p{M}\p{N}]/u.test(ch)).join("");

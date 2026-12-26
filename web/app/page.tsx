@@ -28,7 +28,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
   return (
     <>
-      <Machine key={tracks.join()} questions={round} available={bank.tracks()} speaks={tracks} source="arena" sample={one?.sample} aside={<StudioDoor presets={presets.map(({ id, tag, name, style, track }) => ({ id, name, style, tag: tag ?? "", speaks: language(track)!.name }))} open={open()} />} />
+      <Machine key={tracks.join()} questions={round} available={bank.tracks()} speaks={tracks} source="arena" sample={one?.sample} aside={<StudioDoor presets={presets.map(({ id, tag, name, style, track, still }) => ({ id, name, style, still, tag: tag ?? "", speaks: language(track)!.name }))} open={open()} />} />
 
       {one && (
         <section className="seven">

@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { readLook } from "@/lib/look";
 import { swing } from "@/lib/form";
 import { sharedPitch } from "@/lib/ink";
 import { load, unlock } from "@/lib/player";
-import { current, KINDS, language, LIMITS, movement, MODEL_NAMES, type Bot, type Take } from "@/lib/studio";
-import { BHAAV, bhaav } from "@/lib/types";
+import { current, KINDS, STORIES, woman, language, LIMITS, movement, MODEL_NAMES, type Bot, type Take } from "@/lib/studio";
+import { BHAAV, bhaav, type Bhaav } from "@/lib/types";
 import { useDeck } from "@/lib/useDeck";
-import { PlayIcon, StopIcon } from "./Icon";
+import { Face } from "./Face";
+import { AgainIcon, PlayIcon, StopIcon } from "./Icon";
 import { Mark } from "./Mark";
 import { Said } from "./Said";
+import { Slam } from "./Shutter";
 import { Voice3D } from "./Voice3D";
 
 const WASH = "#eef0ed";
@@ -18,17 +21,26 @@ const buzz = (ms: number) => { try { navigator.vibrate?.(ms); } catch { /* not e
 /** The disc rolls while Sarvam works. */
 export const Rolling = ({ children }: { children: React.ReactNode }) => <p className="rolling" role="status"><Mark size={30} />{children}</p>;
 
-/** One character, five scenes, one big voice. Press a scene and they perform it. */
-export function Stage({ bot, children, waiting, problems = {}, direct, eager = false, onScene }: {
+/** One character, five stories, one face and one big voice. Press a story and they perform it. */
+export function Stage({ bot: given, children, waiting, problems = {}, direct, eager = false, onScene, judges, painting = false }: {
   bot: Bot;
+  /** Where the five judges sit. */
+  judges?: string | undefined; painting?: boolean;
   /** Who they are, printed over the stage. */
   children?: React.ReactNode;
   /** Just cast, so the first scene plays by itself. */
   eager?: boolean; onScene?: (scene: number) => void;
   waiting?: ReadonlySet<string>; problems?: Record<string, string>;
   /** Leave this out when the visitor can only listen. */
-  direct?: { speak: (slot: string) => void; change: (i: number, line: { text?: string; delivery?: string }) => void };
+  direct?: { speak: (slot: string) => void; change: (i: number, line: { text?: string; delivery?: string }) => void; retell: (i: number) => void };
 }) {
+  // Ready-made voices keep other tellings of each story as files, so a new one needs no server.
+  const [telling, setTelling] = useState<Record<number, number>>({});
+  const bot = useMemo(() => Object.entries(telling).reduce((b, [at, n]) => {
+    const other = given.spare?.[at]?.[n - 1];
+    return other ? { ...b, lines: b.lines.map((x, k) => (k === Number(at) ? other.line : x)), takes: { ...b.takes, [`line-${at}`]: other.take } } : b;
+  }, given), [given, telling]);
+  const look = useMemo(() => given.look ?? readLook(null, given.name, woman(given.voice)), [given.look, given.name, given.voice]);
   const [i, setI] = useState(0), line = bot.lines[i]!, kind = KINDS.find((k) => k.id === line.kind)!, l = language(bot.track)!;
   const slots = [`line-${i}`, `compare-${i}-flash`, `compare-${i}-v3`];
   const takes = useMemo(() => slots.flatMap((s) => current(bot, s) ?? []), [bot, i]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -58,6 +70,11 @@ export function Stage({ bot, children, waiting, problems = {}, direct, eager = f
     if (!there && direct) direct.speak(slot);
     else if (n === i && deck.failed) deck.retry();
   }
+  function retell(n: number) {
+    unlock(); buzz(12); deck.stop(); setI(n);
+    const others = given.spare?.[n]?.length ?? 0;
+    if (direct) { setAsked(true); direct.retell(n); } else if (others) { setTelling((t) => ({ ...t, [n]: ((t[n] ?? 0) + 1) % (others + 1) })); setAsked(true); }
+  }
   const redo = (change: { text?: string; delivery?: string }) => { unlock(); deck.stop(); setAsked(true); direct!.change(i, change); };
 
   const [text, setText] = useState(line.text);
@@ -67,24 +84,28 @@ export function Stage({ bot, children, waiting, problems = {}, direct, eager = f
   return (
     <div className="stage" style={{ "--ink": bhaav(line.delivery).ink, "--on": bhaav(line.delivery).text } as React.CSSProperties}>
       <div className="theatre">
-      <div className="stage-top">{children}</div>
+      <div className="stage-top"><div>{children}</div>{judges && <Slam href={judges}>Test with the Judge Panel</Slam>}</div>
       <div className="stage-floor">
+        <div className="stage-face"><Face look={look} portrait={bot.portrait} feeling={feeling as Bhaav} mode={deck.playing ? "sound" : "still"} label={`${bot.name}'s face`} />{painting && !bot.portrait && <p className="painting" role="status">Painting their portrait</p>}</div>
         <Voice3D clip={clip} feeling={feeling} color={take && take.model !== "latest" ? "#858c89" : undefined} ground={WASH} usual={usual} seconds={takes.length > 1 ? seconds : undefined} deck={deck} index={deck.active} />
         <div className="stage-line">
           <Said text={line.text} lang={l.code} clip={clip} deck={deck} missed={missed} />
           {line.en && <p className="subtitle">{line.en}</p>}
         </div>
-        {(speaking || comparing) && <Rolling>{speaking ? "Recording this scene" : "Recording the older models"}</Rolling>}
+        {(speaking || comparing) && <Rolling>{speaking ? "Recording this story" : "Recording the older models"}</Rolling>}
         {deck.failed && <button className="plain-button" onClick={deck.retry}>The audio didn&apos;t load. Try again</button>}
       </div>
 
-      <div className="keys" role="group" aria-label="Scenes">
+      <div className="keys" role="group" aria-label="Stories">
         {bot.lines.map((x, n) => {
-          const k = KINDS.find((q) => q.id === x.kind)!, b = bhaav(x.delivery), on = n === i, busy = waiting?.has(`line-${n}`) || (on && asked && !deck.playing);
+          const k = KINDS.find((q) => q.id === x.kind)!, b = bhaav(x.delivery), on = n === i, writing = waiting?.has(`story-${n}`), can = direct ? STORIES.some((q) => q.id === x.delivery) : Boolean(bot.spare?.[n]?.length), busy = writing || waiting?.has(`line-${n}`) || (on && asked && !deck.playing);
           return (
-            <button key={k.id} className="key" aria-pressed={on} aria-busy={busy || undefined} disabled={!current(bot, `line-${n}`) && !direct} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties} onPointerDown={() => buzz(6)} onClick={() => press(n)}>
-              <span className="key-icon">{busy ? <span className="rolling"><Mark size={24} /></span> : on && deck.playing ? <StopIcon /> : <PlayIcon />}</span><strong>{k.name}</strong><span>{busy ? (on ? "Plays when ready" : "Recording") : b.en}</span>
+            <div key={n} className="key-cell" data-on={on || undefined} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties}>
+            <button className="key" aria-pressed={on} aria-busy={busy || undefined} disabled={!current(bot, `line-${n}`) && !direct} onPointerDown={() => buzz(6)} onClick={() => press(n)}>
+              <span className="key-icon">{busy ? <span className="rolling"><Mark size={24} /></span> : on && deck.playing ? <StopIcon /> : <PlayIcon />}</span><strong>{b.en}</strong><span>{busy ? (writing ? "Writing a new one" : on ? "Plays when ready" : "Recording") : k.name}</span>
             </button>
+            {can && <button className="again" disabled={Boolean(waiting?.has(`story-${n}`) || waiting?.has(`line-${n}`))} onClick={() => retell(n)}><AgainIcon />New story<span className="sr">, {b.en}</span></button>}
+            </div>
           );
         })}
       </div>
@@ -97,12 +118,12 @@ export function Stage({ bot, children, waiting, problems = {}, direct, eager = f
           {takes.length > 1 && <div className="tabs" role="group" aria-label="Who performs it">{takes.map((t, n) => (
             <button key={t.model} aria-pressed={deck.active === n} onClick={() => { unlock(); if (deck.playing) deck.select(n); else deck.play(n); }}>{t.model === "latest" ? "Latest model" : MODEL_NAMES[t.model]}</button>))}</div>}
           {direct && takes.length === 1 && !comparing && <div className="row"><button className="plain-button" onClick={() => slots.slice(1).filter((s) => !current(bot, s)).forEach(direct.speak)}>Hear older models try it</button></div>}
-          {[...slots].flatMap((s) => problems[s] ? [<p key={s} className="notice" role="alert">{problems[s]}</p>] : [])}
+          {[...slots, `story-${i}`].flatMap((s) => problems[s] ? [<p key={s} className="notice" role="alert">{problems[s]}</p>] : [])}
         </div>
 
         {direct && <form className="wing direct" onSubmit={(e) => { e.preventDefault(); if (edited) redo({ text: text.trim() }); else { unlock(); setAsked(true); direct.speak(slots[0]!); } }}>
-          <h3><label htmlFor="line">Direct this scene</label></h3>
-          <textarea id="line" lang={l.code} rows={2} maxLength={LIMITS.line} value={text} onChange={(e) => setText(e.target.value.replace(/\n/g, " "))} />
+          <h3><label htmlFor="line">Direct this story</label></h3>
+          <textarea id="line" lang={l.code} rows={2} maxLength={LIMITS.story} value={text} onChange={(e) => setText(e.target.value.replace(/\n/g, " "))} />
           <div className="row">
             <label className="ink-pick"><span className="sr">Play it</span><select value={line.delivery} disabled={speaking} onChange={(e) => redo({ delivery: e.target.value })}>{BHAAV.map((x) => <option key={x.id} value={x.id}>{x.en}</option>)}</select></label>
             {(edited || !current(bot, slots[0]!)) && !speaking && <button className="play small">{edited ? "Say the new line" : "Say it"}</button>}

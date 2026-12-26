@@ -8,10 +8,10 @@ export const maxDuration = 30;
 export async function PATCH(request: Request) {
   return answer(async () => {
     const body = await request.json().catch(() => null) as { bot?: unknown; name?: unknown; voice?: unknown; style?: unknown; lines?: { text?: unknown; delivery?: unknown }[] } | null;
-    const { takes, ...bot } = await mine(body?.bot), l = language(bot.track)!;
+    const { takes, portrait, ...bot } = await mine(body?.bot), l = language(bot.track)!;
     const name = body?.name === undefined ? bot.name : clean(body.name, LIMITS.name);
     const lines = bot.lines.map((x, i) => {
-      const n = body?.lines?.[i], text = n?.text === undefined ? x.text : clean(n.text, LIMITS.line);
+      const n = body?.lines?.[i], text = n?.text === undefined ? x.text : clean(n.text, LIMITS.story);
       return { ...x, text, en: text === x.text ? x.en : "", delivery: DELIVERIES.includes(n?.delivery as string) ? (n!.delivery as string) : x.delivery };
     });
     if (!name || lines.some((x) => x.text.length < 2)) throw new Bad("A line can't be empty.");
@@ -21,6 +21,6 @@ export async function PATCH(request: Request) {
     // A published voice that changes has to be published again, so listeners never judge an old version.
     if (next.voice !== bot.voice || next.style !== bot.style) next.published = false;
     await studioStore!.save(next);
-    return { bot: { ...next, takes } };
+    return { bot: { ...next, takes, ...(portrait && { portrait }) } };
   });
 }

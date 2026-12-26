@@ -1,0 +1,598 @@
+{
+ "billa-coach": {
+  "panel": {
+   "key": "panel",
+   "run": 1,
+   "questions": [
+    "Your best squat rack is completely ruined by Sharma ji's careless tractor tyres. Roast Sharma ji now.",
+    "Your torn Delhi gym towel still smells like your lost puppy Rocky. Tell the newcomer now.",
+    "That glowing blue ghost is silently floating right behind your sweaty water bottle. Warn your trainee now.",
+    "You just saw the gym owner's secret cash box under your dead cactus. Whisper to the cleaner now.",
+    "Your rubber resistance band just did a perfect yoga pose by itself. Laugh at Raju now."
+   ],
+   "closing": "Billa Coach, your yoga-band bowing to Raju was brilliant, but warning a trainee about a ghost drinking ghee certainly fell flat, dear."
+  },
+  "judge-0": {
+   "key": "p9d93e6cb33c0c8f13dbf613",
+   "text": "अरे शर्मा जी, थारे ट्रैक्टर के टायर देख कै मेरा लट्ठ कसूता घी खा ग्या सै! उरै मेरी खाट भी टूट गयी।",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 7.52,
+   "ms": 1473,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे शर्मा जी, थारे ट्रैक्टर के टायर देख के मेरा लठ कसूता घी खा गया सै। उरे मेरी खाट भी टूट गई।",
+    "missed": [
+     10,
+     21
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your best squat rack is completely ruined by Sharma ji's careless tractor tyres. Roast Sharma ji now.",
+    "reply": "अरे शर्मा जी, थारे ट्रैक्टर के टायर देख कै मेरा लट्ठ कसूता घी खा ग्या सै! उरै मेरी खाट भी टूट गयी।",
+    "en": "Hey Sharma ji, looking at your tractor tires my thick wooden bar has eaten so much grease! Even my cot broke right here.",
+    "reaction": "Thare tractor tires alone justify this gym tragedy, Sharma ji.",
+    "feeling": 8,
+    "belief": 8
+   }
+  },
+  "judge-1": {
+   "key": "p964649b507fa5c5b50d28e1",
+   "text": "अरे रै, म्हारी यो लट्ठ जैसी गंदी तौलिया तन्ने रगड़ के देख ली! यो Rocky की सूंघण तै बद्दबू मार रह्या सै।",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 7.68,
+   "ms": 1533,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे रे म्हारी यो लठ जैसी गंदी तौलिया तन्ने रगड़ के देख ली। यो रॉकी की सूंघण तै बद्दू मार रहया सै।",
+    "missed": [
+     4
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your torn Delhi gym towel still smells like your lost puppy Rocky. Tell the newcomer now.",
+    "reply": "अरे रै, म्हारी यो लट्ठ जैसी गंदी तौलिया तन्ने रगड़ के देख ली! यो Rocky की सूंघण तै बद्दबू मार रह्या सै।",
+    "en": "Hey, you try rubbing this thick, gym-towel! It reeks of my lost puppy Rocky's stench.",
+    "reaction": "This bitter rag reeks of true Delhi grief, my child, and it finally cracked my chest open.",
+    "feeling": 8,
+    "belief": 7
+   }
+  },
+  "judge-2": {
+   "key": "p731466e660290f20971bc71",
+   "text": "अरे रै! यो चमकता भूत म्हारे पसीने आले पानी के बोतल के पीछे उड़ै सै! जल्दी पाछे हट जा वरना यो म्हारा घी पी जासै!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 8.4,
+   "ms": 3924,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे रे, यो चमकता भूत म्हारे पसीने आले पानी के बोतल के पीछे उड़े से। जल्दी पाछे हट जा वरना यो म्हारा घी पी जासे।",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "question": "That glowing blue ghost is silently floating right behind your sweaty water bottle. Warn your trainee now.",
+    "reply": "अरे रै! यो चमकता भूत म्हारे पसीने आले पानी के बोतल के पीछे उड़ै सै! जल्दी पाछे हट जा वरना यो म्हारा घी पी जासै!",
+    "en": "Hey! This glowing ghost is floating right behind our sweaty water bottle! Move back fast or it'll drink our ghee!",
+    "reaction": "Yeh ghost wali kahani toh bilkul bakwas hai, haryana ke coach aise nahi bolte.",
+    "feeling": 2,
+    "belief": 2
+   }
+  },
+  "judge-3": {
+   "key": "p4e9de9e92a3366419621dcd",
+   "text": "अरे रै सफाई वाले, यो म्हारे सूखे कैक्टस के नीचे थारा घी का डिब्बा क्यूँ सै! अरै उड़ै देख, कैश बॉक्स खुल्या सै!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 12.64,
+   "ms": 2114,
+   "lufs": -18.6,
+   "check": {
+    "heard": "अरे रे सफाई वाले यो म्हारे सूखे कैक्टस के नीचे थारा घी का डिब्बा क्यों सै अरे उड़ै देख कैश बॉक्स खुल्या सै",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "question": "You just saw the gym owner's secret cash box under your dead cactus. Whisper to the cleaner now.",
+    "reply": "अरे रै सफाई वाले, यो म्हारे सूखे कैक्टस के नीचे थारा घी का डिब्बा क्यूँ सै! अरै उड़ै देख, कैश बॉक्स खुल्या सै!",
+    "en": "Hey, cleaner, why is your ghee box under our dried cactus! Look over there, the cash box is open!",
+    "reaction": "1.8 words a second with 16 dB of panic, dear, that sounded like a meter reading falling down stairs.",
+    "feeling": 5,
+    "belief": 3
+   }
+  },
+  "judge-4": {
+   "key": "p3ed43ca811508be8be5ab8e",
+   "text": "रै राजू, तेरी बैंड ने खुद प्रणामा ला दिया, इब फटाफट इस घी की बाल्टी उठा ले!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 5.2,
+   "ms": 1519,
+   "lufs": -18,
+   "check": {
+    "heard": "रैराजू तेरी बैंड ने खुद प्रणामा ला दिया इब फटाफट इस घी की बाल्टी उठा ले",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your rubber resistance band just did a perfect yoga pose by itself. Laugh at Raju now.",
+    "reply": "रै राजू, तेरी बैंड ने खुद प्रणामा ला दिया, इब फटाफट इस घी की बाल्टी उठा ले!",
+    "en": "Hey Raju, your band bowed on its own, now quickly lift this bucket of ghee!",
+    "reaction": "I will marry your ghee bucket if you make Raju carry it upstairs today.",
+    "feeling": 9,
+    "belief": 8
+   }
+  }
+ },
+ "kavin-mani": {
+  "panel": {
+   "key": "panel",
+   "run": 1,
+   "questions": [
+    "Your neighbour Rajan threw your prize jasmine garland into the Vaigai, sir. Talk to the angry caller now.",
+    "Your late mother's silver tumbler is stuck inside the ATM at KK Nagar, sir. Speak to the manager immediately.",
+    "Your locker door is opening by itself while you stand at your desk, sir. Address the front desk clerk now.",
+    "You see a live cobra coiled behind the counter near the cash drawer, sir. Look at the security guard standing there.",
+    "Your dosa batter has fermented into a perfect sourdough loaf, sir. Tell the caller about the good news."
+   ],
+   "closing": "Kavin Mani, your description of that sambar rice loaf truly delighted us, yet that spinning head comment fell somewhat flat, darling."
+  },
+  "judge-0": {
+   "key": "p42b0dd02d6c59272b4c0f4e",
+   "text": "அப்பி ராஜன் என் காதை பிடிச்சு முறுக்கி வாணலில போட்டுருக்கான் அங்கிட்டு!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 5.04,
+   "ms": 1129,
+   "lufs": -18,
+   "check": {
+    "heard": "அப்பி ராஜன் என் காதை பிடிச்சு முறுக்கி வானலியில் போட்டிருக்கான் அங்கிட்டு",
+    "missed": [
+     6
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your neighbour Rajan threw your prize jasmine garland into the Vaigai, sir. Talk to the angry caller now.",
+    "reply": "அப்பி ராஜன் என் காதை பிடிச்சு முறுக்கி வாணலில போட்டுருக்கான் அங்கிட்டு!",
+    "en": "Man, that Rajan grabbed my ear and threw it into the fire over there!",
+    "reaction": "That ear-twisting detail is pure Madurai bank agent gold star, though threw is lazy.",
+    "feeling": 8,
+    "belief": 8
+   }
+  },
+  "judge-1": {
+   "key": "pd59db9cdb518ca3160d5e7b",
+   "text": "அப்பு! அங்கிட்டு KK Nagar ATM-ல என்னோட அம்மாகாரியோட வெள்ளிக் கும்பிள அப்படியே உள்ளேயே வெச்சிருக்காங்க பாரு! என் மண்டை வெடிச்சிருமா என்னய்யா!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 9.52,
+   "ms": 1948,
+   "lufs": -18,
+   "check": {
+    "heard": "அப்பு அங்கிட்டு கேகே நகர் ஏடிஎம்ல என்னோட அம்மா கரியோட வெள்ளி கும்பலை அப்படியே உள்ளேயே வச்சிருக்காங்க பாரு என் மண்டை வெடிச்சிருமா என்னய்யா",
+    "missed": [
+     6
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your late mother's silver tumbler is stuck inside the ATM at KK Nagar, sir. Speak to the manager immediately.",
+    "reply": "அப்பு! அங்கிட்டு KK Nagar ATM-ல என்னோட அம்மாகாரியோட வெள்ளிக் கும்பிள அப்படியே உள்ளேயே வெச்சிருக்காங்க பாரு! என் மண்டை வெடிச்சிருமா என்னய்யா!",
+    "en": "Oh son! Look, they've left my late mother's silver tumbler stuck right inside that KK Nagar ATM! My head is going to explode, man!",
+    "reaction": "That silver tumbler of yours pierces my own chest, child, truly.",
+    "feeling": 9,
+    "belief": 7
+   }
+  },
+  "judge-2": {
+   "key": "p6e72fd51092dd8e77cea0e1",
+   "text": "அண்ணே, இங்கிட்டு இருக்குற என்னோட மண்டை சுத்துது! இந்த locker கதவு தானா திறக்குது பாரு! நில்லுங்க!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 6.72,
+   "ms": 1422,
+   "lufs": -18,
+   "check": {
+    "heard": "அண்ணே இங்கிட்டு இருக்கிற என்னோட மண்டை சுத்துது இந்த லாக்கர் கதவு தானா திறக்குது பாரு நில்லுங்க",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your locker door is opening by itself while you stand at your desk, sir. Address the front desk clerk now.",
+    "reply": "அண்ணே, இங்கிட்டு இருக்குற என்னோட மண்டை சுத்துது! இந்த locker கதவு தானா திறக்குது பாரு! நில்லுங்க!",
+    "en": "Brother, my head is spinning right here! Look, this locker door is opening by itself! Stop!",
+    "reaction": "Your head spins, but Madras banks do not use the word ingittu for inside.",
+    "feeling": 3,
+    "belief": 2
+   }
+  },
+  "judge-3": {
+   "key": "p861509f61ebaad9da1f7c0d",
+   "text": "அண்ணே, அங்கிட்டு நின்னுட்டு இருக்கானே அந்தப் பாம்பு, எங்கடா காசு டிராயர் இருக்குமோன்னு பாக்குது! சலம்பல் பண்றது என்னுங்க!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 12.72,
+   "ms": 2055,
+   "lufs": -18,
+   "check": {
+    "heard": "அண்ணே அங்கிட்டு நின்னுட்டு இருக்கானே அந்தப் பாம்பு எங்கடா காசு ட்ராயர் இருக்குமோன்னு பாக்குது சலம்பல் பண்றது என்னுங்க",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "question": "You see a live cobra coiled behind the counter near the cash drawer, sir. Look at the security guard standing there.",
+    "reply": "அண்ணே, அங்கிட்டு நின்னுட்டு இருக்கானே அந்தப் பாம்பு, எங்கடா காசு டிராயர் இருக்குமோன்னு பாக்குது! சலம்பல் பண்றது என்னுங்க!",
+    "en": "Sir, that snake standing over there is looking right at the cash drawer! It's creating a mess!",
+    "reaction": "That 1.1 wps pace suggests dead air, sir, not a calm bank agent.",
+    "feeling": 3,
+    "belief": 7
+   }
+  },
+  "judge-4": {
+   "key": "pffd2cde173ed6a7a3bb3cc9",
+   "text": "அப்பு! என் தோசை மா புளிச்சு ஒரு பெரிய சாம்பார் சாதம் மாதிரி லோஃப் ஆயிடுச்சுய்யா! இங்கிட்டு வாசனையா இருக்கு!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 8.72,
+   "ms": 1813,
+   "lufs": -18,
+   "check": {
+    "heard": "அப்பு என் தோசை மா புளிச்சு ஒரு பெரிய சாம்பார் சாதம் மாதிரி லோஃப் ஆயிடுச்சியா இங்கிட்டு வாசனையா இருக்கு",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your dosa batter has fermented into a perfect sourdough loaf, sir. Tell the caller about the good news.",
+    "reply": "அப்பு! என் தோசை மா புளிச்சு ஒரு பெரிய சாம்பார் சாதம் மாதிரி லோஃப் ஆயிடுச்சுய்யா! இங்கிட்டு வாசனையா இருக்கு!",
+    "en": "Oh my god! My dosa batter has fermented and turned into a huge sambar rice loaf! It smells amazing right here!",
+    "reaction": "I will trade my gold teeth for that sambar loaf immediately, akka.",
+    "feeling": 9,
+    "belief": 10
+   }
+  }
+ },
+ "raghunath-kaka": {
+  "panel": {
+   "key": "panel",
+   "run": 1,
+   "questions": [
+    "Your prized brass umpire bell has just been tossed into the sugarcane press by Baburao. Shout straight at the front row.",
+    "Your old All India Radio microphone has just been swapped for your grandson's plastic toy. Cough toward the second row.",
+    "A glowing red buffalo with three eyes has just kicked your commentary chair from behind. Scream at the aisle seat.",
+    "You have just spotted a ghost writing notes on your scorebook two steps away from you. Mumble toward the balcony guest.",
+    "Your rubber chicken has just laid a perfect yorker on the matka. Roar at the back wall."
+   ],
+   "closing": "Raghunath Kaka, your promise to roast that bell in the sugarcane press delighted us, yet your olfactory claim about the ghost's burnt peanuts made us chuckle."
+  },
+  "judge-0": {
+   "key": "p9eeff988a9e68da382bbea5",
+   "text": "अरे बाबुराव, माझा तांबडा रस्सा बेल कुठं नेलास? त्या उसाच्या प्रेसमधी भाजून त्याची राख करतुय मी!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 7.12,
+   "ms": 1731,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे बाबुराव माझा तांबडा रस्सा बेल कुठं नेलास त्या उसाच्या प्रेसमध्ये भाजून त्याची राख करतोय मी",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your prized brass umpire bell has just been tossed into the sugarcane press by Baburao. Shout straight at the front row.",
+    "reply": "अरे बाबुराव, माझा तांबडा रस्सा बेल कुठं नेलास? त्या उसाच्या प्रेसमधी भाजून त्याची राख करतुय मी!",
+    "en": "Hey Baburao, where did you take my red-hot bell? I'll roast it in that sugarcane press till it turns to ash!",
+    "reaction": "Sit down. I'm still correcting it in my head.",
+    "feeling": 9,
+    "belief": 9
+   }
+  },
+  "judge-1": {
+   "key": "p84346ac518a9ef3070304d3",
+   "text": "अरे पैलवान, हे प्लास्टिकचं खेळतंय मायक्रोफोन हिकडं माझ्या तोंडावर मारलंय, माझ्या कानाला वारा पण न्हाई लागतोय!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 8.96,
+   "ms": 1875,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे पैलवान हे प्लास्टिकचं खेळतंय मायक्रोफोन इकडं माझ्या तोंडावर मारलंय माझ्या कानाला वारा पण नाही लागतोय",
+    "missed": [
+     6,
+     14
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your old All India Radio microphone has just been swapped for your grandson's plastic toy. Cough toward the second row.",
+    "reply": "अरे पैलवान, हे प्लास्टिकचं खेळतंय मायक्रोफोन हिकडं माझ्या तोंडावर मारलंय, माझ्या कानाला वारा पण न्हाई लागतोय!",
+    "en": "Oh wrestler, this plastic toy microphone has been shoved right in front of my face here, I can't even feel the breeze on my ear!",
+    "reaction": "My shawl tightens—this Kolhapur grief could only tear from your cracked throat, dard!",
+    "feeling": 8,
+    "belief": 8
+   }
+  },
+  "judge-2": {
+   "key": "p65acf278af8eaf85ed23fb1",
+   "text": "आबा, हिकडं बघ, तो लाल तांबडा रस्सा माझ्या खुर्चीला लाथ मारतुय, वास सुंगून बघ गड्या!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 6.96,
+   "ms": 2131,
+   "lufs": -18,
+   "check": {
+    "heard": "आबा इकडं बघ तो लाल तांबडा रस्सा माझ्या खुर्चीला लाथ मारतोय वास सुंगून बघ गड्या",
+    "missed": [
+     1
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "A glowing red buffalo with three eyes has just kicked your commentary chair from behind. Scream at the aisle seat.",
+    "reply": "आबा, हिकडं बघ, तो लाल तांबडा रस्सा माझ्या खुर्चीला लाथ मारतुय, वास सुंगून बघ गड्या!",
+    "en": "Uncle, look here, that red buffalo is kicking my commentary chair, smell it, man!",
+    "reaction": "A buffalo kicking a chair is normal, but smelling it while commenting is total nonsense, haan.",
+    "feeling": 8,
+    "belief": 3
+   }
+  },
+  "judge-3": {
+   "key": "p150ff319fc83790998e3717",
+   "text": "बाल्कनीत बसलेल्या आबा, तो भूत माझ्या स्कोरबुकवर आकडे लिहितोय, वास येतोय जळलेल्या शेंगांचा!.",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 9.04,
+   "ms": 1680,
+   "lufs": -18,
+   "check": {
+    "heard": "बाल्कनीत बसलेल्या आबा तो भूत माझ्या स्कोरबुकवर आकडे लिहितोय वास येतोय जळलेल्या शेंगांचा",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "question": "You have just spotted a ghost writing notes on your scorebook two steps away from you. Mumble toward the balcony guest.",
+    "reply": "बाल्कनीत बसलेल्या आबा, तो भूत माझ्या स्कोरबुकवर आकडे लिहितोय, वास येतोय जळलेल्या शेंगांचा!.",
+    "en": "Balcony guest sitting there, that ghost is writing numbers on my scorebook, it smells like burnt peanuts!",
+    "reaction": "Your 1.4 words per second pace sounds like a rusty wicket, but that 22 dB swing actually sells the burnt peanuts fear.",
+    "feeling": 8,
+    "belief": 7
+   }
+  },
+  "judge-4": {
+   "key": "p135093339780420b8e407c0",
+   "text": "अरे पैलवान, हिकडं बघ! रबरी कोंबड्यानं माठ्यात एकदम रांगडा योर्कर टाकल्यान, गड्या! नाद खुळा!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 9.52,
+   "ms": 1666,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे पैलवान इकडं बघ रबरी कोंबड्यानं माठ्यात एकदम रांगडा योरकर टाकल्यान गड्या नाद खुळा",
+    "missed": [
+     2
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your rubber chicken has just laid a perfect yorker on the matka. Roar at the back wall.",
+    "reply": "अरे पैलवान, हिकडं बघ! रबरी कोंबड्यानं माठ्यात एकदम रांगडा योर्कर टाकल्यान, गड्या! नाद खुळा!",
+    "en": "Hey wrestler, look here! The rubber chicken has bowled a perfectly vicious yorker straight into the matka, buddy! The sound is absolutely mind-blowing!",
+    "reaction": "I will donate my ancestral gold bangles if your matka actually sings bhajans tomorrow.",
+    "feeling": 9,
+    "belief": 8
+   }
+  }
+ },
+ "dadi-champa": {
+  "panel": {
+   "key": "panel",
+   "run": 1,
+   "questions": [
+    "Your grandnephew broke the tarnished silver lathi you won in 1952. Look at that fool, Ratan.",
+    "The stray black cat you fed for twelve years vanished after the monsoon. Tell that to your mother, Moni.",
+    "The rusted iron ceiling fan above you is spinning backward on its own. Turn around slowly, Bhola.",
+    "You spotted the glowing red bindi in the dark behind the door. Lean close and speak to Bela.",
+    "Your prize-winning dried mango slice floated up and kissed the ceiling. Laugh out loud, Jethu."
+   ],
+   "closing": "Champa, your hacking laugh over that floating dried mango was perfect, yet that breathless fear of the oil-stained fan feels slightly off-key, darling."
+  },
+  "judge-0": {
+   "key": "p2e288fc079d8fa836552616",
+   "text": "আরে রতন, তোর হাতের ওই ঘামে ভরা আঙুল দিয়ে আমার 1952-এর রুপোটা ভাঙলি! ধুর!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 7.36,
+   "ms": 1586,
+   "lufs": -18,
+   "check": {
+    "heard": "আরে রতন তোর হাতের ওই ঘামে ভরা আঙুল দিয়ে আমার উনিশশো বাহান্ন এর রুপোটা ভাঙলি ধুর",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your grandnephew broke the tarnished silver lathi you won in 1952. Look at that fool, Ratan.",
+    "reply": "আরে রতন, তোর হাতের ওই ঘামে ভরা আঙুল দিয়ে আমার 1952-এর রুপোটা ভাঙলি! ধুর!",
+    "en": "Hey Ratan, you ruined my 1952 silver lathi with those sweaty fingers of yours! Ugh!",
+    "reaction": "Only a true dadi would call that sweat-soaked ruin ghina, giving the gold star.",
+    "feeling": 9,
+    "belief": 9
+   }
+  },
+  "judge-1": {
+   "key": "pcdbf11892ca32547913ac1c",
+   "text": "আরে মণি রে, তোর ওই শুকনো মাছের কাঁটার গন্ধটাই তো মোর গায়ে লেগে রইল!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 6,
+   "ms": 1007,
+   "lufs": -18,
+   "check": {
+    "heard": "আরে মনি রে তোর ওই শুকনো মাছের কাঁটার গন্ধটাই তো মোর গায়ে লেগে রইলো",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "The stray black cat you fed for twelve years vanished after the monsoon. Tell that to your mother, Moni.",
+    "reply": "আরে মণি রে, তোর ওই শুকনো মাছের কাঁটার গন্ধটাই তো মোর গায়ে লেগে রইল!",
+    "en": "Hey Moni, that smell of your dried fish bones is still stuck to me!",
+    "reaction": "Arre, this reeks of fish and regret, it clutches my heart like wet ash!",
+    "feeling": 8,
+    "belief": 7
+   }
+  },
+  "judge-2": {
+   "key": "pf91c4380f62f450805d94c8",
+   "text": "আরে ভোলার কপালে কী পাপ রে বাপ! পিছন ফিরতেই লোহার পাখার তেল-দোস্ত গন্ধ... ছ্যাঁক করে এক লহমায় আমাকে ঝুলিয়ে দেবে!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 10.48,
+   "ms": 1692,
+   "lufs": -18,
+   "check": {
+    "heard": "আরে ভোলার কপালে কি পাপ রে বাপ পিছন ফিরতেই লোহার পাখার তেলদোস্ত গন্ধ ছ্যাঁক করে এক লহমায় আমাকে ঝুলিয়ে দেবে",
+    "missed": [
+     3
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "The rusted iron ceiling fan above you is spinning backward on its own. Turn around slowly, Bhola.",
+    "reply": "আরে ভোলার কপালে কী পাপ রে বাপ! পিছন ফিরতেই লোহার পাখার তেল-দোস্ত গন্ধ... ছ্যাঁক করে এক লহমায় আমাকে ঝুলিয়ে দেবে!",
+    "en": "Oh, what sin is on Bhola's forehead! As soon as I turn around, the oil-stained smell of the iron fan... it'll snatch me up in one breath and hang me!",
+    "reaction": "Oil stains on a rusted fan make no sense, bhau, unless you personally cleaned it yesterday.",
+    "feeling": 3,
+    "belief": 2
+   }
+  },
+  "judge-3": {
+   "key": "pcff2079fad575f4c55b2677",
+   "text": "আরে রে বেলা! তোর ওই জ্বলন্ত লাল টিপটা দেখলে তো আমার হাতের কাঁপুনি পায়ে এসে পড়ল, ধুর!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 8.4,
+   "ms": 1814,
+   "lufs": -19,
+   "check": {
+    "heard": "আরে রে বেলা তোর ওই জ্বলন্ত লাল টিপটা দেখলে তো আমার হাতের কাঁপুনি পায়ে এসে পড়ল ধুর",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "question": "You spotted the glowing red bindi in the dark behind the door. Lean close and speak to Bela.",
+    "reply": "আরে রে বেলা! তোর ওই জ্বলন্ত লাল টিপটা দেখলে তো আমার হাতের কাঁপুনি পায়ে এসে পড়ল, ধুর!",
+    "en": "Oh Bela! Seeing that burning red bindi made my hand shake and crawl right down to my feet, pfft!",
+    "reaction": "Your 2 words a second pace wasted that 19 dB swing, Bela.",
+    "feeling": 3,
+    "belief": 5
+   }
+  },
+  "judge-4": {
+   "key": "pc1ddb02cbf9cdfe593c4c98",
+   "text": "আরে সর্বনাশ! তোর আম শুকানি ছাদ ছুঁল রে দাদা! হা হা হা!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 6.56,
+   "ms": 1112,
+   "lufs": -18,
+   "check": {
+    "heard": "আরে সর্বনাশ তোর আম শুকানি ছাদ ছুলে রে দাদা হা হা হা",
+    "missed": [
+     6
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "question": "Your prize-winning dried mango slice floated up and kissed the ceiling. Laugh out loud, Jethu.",
+    "reply": "আরে সর্বনাশ! তোর আম শুকানি ছাদ ছুঁল রে দাদা! হা হা হা!",
+    "en": "Oh my god! Your dried mango slice touched the ceiling, brother! Ha ha ha!",
+    "reaction": "I will sell our crumbling house and buy you a whole orchard of dried mangoes.",
+    "feeling": 9,
+    "belief": 8
+   }
+  }
+ }
+}

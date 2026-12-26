@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Board3D } from "@/components/Board3D";
+import { Face } from "@/components/Face";
 import { Kinetic } from "@/components/Kinetic";
 import { Mark } from "@/components/Mark";
 import { PlayOne } from "@/components/PlayOne";
 import { ShareRow } from "@/components/Share";
+import { Slam } from "@/components/Shutter";
 import { Stage } from "@/components/Stage";
 import { Verdict } from "@/components/Verdict";
+import { finished, JUDGES, ruling } from "@/lib/judges";
 import { VERIFIED } from "@/lib/results";
 import { appraise, ballots, type Tally } from "@/lib/score";
 import { borrowed, current, language, TEN } from "@/lib/studio";
@@ -16,16 +19,17 @@ import { store } from "@/lib/store";
 import { BHAAV, bhaav, bhaavName } from "@/lib/types";
 
 type Props = { params: Promise<{ id: string }> };
-const load = async (props: Props) => { const f = await find((await props.params).id); return f?.bot.published ? f.bot : null; };
+const load = async (props: Props) => { const f = await find((await props.params).id); return f?.bot.published ? f : null; };
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const bot = await load(props);
-  return bot ? { title: bot.name, description: `${bot.idea}. Hear five scenes, then say if you believed it.`, robots: { index: false } } : {};
+  const bot = (await load(props))?.bot;
+  return bot ? { title: bot.name, description: `${bot.idea}. Hear five stories, then say if you believed it.`, robots: { index: false } } : {};
 }
 
 export default async function Page(props: Props) {
-  const bot = await load(props);
-  if (!bot) notFound();
+  const f = await load(props);
+  if (!f) notFound();
+  const { bot, panel } = f, r = finished(panel) ? ruling(panel.turns) : null;
   const l = language(bot.track)!;
   const votes: Record<string, Tally> = Object.fromEntries(await Promise.all(ballots(bot).map(async (key) => [key, await store?.tally(key).catch(() => null) ?? {}] as const)));
   const a = appraise(bot, votes), judge = `/bot/${bot.id}/test`;
@@ -34,7 +38,7 @@ export default async function Page(props: Props) {
 
   return (
     <article className="page studio bot">
-      <Stage bot={bot}>
+      <Stage bot={bot} judges={`/judges/${bot.id}`}>
         <Kinetic as="h1">{bot.name}</Kinetic>
         <p className="lead">{bot.scene ?? bot.idea}</p>
         <div className="row"><Link className="next" href={judge}>Judge it blind</Link>
@@ -42,6 +46,14 @@ export default async function Page(props: Props) {
       </Stage>
 
       <Verdict name={bot.name} a={a} />
+
+      {r && <section className="panel-note">
+        <div className="bench-faces">{JUDGES.map((j) => <Face key={j.id} look={j.look} portrait={j.portrait} label={j.name} rings={false} feeling="plain" />)}</div>
+        <div><Kinetic>{`The AI panel says: ${r.word.toLowerCase()}`}</Kinetic>
+          <p>{r.yes} of 5 judges said yes, {r.total} out of 100. {panel!.closing}</p>
+          <p className="note">The judges are Sarvam 105B. They read words and measurements and can&apos;t hear, so this stays out of the human score above.</p>
+          <div className="row"><Slam href={`/judges/${bot.id}`}>Watch them get questioned</Slam></div></div>
+      </section>}
 
       {rows.length > 0 && <section>
         <Kinetic>What people heard</Kinetic>

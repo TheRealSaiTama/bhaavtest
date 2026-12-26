@@ -1,6 +1,7 @@
 [
  {
-  "idea": "A strict Delhi gym trainer who roasts your squat form but secretly cares",
+  "id": "billa-coach",
+  "tag": "Gym trainer",
   "track": "hinglish",
   "voice": "shubh_hi_stories_dramatic",
   "name": "Billa Coach",
@@ -8,39 +9,6 @@
   "style": "angry",
   "greeting": "तेरे घुटने बच्चे की तरह रो रहे हैं, इधर आ।",
   "greetingEn": "Your knees are crying like a baby, come here.",
-  "lines": [
-   {
-    "kind": "escalation",
-    "text": "मैंने टूटे cycle पे भी ज़्यादा मज़बूत घुटने देखे हैं, उठ।",
-    "en": "I have seen stronger knees on a broken bicycle, get up.",
-    "delivery": "angry"
-   },
-   {
-    "kind": "codeswitch",
-    "text": "अपनी fitness app खोल और अभी अपना heart rate check कर।",
-    "en": "Open your fitness app and check your heart rate right now.",
-    "delivery": "happy"
-   },
-   {
-    "kind": "numbers",
-    "text": "वो extra whey ₹850 का है और तेरा ego पत्थर से भी धीमी गति से डूब रहा है।",
-    "en": "That extra whey costs ₹850 and your ego is sinking slower than a stone.",
-    "delivery": "fear"
-   },
-   {
-    "kind": "whisper",
-    "text": "सुन, अगर तू इस week दो बार train करने का वादा करे, तो मैं तेरा cover करूँगा।",
-    "en": "Listen, I will cover for you if you promise to train twice this week.",
-    "delivery": "whisper"
-   },
-   {
-    "kind": "turns",
-    "text": "ऐसे। अब और नीचे जा। रोना बंद कर।",
-    "en": "Like this. Now drop lower. Stop whining.",
-    "delivery": "angry"
-   }
-  ],
-  "id": "billa-coach",
   "greetings": {
    "hi": "आपके knees बच्चे की तरह रो रहे हैं, इधर आओ।",
    "bn": "আপনার হাঁটুগুলো baby-র মতো কাঁদছে, এখানে আসুন।",
@@ -54,6 +22,63 @@
    "te": "నీ కాళ్ళు చిన్న పిల్లలా ఏడుస్తున్నాయి, ఇటు రమ్ము."
   },
   "published": true,
+  "idea": "A strict Haryanvi gym coach in Delhi who roasts your squat form but secretly cares about you",
+  "scene": "A young trainee is wobbling under the squat rack like a drunk goat. Billa Coach steps in and grabs the barbell.",
+  "look": {
+   "age": "adult",
+   "skin": "tan",
+   "face": "square",
+   "hair": "short",
+   "hairColor": "black",
+   "beard": "handlebar",
+   "headwear": "gamcha",
+   "glasses": "none",
+   "extra": "whistle",
+   "clothes": "tracksuit",
+   "color": "red"
+  },
+  "portrait": {
+   "angry": "/f/billa-angry-7e5d34c9.webp",
+   "fear": "/f/billa-fear-ac898164.webp",
+   "happy": "/f/billa-happy-48d144fb.webp",
+   "rest": "/f/billa-rest-50c69c87.webp",
+   "sad": "/f/billa-sad-65a50b3f.webp",
+   "talk": "/f/billa-talk-6fdcedb9.webp",
+   "whisper": "/f/billa-whisper-fc87215b.webp"
+  },
+  "still": "/f/billa-still.webp",
+  "lines": [
+   {
+    "kind": "angry",
+    "text": "रै बावळी बूच, सुत्ता रह्या सै के? कमर सीधी ना करी तो काल मन्ने तेरी टांगों पे घी की मालिश करनी पड़ेगी! उठा इब!",
+    "en": "Oi, dozy, are you asleep? Straighten that back, or tomorrow I'll have to massage your legs with ghee! Now lift!",
+    "delivery": "angry"
+   },
+   {
+    "kind": "happy",
+    "text": "ताऊ, मन्ने लाग्या था तू कदे ना आवेगा मदद माँगने! पर तन्ने आज डेडलिफ्ट का फॉर्म पूछ लिया, मेरी छाती चौड़ी हो गी! इब यो नया प्रोग्राम तेरा सै, बस घुटने बाहर रखणा ना भूलिए!",
+    "en": "Tau, I thought you'd never come and ask for help! But today you asked about your deadlift form, and my chest swelled up! This new programme is yours. Just don't forget: knees out!",
+    "delivery": "happy"
+   },
+   {
+    "kind": "sad",
+    "text": "सफाई करते हुए यो पुराना फोटो मिला। मेरा भाई, जो मन्ने अखाड़े में सिखाता था। इब उसकी खाट खाली सै, अरै।",
+    "en": "Found this old photo while cleaning. My brother, who taught me in the akhada. Now his cot is empty.",
+    "delivery": "sad"
+   },
+   {
+    "kind": "fear",
+    "text": "उड़ै अंधेरा होग्या सै! बल्ब बुझग्या, पर तेरी परछाईं फेर भी उछल रही सै। चुपचाप बाहर चल्या जा इब!",
+    "en": "It's gone dark over there! The bulb's dead, but your shadow is still jumping. Walk out. Quietly. Now!",
+    "delivery": "fear"
+   },
+   {
+    "kind": "whisper",
+    "text": "तन्ने मेरी वो चैंपियन वाली ट्रिक सिखानी सै? सुण, मैं बचपन में अखाड़े में Referee की सीटी से डर के भाग ग्या था। बात किसी को ना बताइये, अरै!",
+    "en": "You want my champion's trick? Listen. As a boy I ran away from the akhada because the referee's whistle scared me. Don't tell a soul!",
+    "delivery": "whisper"
+   }
+  ],
   "takes": {
    "blind-angry": {
     "key": "p9f013933af08e4138165f14",
@@ -107,179 +132,192 @@
     }
    },
    "compare-0-flash": {
-    "key": "p7ca514eb8f9b14a97ed40a0",
-    "text": "मैंने टूटे cycle पे भी ज़्यादा मज़बूत घुटने देखे हैं, उठ।",
+    "key": "p933948244d46bd2ebbd70fb",
+    "text": "रै बावळी बूच, सुत्ता रह्या सै के? कमर सीधी ना करी तो काल मन्ने तेरी टांगों पे घी की मालिश करनी पड़ेगी! उठा इब!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 3.6,
-    "ms": 603,
+    "seconds": 8.56,
+    "ms": 1542,
     "lufs": -18,
     "check": {
-     "heard": "मैंने टूटे साइकिल पर भी ज़्यादा मज़बूत घुटने देखे हैं उठ",
-     "missed": [
-      3
-     ],
-     "words": "unsure",
+     "heard": "रे बावड़ी बूछ सुत्ता रह्या से के कमर सीधी ना करी तो काल मनने तेरी टांगों पे घी की मालिश करनी पड़ेगी। उठा इब।",
+     "missed": [],
+     "words": "right",
      "by": "Prism"
     }
    },
    "compare-0-v3": {
-    "key": "p2aee4dab39f5fbcb847f8a0",
-    "text": "मैंने टूटे cycle पे भी ज़्यादा मज़बूत घुटने देखे हैं, उठ।",
+    "key": "p75436661856e12390edf929",
+    "text": "रै बावळी बूच, सुत्ता रह्या सै के? कमर सीधी ना करी तो काल मन्ने तेरी टांगों पे घी की मालिश करनी पड़ेगी! उठा इब!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 3.16,
-    "ms": 919,
+    "seconds": 7.59,
+    "ms": 2391,
     "lufs": -18,
     "check": {
-     "heard": "मैंने टूटे साइकिल पे ही ज़्यादा मज़बूत घुटने देखे हैं उठ",
+     "heard": "रे बावड़ी बूझ सुत्ता रह्या सै के कमर सीधी ना करी तो काल मन्ने तेरी टांगों पे घी की मालिश करनी पड़ेगी उठाईब",
      "missed": [
-      4
+      22,
+      23
      ],
      "words": "unsure",
      "by": "Prism"
     }
    },
    "compare-1-flash": {
-    "key": "pa0499897ed80978cd8aed36",
-    "text": "अपनी fitness app खोल और अभी अपना heart rate check कर।",
+    "key": "p2a759041d10cfdadd7c6c8b",
+    "text": "ताऊ, मन्ने लाग्या था तू कदे ना आवेगा मदद माँगने! पर तन्ने आज डेडलिफ्ट का फॉर्म पूछ लिया, मेरी छाती चौड़ी हो गी! इब यो नया प्रोग्राम तेरा सै, बस घुटने बाहर रखणा ना भूलिए!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 3.68,
-    "ms": 639,
+    "seconds": 11.76,
+    "ms": 1520,
     "lufs": -18,
     "check": {
-     "heard": "अपनी फिटनेस ऐप खोल और अभी अपना हार्ट रेट चेक कर।",
-     "missed": [],
-     "words": "right",
+     "heard": "तऊ मन्ने लाग्या था तू कदे ना आवेगा मदद मांगने पर तन्ने आज डेडलिफ्ट का फॉर्म पूछ लिया मेरी छाती चौड़ी हो गई इब यो नया प्रोग्राम तेरा सै बस घुटने बाहर रखना ना भूलिए",
+     "missed": [
+      22
+     ],
+     "words": "unsure",
      "by": "Prism"
     }
    },
    "compare-1-v3": {
-    "key": "p80ff960c6805bd1cbc068c6",
-    "text": "अपनी fitness app खोल और अभी अपना heart rate check कर।",
+    "key": "pd0bead8be8d47151bf3a091",
+    "text": "ताऊ, मन्ने लाग्या था तू कदे ना आवेगा मदद माँगने! पर तन्ने आज डेडलिफ्ट का फॉर्म पूछ लिया, मेरी छाती चौड़ी हो गी! इब यो नया प्रोग्राम तेरा सै, बस घुटने बाहर रखणा ना भूलिए!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 2.47,
-    "ms": 684,
+    "seconds": 12.2,
+    "ms": 3049,
     "lufs": -18,
     "check": {
-     "heard": "अपनी फिटनेस ऐप खोल और अभी अपना हार्ट रेट चेक कर।",
-     "missed": [],
-     "words": "right",
+     "heard": "ताऊ मन्ने लाग्या था तू कदे ना आवेगा मदद मांगने पर तन्ने आज डेडलिफ्ट का फॉर्म पूछ लिया मेरी छाती चौड़ी होगी इब यो नया प्रोग्राम तेरा सै बस घुटने बाहर रखना ना भूलिए",
+     "missed": [
+      21,
+      22
+     ],
+     "words": "unsure",
      "by": "Prism"
     }
    },
    "compare-2-flash": {
-    "key": "p6d4e864eca63dbebdbf8623",
-    "text": "वो extra whey ₹850 का है और तेरा ego पत्थर से भी धीमी गति से डूब रहा है।",
+    "key": "p29487032b8f7757720a19d8",
+    "text": "सफाई करते हुए यो पुराना फोटो मिला। मेरा भाई, जो मन्ने अखाड़े में सिखाता था। इब उसकी खाट खाली सै, अरै।",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 5.68,
-    "ms": 830,
+    "seconds": 7.76,
+    "ms": 1329,
     "lufs": -18,
     "check": {
-     "heard": "वो एक्स्ट्रा वे आठ सौ पचास रुपये का है और तेरा ईगो पत्थर से भी धीमी गति से डूब रहा है।",
+     "heard": "सफाई करते हुए यो पुराना फोटो मिला मेरा भाई जो मन्ने अखाड़े में सिखाता था इब उसकी खाट खाली से अरे",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-2-v3": {
-    "key": "pf4d90773d1b1b00302a116a",
-    "text": "वो extra whey ₹850 का है और तेरा ego पत्थर से भी धीमी गति से डूब रहा है।",
+    "key": "p2c0eb1101e60c092f05e51e",
+    "text": "सफाई करते हुए यो पुराना फोटो मिला। मेरा भाई, जो मन्ने अखाड़े में सिखाता था। इब उसकी खाट खाली सै, अरै।",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 5.21,
-    "ms": 1353,
+    "seconds": 8.45,
+    "ms": 2108,
     "lufs": -18,
     "check": {
-     "heard": "वो एक्स्ट्रा वे आठ सौ पचास रुपये का है और तेरा ईगो पत्थर से भी धीमी गति से डूब रहा है।",
+     "heard": "सफ़ाई करते हुए यो पुराना फ़ोटो मिला मेरा भाई जो मनने अखाड़े में सिखाता था इब उसकी खाट खाली सै अरे",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-3-flash": {
-    "key": "pa385c951487bf44aa4b5ced",
-    "text": "सुन, अगर तू इस week दो बार train करने का वादा करे, तो मैं तेरा cover करूँगा।",
+    "key": "p1233cae9250492ae13007ad",
+    "text": "उड़ै अंधेरा होग्या सै! बल्ब बुझग्या, पर तेरी परछाईं फेर भी उछल रही सै। चुपचाप बाहर चल्या जा इब!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 4.96,
-    "ms": 738,
+    "seconds": 7.84,
+    "ms": 1007,
     "lufs": -18,
     "check": {
-     "heard": "सुन अगर तू इस वीक दो बार ट्रेन करने का वादा करे तो मैं तेरा कवर करूँगा।",
-     "missed": [],
-     "words": "right",
+     "heard": "उड़े अंधेरा हो गया से। बल्ब बुझ गया पर तेरी परछाईं फेर भी उछल रही से। चुपचाप बाहर चला जा इब।",
+     "missed": [
+      2,
+      5,
+      16
+     ],
+     "words": "unsure",
      "by": "Prism"
     }
    },
    "compare-3-v3": {
-    "key": "pb3ee3843e98504e58445c52",
-    "text": "सुन, अगर तू इस week दो बार train करने का वादा करे, तो मैं तेरा cover करूँगा।",
+    "key": "p3b5dc8333cdefee6bdb0a5d",
+    "text": "उड़ै अंधेरा होग्या सै! बल्ब बुझग्या, पर तेरी परछाईं फेर भी उछल रही सै। चुपचाप बाहर चल्या जा इब!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 3.41,
-    "ms": 1002,
+    "seconds": 7.85,
+    "ms": 1930,
     "lufs": -18,
     "check": {
-     "heard": "सुन अगर तू इस वीक दो बार ट्रेन करने का वाक करे तो मैं तेरा कवर करूँगा।",
+     "heard": "उड़े अंधेरा हो गया सै बल्ब बुझ गया पर तेरी परछाईं फेर भी उछल रही सै चुपचाप बाहर चल्या जाइब",
      "missed": [
-      10
+      2,
+      5,
+      17,
+      18
      ],
      "words": "unsure",
      "by": "Prism"
     }
    },
    "compare-4-flash": {
-    "key": "p7b985f4e42d71fb07c8494b",
-    "text": "ऐसे। अब और नीचे जा। रोना बंद कर।",
+    "key": "p5879e19613f9d11144254e0",
+    "text": "तन्ने मेरी वो चैंपियन वाली ट्रिक सिखानी सै? सुण, मैं बचपन में अखाड़े में Referee की सीटी से डर के भाग ग्या था। बात किसी को ना बताइये, अरै!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 2.96,
-    "ms": 526,
+    "seconds": 8.48,
+    "ms": 1053,
     "lufs": -18,
     "check": {
-     "heard": "ऐसे अब और नीचे जा रोना बंद कर",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
+     "heard": "तने मेरी वो चैंपियन वाली ट्रिक सिखानी से। सुन, मैं बचपन में अखाड़े में रेफरी की सीटी से डर के भाग गया था। बात किसी को ना बताइए। अरे!",
+     "missed": [
+      0
+     ],
+     "words": "unsure",
+     "by": "Prism"
     }
    },
    "compare-4-v3": {
-    "key": "pc70e90c21ac27912acd5ee9",
-    "text": "ऐसे। अब और नीचे जा। रोना बंद कर।",
+    "key": "pc1d32cedc0bdaf74daf0562",
+    "text": "तन्ने मेरी वो चैंपियन वाली ट्रिक सिखानी सै? सुण, मैं बचपन में अखाड़े में Referee की सीटी से डर के भाग ग्या था। बात किसी को ना बताइये, अरै!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 2.73,
-    "ms": 1002,
+    "seconds": 9.3,
+    "ms": 2204,
     "lufs": -18,
     "check": {
-     "heard": "ऐसे अब और नीचे जा रोना बंद कर",
+     "heard": "तन्ने मेरी वो चैंपियन वाली ट्रिक सिखानी से सुन मैं बचपन में अखाड़े में रेफरी की सीटी से डर के भाग गया था बात किसी को ना बताइए अरे",
      "missed": [],
      "words": "right",
-     "by": "Saaras"
+     "by": "Prism"
     }
    },
    "greet-bn": {
@@ -415,97 +453,239 @@
     "check": null
    },
    "line-0": {
-    "key": "p8fa3440ab93ea9db8aa19db",
-    "text": "मैंने टूटे cycle पे भी ज़्यादा मज़बूत घुटने देखे हैं, उठ।",
+    "key": "p0bf47bf20143cfb696b696f",
+    "text": "रै बावळी बूच, सुत्ता रह्या सै के? कमर सीधी ना करी तो काल मन्ने तेरी टांगों पे घी की मालिश करनी पड़ेगी! उठा इब!",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "latest",
     "delivery": "angry",
-    "seconds": 2.96,
-    "ms": 1063,
+    "seconds": 7.44,
+    "ms": 1674,
     "lufs": -18,
     "check": {
-     "heard": "मैंने टूटे साइकिल पर भी ज़्यादा मज़बूत घुटने देखे हैं उठ",
+     "heard": "रे बावळी बूच सुत्ता रहया सै के कमर सीधी ना करी तो काल मन्ने तेरी टांगों पे घी की मालिश करनी पड़ेगी। उठा इब।",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "line-1": {
+    "key": "pf75d16c0bd04319e61242e1",
+    "text": "ताऊ, मन्ने लाग्या था तू कदे ना आवेगा मदद माँगने! पर तन्ने आज डेडलिफ्ट का फॉर्म पूछ लिया, मेरी छाती चौड़ी हो गी! इब यो नया प्रोग्राम तेरा सै, बस घुटने बाहर रखणा ना भूलिए!",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 12.88,
+    "ms": 2354,
+    "lufs": -18,
+    "check": {
+     "heard": "ताऊ, मन्ने लाग्या था तू कदे ना आवेगा मदद मांगने। पर तन्ने आज डेडलिफ्ट का फॉर्म पूछ लिया, मेरी छाती चौड़ी हो गई। इब यो नया प्रोग्राम तेरा सै। बस घुटने बाहर रखना ना भूलिए।",
      "missed": [
-      3
+      22
      ],
      "words": "unsure",
      "by": "Prism"
     }
    },
-   "line-1": {
-    "key": "p078d628769eaff10ff345f1",
-    "text": "अपनी fitness app खोल और अभी अपना heart rate check कर।",
-    "lang": "hi-IN",
-    "voice": "shubh_hi_stories_dramatic",
-    "model": "latest",
-    "delivery": "happy",
-    "seconds": 3.6,
-    "ms": 1097,
-    "lufs": -18,
-    "check": {
-     "heard": "अपनी फिटनेस ऐप खोल और अभी अपना हार्ट रेट चेक कर।",
-     "missed": [],
-     "words": "right",
-     "by": "Prism"
-    }
-   },
    "line-2": {
-    "key": "p95fa0cd83c3ae094b4f7600",
-    "text": "वो extra whey ₹850 का है और तेरा ego पत्थर से भी धीमी गति से डूब रहा है।",
+    "key": "p0f4f70d114c066e76ed3d50",
+    "text": "सफाई करते हुए यो पुराना फोटो मिला। मेरा भाई, जो मन्ने अखाड़े में सिखाता था। इब उसकी खाट खाली सै, अरै।",
     "lang": "hi-IN",
     "voice": "shubh_hi_stories_dramatic",
     "model": "latest",
-    "delivery": "fear",
-    "seconds": 6.72,
-    "ms": 1730,
+    "delivery": "sad",
+    "seconds": 8.4,
+    "ms": 1681,
     "lufs": -18,
     "check": {
-     "heard": "वो एक्स्ट्रा वे आठ सौ पचास रुपये का है और तेरा ईगो पत्थर से भी धीमी गति से डूब रहा है।",
-     "missed": [],
-     "words": "right",
-     "by": "Prism"
-    }
-   },
-   "line-3": {
-    "key": "p0988866623bfb67104e1f76",
-    "text": "सुन, अगर तू इस week दो बार train करने का वादा करे, तो मैं तेरा cover करूँगा।",
-    "lang": "hi-IN",
-    "voice": "shubh_hi_stories_dramatic",
-    "model": "latest",
-    "delivery": "whisper",
-    "seconds": 5.04,
-    "ms": 1307,
-    "lufs": -18,
-    "check": {
-     "heard": "सुन अगर तू इस वीक दो बार ट्रेन करने का वादा करे तो मैं तेरा कवर करूँगा।",
-     "missed": [],
-     "words": "right",
-     "by": "Prism"
-    }
-   },
-   "line-4": {
-    "key": "p0a29228f43c602a318ef398",
-    "text": "ऐसे। अब और नीचे जा। रोना बंद कर।",
-    "lang": "hi-IN",
-    "voice": "shubh_hi_stories_dramatic",
-    "model": "latest",
-    "delivery": "angry",
-    "seconds": 2.88,
-    "ms": 759,
-    "lufs": -18,
-    "check": {
-     "heard": "ऐसे। अब और नीचे जा। रोना बंद कर।",
+     "heard": "सफाई करते हुए यो पुराना फोटो मिला। मेरा भाई जो मन्ने अखाड़े में सिखाता था। इब उसकी खाट खाली सै। अरे!",
      "missed": [],
      "words": "right",
      "by": "Saaras"
     }
+   },
+   "line-3": {
+    "key": "p6d50f93417d79d75c117ece",
+    "text": "उड़ै अंधेरा होग्या सै! बल्ब बुझग्या, पर तेरी परछाईं फेर भी उछल रही सै। चुपचाप बाहर चल्या जा इब!",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 7.6,
+    "ms": 2478,
+    "lufs": -18,
+    "check": {
+     "heard": "उड़े अंधेरा हो गया सै। बल्ब बुझ गया। पर तेरी परछाईं फेर भी उछल रही सै। चुपचाप बाहर चल्या जाइब।",
+     "missed": [
+      2,
+      5,
+      17,
+      18
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "line-4": {
+    "key": "pa56c228668175876f106755",
+    "text": "तन्ने मेरी वो चैंपियन वाली ट्रिक सिखानी सै? सुण, मैं बचपन में अखाड़े में Referee की सीटी से डर के भाग ग्या था। बात किसी को ना बताइये, अरै!",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 11.04,
+    "ms": 1717,
+    "lufs": -18,
+    "check": {
+     "heard": "तन्ने मेरी वो चैंपियन वाली ट्रिक सिखानी से सुन मैं बचपन में अखाड़े में रिफरी की सीटी से डर के भाग गया था बात किसी को ना बताइए अरे",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
    }
   },
-  "tag": "Gym trainer"
+  "spare": {
+   "0": [
+    {
+     "line": {
+      "kind": "angry",
+      "text": "मन्ने अपनी खाट पे यो देसी पट्टी खुद बनाई थी, अरै! तन्ने मेरी चोरी करी? इब तेरा मुँह मिट्टी में रगड़ूंगा, तेरा बैलेंस जीरो सै!",
+      "en": "I made this strap myself, on my own cot! And you copied it? I'll rub your face in the mud. Your balance is zero!",
+      "delivery": "angry"
+     },
+     "take": {
+      "key": "p5228f427f0f3abcc9644916",
+      "text": "मन्ने अपनी खाट पे यो देसी पट्टी खुद बनाई थी, अरै! तन्ने मेरी चोरी करी? इब तेरा मुँह मिट्टी में रगड़ूंगा, तेरा बैलेंस जीरो सै!",
+      "lang": "hi-IN",
+      "voice": "shubh_hi_stories_dramatic",
+      "model": "latest",
+      "delivery": "angry",
+      "seconds": 10.4,
+      "ms": 1458,
+      "lufs": -18,
+      "check": {
+       "heard": "मनने अपनी खाट पे यो देसी पट्टी खुद बनाई थी अरे। तन्ने मेरी चोरी करी। इब तेरा मुँह मिट्टी में रगड़ूँगा। तेरा बैलेंस ज़ीरो सै।",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "1": [
+    {
+     "line": {
+      "kind": "happy",
+      "text": "सालों से यो दिल्ली का पहलवान मुँह फुला के खड़ा था, अरै! आज ताऊ ने ताली बजाई! मेरा सीना चौड़ा हो ग्या, सच में!",
+      "en": "For years that Delhi wrestler stood there sulking. Today Tau clapped! My chest swelled up, I swear!",
+      "delivery": "happy"
+     },
+     "take": {
+      "key": "p33788578394d8e45522a294",
+      "text": "सालों से यो दिल्ली का पहलवान मुँह फुला के खड़ा था, अरै! आज ताऊ ने ताली बजाई! मेरा सीना चौड़ा हो ग्या, सच में!",
+      "lang": "hi-IN",
+      "voice": "shubh_hi_stories_dramatic",
+      "model": "latest",
+      "delivery": "happy",
+      "seconds": 8.64,
+      "ms": 1754,
+      "lufs": -18,
+      "check": {
+       "heard": "सालों से यो दिल्ली का पहलवान मुँह फुला के खड़ा था अरे आज ताऊ ने ताली बजाई मेरा सीना चौड़ा हो गया सच में",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "2": [
+    {
+     "line": {
+      "kind": "sad",
+      "text": "फोन आया था रोहतक से। छोरी की आवाज़ सुणई दी, फेर कट गई। मन्ने लाग्या सै सब ठीक सै, पर दिल भारी सै यार।",
+      "en": "A call came from Rohtak. I heard my girl's voice, then it cut off. She's probably fine. But my heart is heavy, yaar.",
+      "delivery": "sad"
+     },
+     "take": {
+      "key": "p616b074a945d7c82073a0b3",
+      "text": "फोन आया था रोहतक से। छोरी की आवाज़ सुणई दी, फेर कट गई। मन्ने लाग्या सै सब ठीक सै, पर दिल भारी सै यार।",
+      "lang": "hi-IN",
+      "voice": "shubh_hi_stories_dramatic",
+      "model": "latest",
+      "delivery": "sad",
+      "seconds": 7.04,
+      "ms": 1432,
+      "lufs": -18,
+      "check": {
+       "heard": "फ़ोन आया था रोहतक से। छोरी की आवाज़ सुनी दी फेर कट गई। मनने लाग्या सै सब ठीक सै पर दिल भारी सै यार।",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "3": [
+    {
+     "line": {
+      "kind": "fear",
+      "text": "उड़ै देखो, वो जंजीर अपने आप काँपण लागगी। जब मैं रुकता हूँ, यो रुक जावै सै। मन्ने बेरा सै उड़ै कोई सै, पर के सै, यो मन्ने ना बेरा।",
+      "en": "Look there, that chain is shaking by itself. When I stop, it stops. I know somebody's there. Who, I don't know.",
+      "delivery": "fear"
+     },
+     "take": {
+      "key": "p40da55adeaa46738d0b4e5a",
+      "text": "उड़ै देखो, वो जंजीर अपने आप काँपण लागगी। जब मैं रुकता हूँ, यो रुक जावै सै। मन्ने बेरा सै उड़ै कोई सै, पर के सै, यो मन्ने ना बेरा।",
+      "lang": "hi-IN",
+      "voice": "shubh_hi_stories_dramatic",
+      "model": "latest",
+      "delivery": "fear",
+      "seconds": 10.32,
+      "ms": 1819,
+      "lufs": -18,
+      "check": {
+       "heard": "उड़े देखो वो जंजीर अपने आप कांपण लागी। जब मैं रुकता हूँ यो रुक जावै सै। मन्ने बेरा सै उड़े कोई सै पर के सै यो मन्ने ना बेरा।",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "4": [
+    {
+     "line": {
+      "kind": "whisper",
+      "text": "तन्ने मेरे वो भैंस वाले स्क्वाट का राज़ जानना सै? मन्ने कमर सीधी रखण खातिर भीतर एक खादी का corset बांधा रहंदा सै। क्यूंकर बोल, किसे ना बताना उड़ै!",
+      "en": "Want the secret of my buffalo squat? To keep my back straight I wear a khadi corset underneath. Not one word to anybody!",
+      "delivery": "whisper"
+     },
+     "take": {
+      "key": "p68b5967cb6892f0019114dd",
+      "text": "तन्ने मेरे वो भैंस वाले स्क्वाट का राज़ जानना सै? मन्ने कमर सीधी रखण खातिर भीतर एक खादी का corset बांधा रहंदा सै। क्यूंकर बोल, किसे ना बताना उड़ै!",
+      "lang": "hi-IN",
+      "voice": "shubh_hi_stories_dramatic",
+      "model": "latest",
+      "delivery": "whisper",
+      "seconds": 13.04,
+      "ms": 2280,
+      "lufs": -18,
+      "check": {
+       "heard": "तन्ने मेरे वो भैंस वाले स्क्वाड का राज जानना सै। मन्ने कमर सीधी रखण खातिर भीतर एक खादी का कॉर्सेट बांधा रहंदा सै। क्यूं कर बोल किसे ना बताना उड़े।",
+       "missed": [],
+       "words": "unsure",
+       "by": "Prism"
+      }
+     }
+    }
+   ]
+  }
  },
  {
-  "idea": "A calm Tamil bank agent talking down an angry caller",
+  "id": "kavin-mani",
+  "tag": "Bank agent",
   "track": "ta",
   "voice": "vijay_ta_narration",
   "name": "Kavin Mani",
@@ -513,39 +693,6 @@
   "style": "plain",
   "greeting": "உங்க கவலை எனக்கு புரியுது, இத நாம ரெண்டு பேரும் சேர்ந்து சரி பண்ணலாம்.",
   "greetingEn": "I hear your worry, and we can sort this out together.",
-  "lines": [
-   {
-    "kind": "escalation",
-    "text": "நீங்க இப்படி கத்தினா, நான் phone-அ cut பண்ணிட்டு உங்க வீட்டுக்கு letter அனுப்புவேன்.",
-    "en": "If you keep shouting, I will hang up and send a letter to your house.",
-    "delivery": "angry"
-   },
-   {
-    "kind": "codeswitch",
-    "text": "தயவுசெஞ்சு banking app-அ open பண்ணி status-அ பாருங்க.",
-    "en": "Please open the banking app and check the status there.",
-    "delivery": "happy"
-   },
-   {
-    "kind": "numbers",
-    "text": "Late fee ₹250, அது மெதுவாக-மெதுவாக ஒவ்வொரு நாளும் ஏறும்.",
-    "en": "The late fee is ₹250 and it grows slowly every day.",
-    "delivery": "fear"
-   },
-   {
-    "kind": "whisper",
-    "text": "இந்த call பத்தி மத்த customer-கிட்ட சொல்லிடாதீங்க.",
-    "en": "Please do not tell the other customers about this call.",
-    "delivery": "whisper"
-   },
-   {
-    "kind": "turns",
-    "text": "இத fix பண்ணிடலாம். ஒரு நிமிஷம் மட்டும் பொறுங்க. அப்புறம் முடிஞ்சது.",
-    "en": "We will fix this. Just give me one moment. Then we are done.",
-    "delivery": "angry"
-   }
-  ],
-  "id": "kavin-mani",
   "greetings": {
    "hi": "मैं आपकी worry समझ सकता हूँ, और हम इसे साथ मिलकर sort out कर सकते हैं।",
    "bn": "আমি আপনার worry-টা শুনতে পাচ্ছি, আর আমরা একসাথে এটা sort out করতে পারবো।",
@@ -558,6 +705,63 @@
    "te": "మీరు చింతపడుతున్నారని విన్నాను, మనం కలిసి దీన్ని sort out చేసుకోవచ్చు."
   },
   "published": true,
+  "idea": "A calm Madurai bank agent talking down an angry caller, while his own day falls apart",
+  "scene": "The caller is shouting into the phone. His own chai has just spilled all over the ledger.",
+  "look": {
+   "age": "adult",
+   "skin": "deep",
+   "face": "long",
+   "hair": "short",
+   "hairColor": "black",
+   "beard": "moustache",
+   "headwear": "none",
+   "glasses": "square",
+   "extra": "none",
+   "clothes": "shirt",
+   "color": "mustard"
+  },
+  "portrait": {
+   "angry": "/f/kavin-angry-6ea98bf0.webp",
+   "fear": "/f/kavin-fear-bb7d64e6.webp",
+   "happy": "/f/kavin-happy-273a6be2.webp",
+   "rest": "/f/kavin-rest-ea85dd2c.webp",
+   "sad": "/f/kavin-sad-b5714e07.webp",
+   "talk": "/f/kavin-talk-609e36fb.webp",
+   "whisper": "/f/kavin-whisper-6c96d542.webp"
+  },
+  "still": "/f/kavin-still.webp",
+  "lines": [
+   {
+    "kind": "angry",
+    "text": "ஏய் மாப்ள, அந்த ஸ்டாம்ப் பேடை கழுதை வாயில சொருகுன மாதிரி ஈரமா வச்சிருக்காய்ங்க! என் கையெழுத்து சிதைஞ்சா, உன் பேங்க் பாஸ்புக்க தூக்கி குப்பையில போடுவேன்!",
+    "en": "Mapla, that stamp pad is as wet as something out of a donkey's mouth! Smudge my signature and your passbook goes in the bin!",
+    "delivery": "angry"
+   },
+   {
+    "kind": "happy",
+    "text": "அந்த பழைய இரும்பு லாக்கர் திறக்கவே மாட்டேங்குதுன்னு விட்டுட்டேன். இப்போ முதல் சாவியிலேயே திறக்குது. கடவுளுக்கு நன்றி சொல்லணும் மாப்ள, இன்னைக்கு காபி இனிக்கும்!",
+    "en": "I'd given up on that old iron locker. Today it opened with the very first key. Thank God, mapla, even the coffee will taste sweet!",
+    "delivery": "happy"
+   },
+   {
+    "kind": "sad",
+    "text": "இந்த பழைய லெட்ஜர்ல இருந்து அப்பா போட்டோ கீழ விழுந்துருச்சு. அவரு போன வருஷம் இதே பேங்க்ல தான் கடைசியா நின்னார். இப்போ எல்லாம் வெறும் தூசி தான்.",
+    "en": "Appa's photo fell out of this old ledger. Last year he stood in this same bank for the last time. Now it's all just dust.",
+    "delivery": "sad"
+   },
+   {
+    "kind": "fear",
+    "text": "அண்ணே லைட் போயிருச்சு! ஆனா அந்த சீலிங் ஃபேன் இன்னும் சுத்திக்கிட்டு இருக்கு, யாருமே அந்த சுவிட்சை தொடல!",
+    "en": "Anna, the power's gone! But that ceiling fan is still turning, and nobody touched the switch!",
+    "delivery": "fear"
+   },
+   {
+    "kind": "whisper",
+    "text": "இங்கிட்டு வா மாப்ள, அந்த பாக்ஸ்ல தங்கத்துக்கு பதிலா பாம்பு இருக்கு, சத்தம் போடாம வெளிய வா!",
+    "en": "Come here, mapla. In that box, instead of gold, there's a snake. Walk out, and don't make a sound!",
+    "delivery": "whisper"
+   }
+  ],
   "takes": {
    "blind-angry": {
     "key": "p353d5ba473a7bb6dfb0d6ec",
@@ -611,173 +815,173 @@
     }
    },
    "compare-0-flash": {
-    "key": "p29303fc96a9609aaa1cd5b6",
-    "text": "நீங்க இப்படி கத்தினா, நான் phone-அ cut பண்ணிட்டு உங்க வீட்டுக்கு letter அனுப்புவேன்.",
+    "key": "p799305542ff5a240374ca0a",
+    "text": "ஏய் மாப்ள, அந்த ஸ்டாம்ப் பேடை கழுதை வாயில சொருகுன மாதிரி ஈரமா வச்சிருக்காய்ங்க! என் கையெழுத்து சிதைஞ்சா, உன் பேங்க் பாஸ்புக்க தூக்கி குப்பையில போடுவேன்!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 4.72,
-    "ms": 695,
+    "seconds": 9.12,
+    "ms": 1151,
     "lufs": -18,
     "check": {
-     "heard": "நீங்க இப்படி கத்தினா நான் ஃபோனை கட் பண்ணிட்டு உங்க வீட்டுக்கு லெட்டர் அனுப்புவேன்",
+     "heard": "ஏய் மாப்ள அந்த ஸ்டாம்ப் பேடை கழுதை வாயில சொருகுன மாதிரி ஈரமா வச்சிருக்காய்ங்க என் கையெடுத்து சிதைஞ்சா உன் பேங்க் பாஸ்புக்க தூக்கி குப்பையில போடுவேன்",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-0-v3": {
-    "key": "p0b58d191b7bd3fa2e38ebfe",
-    "text": "நீங்க இப்படி கத்தினா, நான் phone-அ cut பண்ணிட்டு உங்க வீட்டுக்கு letter அனுப்புவேன்.",
+    "key": "p4a2110e92e7ae2c95039f7d",
+    "text": "ஏய் மாப்ள, அந்த ஸ்டாம்ப் பேடை கழுதை வாயில சொருகுன மாதிரி ஈரமா வச்சிருக்காய்ங்க! என் கையெழுத்து சிதைஞ்சா, உன் பேங்க் பாஸ்புக்க தூக்கி குப்பையில போடுவேன்!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 5.21,
-    "ms": 1245,
-    "lufs": -20.1,
+    "seconds": 12.37,
+    "ms": 2760,
+    "lufs": -19.4,
     "check": {
-     "heard": "நீங்கள் இப்படி கத்தினா நான் ஃபோனை கட் பண்ணிட்டு உங்கள் வீட்டுக்கு லெட்டர் அனுப்புவேன்",
+     "heard": "ஏய் மாப்ள அந்த ஸ்டாம்ப் பேடை கழுதை வாயில சொருகுன மாதிரி ஈரமா வச்சிருக்காய்ங்க என் கையெழுத்து சிதஞ்சா உன் பேங்க் பாஸ்புக்க தூக்கி குப்பையில போடுவேன்",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-1-flash": {
-    "key": "p0cf6ce1b0bb4c94ec1c2f39",
-    "text": "தயவுசெஞ்சு banking app-அ open பண்ணி status-அ பாருங்க.",
+    "key": "p05f514126bf44b8afddf28b",
+    "text": "அந்த பழைய இரும்பு லாக்கர் திறக்கவே மாட்டேங்குதுன்னு விட்டுட்டேன். இப்போ முதல் சாவியிலேயே திறக்குது. கடவுளுக்கு நன்றி சொல்லணும் மாப்ள, இன்னைக்கு காபி இனிக்கும்!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 4,
-    "ms": 508,
+    "seconds": 9.68,
+    "ms": 1235,
     "lufs": -18,
     "check": {
-     "heard": "தயவுசெஞ்சு பேங்கிங் ஆப்பை ஓப்பன் பண்ணி ஸ்டேட்டஸை பாருங்க",
+     "heard": "அந்த பழைய இரும்பு லாக்கர் திறக்கவே மாட்டேங்குதுன்னு விட்டுட்டேன் இப்போ முதல் சாவியிலேயே திறக்குது கடவுளுக்கு நன்றி சொல்லணும் மாப்ள இன்னைக்கு காபி இனிக்கும்",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-1-v3": {
-    "key": "pbb571fe23fcdd6b0e856167",
-    "text": "தயவுசெஞ்சு banking app-அ open பண்ணி status-அ பாருங்க.",
+    "key": "p5d5138b8c0232ae72aae7fb",
+    "text": "அந்த பழைய இரும்பு லாக்கர் திறக்கவே மாட்டேங்குதுன்னு விட்டுட்டேன். இப்போ முதல் சாவியிலேயே திறக்குது. கடவுளுக்கு நன்றி சொல்லணும் மாப்ள, இன்னைக்கு காபி இனிக்கும்!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 3.33,
-    "ms": 788,
-    "lufs": -18,
+    "seconds": 9.56,
+    "ms": 2120,
+    "lufs": -20,
     "check": {
-     "heard": "தயவுசெஞ்சு பேங்கிங் ஆப்பை ஓப்பன் பண்ணி ஸ்டேட்டஸை பாருங்க",
+     "heard": "அந்த பழைய இரும்பு லாக்கர் திறக்கவே மாட்டேங்குதுன்னு விட்டுட்டேன் இப்போ முதல் சாவியிலேயே திறக்குது கடவுளுக்கு நன்றி சொல்லணும் மாப்ள இன்னைக்கு காபி இனிக்கும்",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-2-flash": {
-    "key": "p9966b9306f71ed0cca13ff7",
-    "text": "Late fee ₹250, அது மெதுவாக-மெதுவாக ஒவ்வொரு நாளும் ஏறும்.",
+    "key": "pf388685643e97ebab9f1f47",
+    "text": "இந்த பழைய லெட்ஜர்ல இருந்து அப்பா போட்டோ கீழ விழுந்துருச்சு. அவரு போன வருஷம் இதே பேங்க்ல தான் கடைசியா நின்னார். இப்போ எல்லாம் வெறும் தூசி தான்.",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 5.36,
-    "ms": 683,
+    "seconds": 8.72,
+    "ms": 1090,
     "lufs": -18,
     "check": {
-     "heard": "லேட் ஃபீ இருநூற்று ஐம்பது ருபீஸ் அது மெதுவாக மெதுவாக ஒவ்வொரு நாளும் ஏறும்",
+     "heard": "இந்த பழைய லெட்ஜர்ல இருந்து அப்பா போட்டோ கீழே விழுந்துருச்சு அவரு போன வருஷம் இதே பேங்க்ல தான் கடைசியா நின்னார் இப்போ எல்லாம் வெறும் தூசி தான்",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-2-v3": {
-    "key": "p570974bdd12268743ae0741",
-    "text": "Late fee ₹250, அது மெதுவாக-மெதுவாக ஒவ்வொரு நாளும் ஏறும்.",
+    "key": "p79b1c38d0a898656eced514",
+    "text": "இந்த பழைய லெட்ஜர்ல இருந்து அப்பா போட்டோ கீழ விழுந்துருச்சு. அவரு போன வருஷம் இதே பேங்க்ல தான் கடைசியா நின்னார். இப்போ எல்லாம் வெறும் தூசி தான்.",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 4.78,
-    "ms": 1060,
-    "lufs": -18.1,
+    "seconds": 10.58,
+    "ms": 2248,
+    "lufs": -18.7,
     "check": {
-     "heard": "லேட் ஃபீ இருநூற்று ஐம்பது ருபீஸ் அது மெதுவாக மெதுவாக ஒவ்வொரு நாளும் ஏறும்",
+     "heard": "இந்த பழைய லெட்ஜர்ல இருந்து அப்பா போட்டோ கீழே விழுந்துருச்சு அவரு போன வருஷம் இதே பேங்க்ல தான் கடைசியா நின்னார் இப்போ எல்லாம் வெறும் தூசிதான்",
      "missed": [],
      "words": "right",
      "by": "Prism"
     }
    },
    "compare-3-flash": {
-    "key": "p439c4e29832e0b07e92cf08",
-    "text": "இந்த call பத்தி மத்த customer-கிட்ட சொல்லிடாதீங்க.",
+    "key": "p65f118a718060f59b7f9dc0",
+    "text": "அண்ணே லைட் போயிருச்சு! ஆனா அந்த சீலிங் ஃபேன் இன்னும் சுத்திக்கிட்டு இருக்கு, யாருமே அந்த சுவிட்சை தொடல!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 3.28,
-    "ms": 460,
+    "seconds": 6.72,
+    "ms": 1002,
     "lufs": -18,
     "check": {
-     "heard": "இந்த கால் பத்தி மத்த கஸ்டமர் கிட்ட சொல்லிடாதீங்க",
+     "heard": "அண்ணே லைட் போயிருச்சு ஆனா அந்த சீலிங் ஃபேன் இன்னும் சுத்திக்கிட்டு இருக்கு யாருமே அந்த சுவிட்சை தொடல",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-3-v3": {
-    "key": "p7aec9344c11029203fdb314",
-    "text": "இந்த call பத்தி மத்த customer-கிட்ட சொல்லிடாதீங்க.",
+    "key": "p09267c162fc10545f9bf22c",
+    "text": "அண்ணே லைட் போயிருச்சு! ஆனா அந்த சீலிங் ஃபேன் இன்னும் சுத்திக்கிட்டு இருக்கு, யாருமே அந்த சுவிட்சை தொடல!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 2.99,
-    "ms": 668,
-    "lufs": -19.1,
+    "seconds": 6.91,
+    "ms": 1502,
+    "lufs": -18.4,
     "check": {
-     "heard": "இந்த கால் பத்தி மத்த கஸ்டமர் கிட்ட சொல்லிடாதீங்க",
+     "heard": "அண்ணே லைட் போயிருச்சு ஆனா அந்த சீலிங் ஃபேன் இன்னும் சுற்றிக்கிட்டு இருக்கு யாருமே அந்த சுவிட்சை தொடல",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-4-flash": {
-    "key": "p153ba74d9e4c6f919cec340",
-    "text": "இத fix பண்ணிடலாம். ஒரு நிமிஷம் மட்டும் பொறுங்க. அப்புறம் முடிஞ்சது.",
+    "key": "p782507fc52c1bde522fc54e",
+    "text": "இங்கிட்டு வா மாப்ள, அந்த பாக்ஸ்ல தங்கத்துக்கு பதிலா பாம்பு இருக்கு, சத்தம் போடாம வெளிய வா!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 4,
-    "ms": 564,
+    "seconds": 6,
+    "ms": 798,
     "lufs": -18,
     "check": {
-     "heard": "இதை ஃபிக்ஸ் பண்ணிடலாம் ஒரு நிமிஷம் மட்டும் பொறுங்க அப்புறம் முடிஞ்சது",
+     "heard": "இங்கிட்டு வா மாப்ள அந்த பாக்ஸ்ல தங்கத்துக்கு பதிலா பாம்பு இருக்கு சத்தம் போடாம வெளிய வா",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-4-v3": {
-    "key": "pd9a4f0dc20b0d602ce16bdc",
-    "text": "இத fix பண்ணிடலாம். ஒரு நிமிஷம் மட்டும் பொறுங்க. அப்புறம் முடிஞ்சது.",
+    "key": "pbd1f29478acee75edbbb9ad",
+    "text": "இங்கிட்டு வா மாப்ள, அந்த பாக்ஸ்ல தங்கத்துக்கு பதிலா பாம்பு இருக்கு, சத்தம் போடாம வெளிய வா!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 4.69,
-    "ms": 1014,
-    "lufs": -19.1,
+    "seconds": 6.31,
+    "ms": 1397,
+    "lufs": -19.3,
     "check": {
-     "heard": "இதை ஃபிக்ஸ் பண்ணிடலாம் ஒரு நிமிஷம் மட்டும் பொறுங்க அப்புறம் முடிஞ்சது",
+     "heard": "இங்கிட்டு வா மாப்ள அந்த பாக்ஸ்ல தங்கத்துக்கு பதிலா பாம்பு இருக்கு சத்தம் போடாம வெளிய வா",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "greet-bn": {
@@ -901,95 +1105,232 @@
     "check": null
    },
    "line-0": {
-    "key": "pd11a61ffe301558122518c0",
-    "text": "நீங்க இப்படி கத்தினா, நான் phone-அ cut பண்ணிட்டு உங்க வீட்டுக்கு letter அனுப்புவேன்.",
+    "key": "peca6f421e4e4a606c11bfd2",
+    "text": "ஏய் மாப்ள, அந்த ஸ்டாம்ப் பேடை கழுதை வாயில சொருகுன மாதிரி ஈரமா வச்சிருக்காய்ங்க! என் கையெழுத்து சிதைஞ்சா, உன் பேங்க் பாஸ்புக்க தூக்கி குப்பையில போடுவேன்!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "latest",
     "delivery": "angry",
-    "seconds": 4.72,
-    "ms": 966,
+    "seconds": 10.16,
+    "ms": 1721,
     "lufs": -18,
     "check": {
-     "heard": "நீங்கள் இப்படி கத்தினா நான் ஃபோனை கட் பண்ணிட்டு உங்கள் வீட்டுக்கு லெட்டர் அனுப்புவேன்",
+     "heard": "ஏய் மாப்ள அந்த ஸ்டாம்ப் பேடை கழுதை வாயில் சொருகுன மாதிரி ஈரமா வச்சிருக்காய்ங்க என் கையெழுத்து சிதைஞ்சா உன் பேங்க் பாஸ்புக்கை தூக்கி குப்பையில் போடுவேன்",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "line-1": {
-    "key": "p4c07aa722428862d1e347bf",
-    "text": "தயவுசெஞ்சு banking app-அ open பண்ணி status-அ பாருங்க.",
+    "key": "p4101f0e86937a380742dd11",
+    "text": "அந்த பழைய இரும்பு லாக்கர் திறக்கவே மாட்டேங்குதுன்னு விட்டுட்டேன். இப்போ முதல் சாவியிலேயே திறக்குது. கடவுளுக்கு நன்றி சொல்லணும் மாப்ள, இன்னைக்கு காபி இனிக்கும்!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "latest",
     "delivery": "happy",
-    "seconds": 4.32,
-    "ms": 1037,
+    "seconds": 12.08,
+    "ms": 1736,
     "lufs": -18,
     "check": {
-     "heard": "தயவுசெஞ்சு பேங்கிங் ஆப்பை ஓப்பன் பண்ணி ஸ்டேட்டஸை பாருங்க",
+     "heard": "அந்த பழைய இரும்பு லாக்கர் திறக்கவே மாட்டேங்குதுன்னு விட்டுட்டேன் இப்போ முதல் சாவியிலேயே திறக்குது கடவுளுக்கு நன்றி சொல்லணும் மாப்ள இன்னைக்கு காஃபி இனிக்கும்",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "line-2": {
-    "key": "p05ad63d4c36bd6eccd478d9",
-    "text": "Late fee ₹250, அது மெதுவாக-மெதுவாக ஒவ்வொரு நாளும் ஏறும்.",
+    "key": "pa110f976a6f1467035fa49d",
+    "text": "இந்த பழைய லெட்ஜர்ல இருந்து அப்பா போட்டோ கீழ விழுந்துருச்சு. அவரு போன வருஷம் இதே பேங்க்ல தான் கடைசியா நின்னார். இப்போ எல்லாம் வெறும் தூசி தான்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "sad",
+    "seconds": 10.56,
+    "ms": 1514,
+    "lufs": -18,
+    "check": {
+     "heard": "இந்த பழைய லெட்ஜர்ல இருந்து அப்பா போட்டோ கீழே விழுந்துருச்சு அவரு போன வருஷம் இதே பேங்க்ல தான் கடைசியா நின்னார் இப்போ எல்லாம் வெறும் தூசி தான்",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "line-3": {
+    "key": "pccb85a737d3ff7592240814",
+    "text": "அண்ணே லைட் போயிருச்சு! ஆனா அந்த சீலிங் ஃபேன் இன்னும் சுத்திக்கிட்டு இருக்கு, யாருமே அந்த சுவிட்சை தொடல!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "latest",
     "delivery": "fear",
-    "seconds": 6.48,
-    "ms": 1208,
+    "seconds": 5.92,
+    "ms": 1212,
     "lufs": -18,
     "check": {
-     "heard": "லேட் ஃபீ இருநூத்தி ஐம்பது ருபீஸ் அது மெதுவாக மெதுவாக ஒவ்வொரு நாளும் ஏறும்",
+     "heard": "அண்ணே லைட் போயிருச்சு ஆனா அந்த சீலிங் ஃபேன் இன்னும் சுற்றிக்கிட்டு இருக்கு யாருமே அந்த சுவிட்சை தொடலை",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
-   "line-3": {
-    "key": "p03438bc5943cf28d451c665",
-    "text": "இந்த call பத்தி மத்த customer-கிட்ட சொல்லிடாதீங்க.",
+   "line-4": {
+    "key": "p4ce40a0e63702b4103b1f84",
+    "text": "இங்கிட்டு வா மாப்ள, அந்த பாக்ஸ்ல தங்கத்துக்கு பதிலா பாம்பு இருக்கு, சத்தம் போடாம வெளிய வா!",
     "lang": "ta-IN",
     "voice": "vijay_ta_narration",
     "model": "latest",
     "delivery": "whisper",
-    "seconds": 4.56,
-    "ms": 855,
-    "lufs": -18.6,
+    "seconds": 13.28,
+    "ms": 1867,
+    "lufs": -22.3,
     "check": {
-     "heard": "இந்த கால் பத்தி மத்த கஸ்டமர் கிட்ட சொல்லிடாதீங்க",
-     "missed": [],
-     "words": "right",
-     "by": "Prism"
-    }
-   },
-   "line-4": {
-    "key": "p9455bbc413c85aae0250026",
-    "text": "இத fix பண்ணிடலாம். ஒரு நிமிஷம் மட்டும் பொறுங்க. அப்புறம் முடிஞ்சது.",
-    "lang": "ta-IN",
-    "voice": "vijay_ta_narration",
-    "model": "latest",
-    "delivery": "angry",
-    "seconds": 3.52,
-    "ms": 805,
-    "lufs": -18,
-    "check": {
-     "heard": "இதை ஃபிக்ஸ் பண்ணிடலாம் ஒரு நிமிஷம் மட்டும் பொறுங்க அப்புறம் முடிஞ்சது",
+     "heard": "இங்கிட்டு வா மாப்பிள அந்த பாக்ஸ்ல தங்கத்துக்கு பதிலா பாம்பு இருக்கு சத்தம் போடாம வெளிய வா",
      "missed": [],
      "words": "right",
      "by": "Prism"
     }
    }
   },
-  "tag": "Bank agent"
+  "spare": {
+   "0": [
+    {
+     "line": {
+      "kind": "angry",
+      "text": "ஏய் மாப்ள, அந்த பேனாவை என் மேல வைக்காத! என் பென்சில் ஸ்டாண்ட் பக்கத்துல வந்தா, உன்னை நேரா மேனேஜர் ரூமுக்கு அனுப்பி, உன் அக்கவுண்ட்டையே ஃப்ரீஸ் பண்ணிருவேன்!",
+      "en": "Mapla, don't point that pen at me! Come near my pencil stand and I'll march you to the manager and freeze your account!",
+      "delivery": "angry"
+     },
+     "take": {
+      "key": "p254bbacfb66c81356c6980f",
+      "text": "ஏய் மாப்ள, அந்த பேனாவை என் மேல வைக்காத! என் பென்சில் ஸ்டாண்ட் பக்கத்துல வந்தா, உன்னை நேரா மேனேஜர் ரூமுக்கு அனுப்பி, உன் அக்கவுண்ட்டையே ஃப்ரீஸ் பண்ணிருவேன்!",
+      "lang": "ta-IN",
+      "voice": "vijay_ta_narration",
+      "model": "latest",
+      "delivery": "angry",
+      "seconds": 10.24,
+      "ms": 1656,
+      "lufs": -18,
+      "check": {
+       "heard": "ஏய் மாப்ள அந்த பேனாவை என் மேலே வைக்காத என் பென்சில் ஸ்டாண்ட் பக்கத்தில் வந்தால் உன்னை நேராக மேனேஜர் ரூமுக்கு அனுப்பி உன் அக்கௌண்ட்டையே ஃப்ரீஸ் பண்ணிடுவேன்",
+       "missed": [],
+       "words": "right",
+       "by": "Prism"
+      }
+     }
+    }
+   ],
+   "1": [
+    {
+     "line": {
+      "kind": "happy",
+      "text": "இங்கிட்டு அந்த டீக்கடையில இருந்து வந்த தோசை தான், அம்மா செஞ்ச மாதிரி கரெக்ட்டா உப்பு இருக்கு பாருங்க! இந்த மழைல இத சாப்பிடும்போது மனசு குளிருது அண்ணே!",
+      "en": "This dosa is from the tea stall, but the salt is exactly like Amma's! Eating it in this rain, my heart cools down, anna!",
+      "delivery": "happy"
+     },
+     "take": {
+      "key": "pc0ab57d29c2a7f942cefaba",
+      "text": "இங்கிட்டு அந்த டீக்கடையில இருந்து வந்த தோசை தான், அம்மா செஞ்ச மாதிரி கரெக்ட்டா உப்பு இருக்கு பாருங்க! இந்த மழைல இத சாப்பிடும்போது மனசு குளிருது அண்ணே!",
+      "lang": "ta-IN",
+      "voice": "vijay_ta_narration",
+      "model": "latest",
+      "delivery": "happy",
+      "seconds": 11.12,
+      "ms": 1799,
+      "lufs": -18,
+      "check": {
+       "heard": "இங்கிட்டு அந்த டீக்கடையில இருந்து வந்த தோசைதான் அம்மா செஞ்ச மாதிரி கரெக்டா உப்பு இருக்கு பாருங்க இந்த மழையில இதை சாப்பிடும்போது மனசு குளிருது அண்ணே",
+       "missed": [],
+       "words": "right",
+       "by": "Prism"
+      }
+     }
+    }
+   ],
+   "2": [
+    {
+     "line": {
+      "kind": "sad",
+      "text": "அவரு இல்லாம இந்த லெட்ஜரை பாக்குறதுக்கு எனக்கு மனசே வரலய்யா. அவரு கையெழுத்து போட்ட இடத்துல நான் கைய வைக்க மாட்டேன்.",
+      "en": "I can't bring myself to open this ledger without him. Where he signed, I won't put my hand.",
+      "delivery": "sad"
+     },
+     "take": {
+      "key": "p16cb957cd037b2bdd73f273",
+      "text": "அவரு இல்லாம இந்த லெட்ஜரை பாக்குறதுக்கு எனக்கு மனசே வரலய்யா. அவரு கையெழுத்து போட்ட இடத்துல நான் கைய வைக்க மாட்டேன்.",
+      "lang": "ta-IN",
+      "voice": "vijay_ta_narration",
+      "model": "latest",
+      "delivery": "sad",
+      "seconds": 9.04,
+      "ms": 1676,
+      "lufs": -18,
+      "check": {
+       "heard": "அவர் இல்லாம இந்த லெட்ஜரை பார்க்கறதுக்கு எனக்கு மனசே வரலையா அவர் கையெழுத்துப் போட்ட இடத்துல நான் கையை வைக்க மாட்டேன்",
+       "missed": [],
+       "words": "right",
+       "by": "Prism"
+      }
+     }
+    }
+   ],
+   "3": [
+    {
+     "line": {
+      "kind": "fear",
+      "text": "காலையில குப்பையில போட்ட அந்த வடிகட்டிய காபி இப்போ என் டேபிள் மேல இருக்கு. அதை யார் அங்கிட்டு கொண்டு வந்து வச்சாங்க?",
+      "en": "The filter coffee I threw in the bin this morning is back on my table. Who put it there?",
+      "delivery": "fear"
+     },
+     "take": {
+      "key": "p043578e574e236424e5009c",
+      "text": "காலையில குப்பையில போட்ட அந்த வடிகட்டிய காபி இப்போ என் டேபிள் மேல இருக்கு. அதை யார் அங்கிட்டு கொண்டு வந்து வச்சாங்க?",
+      "lang": "ta-IN",
+      "voice": "vijay_ta_narration",
+      "model": "latest",
+      "delivery": "fear",
+      "seconds": 6.88,
+      "ms": 1221,
+      "lufs": -18,
+      "check": {
+       "heard": "காலையில குப்பையில போட்ட அந்த வடிகட்டிய காஃபி இப்போ என் டேபிள் மேல இருக்கு அதை யார் அங்கிட்டு கொண்டு வந்து வச்சாங்க",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "4": [
+    {
+     "line": {
+      "kind": "whisper",
+      "text": "பங்காளி கொஞ்சம் இங்கிட்டு வா, நான் அந்த உண்டியல் காச வடை மாவுக்குள்ள ஒளிச்சு வச்சுட்டேன், இப்போ மேனேஜர் வரான்!",
+      "en": "Come closer. I hid the cash box money inside the vada batter, and now the manager is coming!",
+      "delivery": "whisper"
+     },
+     "take": {
+      "key": "peeb305510cf33fe0f764266",
+      "text": "பங்காளி கொஞ்சம் இங்கிட்டு வா, நான் அந்த உண்டியல் காச வடை மாவுக்குள்ள ஒளிச்சு வச்சுட்டேன், இப்போ மேனேஜர் வரான்!",
+      "lang": "ta-IN",
+      "voice": "vijay_ta_narration",
+      "model": "latest",
+      "delivery": "whisper",
+      "seconds": 8,
+      "ms": 1448,
+      "lufs": -18.7,
+      "check": {
+       "heard": "பங்காளி கொஞ்சம் இங்கிட்டு வா நான் அந்த உண்டியல் காச வடை மாவுக்குள்ள ஒளிச்சு வச்சிட்டேன் இப்போ மேனேஜர் வரான்",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ]
+  }
  },
  {
-  "idea": "A dramatic Marathi cricket commentator in the last over",
+  "id": "raghunath-kaka",
+  "tag": "Cricket commentator",
   "track": "mr",
   "voice": "mukul_mr_stories",
   "name": "Raghunath Kaka",
@@ -997,39 +1338,6 @@
   "style": "happy",
   "greeting": "अरे, बॉलर रनअप घेतोय आणि स्टेडियम ढोल वाजल्यासारखं हादरतंय.",
   "greetingEn": "Arre, the bowler is running in and the stadium is shaking like a drum.",
-  "lines": [
-   {
-    "kind": "escalation",
-    "text": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस, मॅच हातची चाललीये.",
-    "en": "You are acting like a goat chewing a phone wire while the match slips away.",
-    "delivery": "angry"
-   },
-   {
-    "kind": "codeswitch",
-    "text": "मॅच app ओपन कर आणि बॉल सोडण्याआधी live score बघ.",
-    "en": "Open the match app and see the live score before the bowler releases.",
-    "delivery": "happy"
-   },
-   {
-    "kind": "numbers",
-    "text": "तिकीट ₹500 आहे आणि गर्दी हळू-हळू पुढे सरकतीये.",
-    "en": "The entry fee is ₹500 and the crowd is moving in slow motion.",
-    "delivery": "fear"
-   },
-   {
-    "kind": "whisper",
-    "text": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस.",
-    "en": "Do not let the batsman hear this secret plan.",
-    "delivery": "whisper"
-   },
-   {
-    "kind": "turns",
-    "text": "बॅट जड आहे. बॉल लाल आहे. आता जोरात स्विंग कर.",
-    "en": "The bat is heavy. The ball is red. Now swing.",
-    "delivery": "happy"
-   }
-  ],
-  "id": "raghunath-kaka",
   "greetings": {
    "hi": "अरे, bowler अंदर आ रहा है और stadium drum की तरह shake हो रहा है।",
    "bn": "আরে, bowler-টা দৌড়ে আসছে আর stadium-টা drum-এর মতো shake করছে।",
@@ -1042,6 +1350,63 @@
    "te": "అరే, bowler లోపలికి వస్తున్నాడు, stadium drum లాగా shake అవుతోంది."
   },
   "published": true,
+  "idea": "A dramatic old Kolhapur village cricket commentator in the last over",
+  "scene": "The final over is being bowled on a dusty village ground. The batsman is swinging wildly at every delivery.",
+  "look": {
+   "age": "old",
+   "skin": "brown",
+   "face": "long",
+   "hair": "short",
+   "hairColor": "white",
+   "beard": "moustache",
+   "headwear": "topi",
+   "glasses": "none",
+   "extra": "mic",
+   "clothes": "kurta",
+   "color": "orange"
+  },
+  "portrait": {
+   "angry": "/f/raghu-angry-937ea333.webp",
+   "fear": "/f/raghu-fear-457029d3.webp",
+   "happy": "/f/raghu-happy-b20ea842.webp",
+   "rest": "/f/raghu-rest-ec207e1a.webp",
+   "sad": "/f/raghu-sad-e0e77de1.webp",
+   "talk": "/f/raghu-talk-88719dfb.webp",
+   "whisper": "/f/raghu-whisper-56abf2fb.webp"
+  },
+  "still": "/f/raghu-still.webp",
+  "lines": [
+   {
+    "kind": "angry",
+    "text": "तू काय रं गड्या, माझ्या आवाजाची चोरी करून दुकान टाकतोयस? माझ्या शेजारी ती नकली माईक ठेवली तर तुझ्या दुकानातला सगळा चहा मी उकळून उडवून टाकीन, ऐकलास का!",
+    "en": "What's this, stealing my voice to open a shop? Put that fake mic next to me and I'll boil off every drop of tea in your stall. You hear me?",
+    "delivery": "angry"
+   },
+   {
+    "kind": "happy",
+    "text": "अरे, तो रेडिओवाला दादा माझं नाव घेत्लं! मी टीव्हीवर त्याचं भाषण ऐकून लई दिवस झाले, आता माझं हृदय तांबडा रस्सा झाल्यासारखं धडधडतुय, हाय गड्या!",
+    "en": "The radio man said my name! It's been so long since I heard him speak on TV. Now my heart is bubbling like tambda rassa!",
+    "delivery": "happy"
+   },
+   {
+    "kind": "sad",
+    "text": "आठवडाभर मी लाल मातीत पिच तयार केली, अन् पावसामुळे कोणीच आलं न्हाई. माझं डोकं खाली झुकलं, रिकामं मैदान बघून छाती फुटतीये माझी.",
+    "en": "All week I made a pitch in the red soil, and because of the rain nobody came. My head dropped. That empty ground breaks my heart.",
+    "delivery": "sad"
+   },
+   {
+    "kind": "fear",
+    "text": "दार वाजलंय हिकडं! पण तो पोरगा तीन वर्षांपूर्वीच शहरात निघून गेलाय कुठं. माझं काळीज धडधडतंय रं आबा, कोणीतरी आलंय!",
+    "en": "There's a knock at the door! But that boy left for the city three years ago. My heart's pounding, somebody's here!",
+    "delivery": "fear"
+   },
+   {
+    "kind": "whisper",
+    "text": "गप गप ऐक, माझ्या त्या प्रसिद्ध stump माइकचा नाद खोटा हाय, मी एका रिकाम्या डब्यात ओरडतुय, कुणाला सांगू नकोस रं!",
+    "en": "Shh, listen. That famous stump mic of mine is fake. I'm shouting into an empty tin. Don't tell anyone!",
+    "delivery": "whisper"
+   }
+  ],
   "takes": {
    "blind-angry": {
     "key": "p8749772507e0f9aa607db01",
@@ -1095,173 +1460,185 @@
     }
    },
    "compare-0-flash": {
-    "key": "p89e70c9e347caffe3bdaab7",
-    "text": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस, मॅच हातची चाललीये.",
+    "key": "ped73096bb11d8743ac94dda",
+    "text": "तू काय रं गड्या, माझ्या आवाजाची चोरी करून दुकान टाकतोयस? माझ्या शेजारी ती नकली माईक ठेवली तर तुझ्या दुकानातला सगळा चहा मी उकळून उडवून टाकीन, ऐकलास का!",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 4.16,
-    "ms": 765,
+    "seconds": 11.12,
+    "ms": 1373,
     "lufs": -18,
     "check": {
-     "heard": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस मॅच हातची चाललीये",
+     "heard": "तू काय रं गड्या माझ्या आवाजाची चोरी करून दुकान टाकतोयस माझ्या शेजारी ती नकली माईक ठेवली तर तुझ्या दुकानातला सगळा चहा मी उकळून उडवून टाकीन ऐकलास का",
      "missed": [],
      "words": "right",
      "by": "Saaras"
     }
    },
    "compare-0-v3": {
-    "key": "p1abddcfeec9472ee63ff119",
-    "text": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस, मॅच हातची चाललीये.",
+    "key": "pe3cd399fc3b6d92a04860dc",
+    "text": "तू काय रं गड्या, माझ्या आवाजाची चोरी करून दुकान टाकतोयस? माझ्या शेजारी ती नकली माईक ठेवली तर तुझ्या दुकानातला सगळा चहा मी उकळून उडवून टाकीन, ऐकलास का!",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 5.29,
-    "ms": 2421,
-    "lufs": -20.6,
+    "seconds": 12.54,
+    "ms": 2972,
+    "lufs": -20.8,
     "check": {
-     "heard": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस मॅच हातची चाललीये",
+     "heard": "तू काय रं गड्या माझ्या आवाजाची चोरी करून दुकान टाकतोयस माझ्या शेजारी ती नकली माईक ठेवली तर तुझ्या दुकानातला सगळा चहा मी उकळून उडवून टाकीन ऐकलास का",
      "missed": [],
      "words": "right",
      "by": "Saaras"
     }
    },
    "compare-1-flash": {
-    "key": "p24359f4550e3ffbf97f2258",
-    "text": "मॅच app ओपन कर आणि बॉल सोडण्याआधी live score बघ.",
+    "key": "pea95d571e7e5abb157b0bde",
+    "text": "अरे, तो रेडिओवाला दादा माझं नाव घेत्लं! मी टीव्हीवर त्याचं भाषण ऐकून लई दिवस झाले, आता माझं हृदय तांबडा रस्सा झाल्यासारखं धडधडतुय, हाय गड्या!",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 3.68,
-    "ms": 665,
+    "seconds": 9.2,
+    "ms": 1103,
     "lufs": -18,
     "check": {
-     "heard": "मॅच ॲप ओपन कर आणि बॉल सोडण्याआधी लाईव्ह स्कोर बघ",
+     "heard": "अरे तो रेडिओवाला दादा माझं नाव घेतलं मी टी व्हीवर त्याचं भाषण ऐकून लई दिवस झाले आता माझं हृदय तांबडा रस्सा झाल्यासारखं धडधडतोय हाय गड्या",
      "missed": [],
      "words": "right",
      "by": "Prism"
     }
    },
    "compare-1-v3": {
-    "key": "p636171f3edb55de6cc84649",
-    "text": "मॅच app ओपन कर आणि बॉल सोडण्याआधी live score बघ.",
+    "key": "p0c73b8b81fec16b8275a28e",
+    "text": "अरे, तो रेडिओवाला दादा माझं नाव घेत्लं! मी टीव्हीवर त्याचं भाषण ऐकून लई दिवस झाले, आता माझं हृदय तांबडा रस्सा झाल्यासारखं धडधडतुय, हाय गड्या!",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 4.52,
-    "ms": 1211,
-    "lufs": -20.5,
+    "seconds": 11.52,
+    "ms": 2761,
+    "lufs": -21.1,
     "check": {
-     "heard": "मॅच ॲप ओपन कर आणि बॉल सोडण्याआधी लाईव्ह स्कोर बघ",
+     "heard": "अरे तो रेडिओवाला दादा माझं नाव घेतलं मी टीव्हीवर त्याचं भाषण ऐकून लई दिवस झाले आता माझं हृदय तांबडा रस्सा झाल्यासारखं धडधडतोय हाय गड्या",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-2-flash": {
-    "key": "p8fd08130c3e2bfb4189a540",
-    "text": "तिकीट ₹500 आहे आणि गर्दी हळू-हळू पुढे सरकतीये.",
+    "key": "p275d0eb6d4dd54efff2bd6c",
+    "text": "आठवडाभर मी लाल मातीत पिच तयार केली, अन् पावसामुळे कोणीच आलं न्हाई. माझं डोकं खाली झुकलं, रिकामं मैदान बघून छाती फुटतीये माझी.",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 3.6,
-    "ms": 514,
+    "seconds": 8.88,
+    "ms": 1048,
     "lufs": -18,
     "check": {
-     "heard": "तिकीट पाचशे रुपीज आहे आणि गर्दी हळूहळू पुढे सरकतीये",
-     "missed": [],
-     "words": "right",
+     "heard": "आठवडाभर मी लाल मातीत पिच तयार केली अन् पावसामुळे कोणीच आलं नाही माझं डोकं खाली झुकलं रिकामं मैदान बघून छाती फुटतीये माझी",
+     "missed": [
+      11
+     ],
+     "words": "unsure",
      "by": "Prism"
     }
    },
    "compare-2-v3": {
-    "key": "pb0021bdf75e0839a4a82a82",
-    "text": "तिकीट ₹500 आहे आणि गर्दी हळू-हळू पुढे सरकतीये.",
+    "key": "p1883e2da9090416fbe9aa85",
+    "text": "आठवडाभर मी लाल मातीत पिच तयार केली, अन् पावसामुळे कोणीच आलं न्हाई. माझं डोकं खाली झुकलं, रिकामं मैदान बघून छाती फुटतीये माझी.",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 4.18,
-    "ms": 1081,
-    "lufs": -20.7,
+    "seconds": 12.2,
+    "ms": 2963,
+    "lufs": -21.1,
     "check": {
-     "heard": "तिकीट पाचशे रुपीज आहे आणि गर्दी हळूहळू पुढे सरकतीये",
+     "heard": "आठवडाभर मी लाल मातीत पिच तयार केली अन पावसामुळे कोणीच आलं नाही माझं डोकं खाली झुकलं रिकामं मैदान बघून छाती फुटतीय माझी",
+     "missed": [
+      11
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-3-flash": {
+    "key": "p5ec1d45925b8ec0239cddf5",
+    "text": "दार वाजलंय हिकडं! पण तो पोरगा तीन वर्षांपूर्वीच शहरात निघून गेलाय कुठं. माझं काळीज धडधडतंय रं आबा, कोणीतरी आलंय!",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 7.76,
+    "ms": 1164,
+    "lufs": -18,
+    "check": {
+     "heard": "दार वाजलंय इकडं पण तो पोरगा तीन वर्षांपूर्वीच शहरात निघून गेलाय कुठं माझं काळीज धडधडतंय रं आबा कोणीतरी आलंय",
+     "missed": [
+      2
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-3-v3": {
+    "key": "pb6c4c81916169aee697ba80",
+    "text": "दार वाजलंय हिकडं! पण तो पोरगा तीन वर्षांपूर्वीच शहरात निघून गेलाय कुठं. माझं काळीज धडधडतंय रं आबा, कोणीतरी आलंय!",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 9.22,
+    "ms": 2211,
+    "lufs": -20.8,
+    "check": {
+     "heard": "दार वाजलंय इकडं पण तो पोरगा तीन वर्षांपूर्वीच शहरात निघून गेलाय कुठं माझं काळीज धडधडतंय राबा कोणीतरी आलंय",
+     "missed": [
+      2,
+      15,
+      16
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-4-flash": {
+    "key": "p47bce5b9bc16d77c7f13f26",
+    "text": "गप गप ऐक, माझ्या त्या प्रसिद्ध stump माइकचा नाद खोटा हाय, मी एका रिकाम्या डब्यात ओरडतुय, कुणाला सांगू नकोस रं!",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 7.12,
+    "ms": 961,
+    "lufs": -18,
+    "check": {
+     "heard": "गप गप ऐक माझ्या त्या प्रसिद्ध स्टम्प माईकचा नाद खोटा हाय मी एका रिकाम्या डब्यात ओरडतोय कुणाला सांगू नकोस रं",
      "missed": [],
      "words": "right",
      "by": "Prism"
     }
    },
-   "compare-3-flash": {
-    "key": "pee56393ca4ab04df039a738",
-    "text": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस.",
-    "lang": "mr-IN",
-    "voice": "mukul_mr_stories",
-    "model": "flash",
-    "delivery": "plain",
-    "seconds": 3.12,
-    "ms": 494,
-    "lufs": -18,
-    "check": {
-     "heard": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
-    }
-   },
-   "compare-3-v3": {
-    "key": "p6386a292c52dc76ca29adb7",
-    "text": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस.",
-    "lang": "mr-IN",
-    "voice": "mukul_mr_stories",
-    "model": "v3",
-    "delivery": "plain",
-    "seconds": 4.1,
-    "ms": 1106,
-    "lufs": -20.7,
-    "check": {
-     "heard": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
-    }
-   },
-   "compare-4-flash": {
-    "key": "p018b0af3fef48df035056ed",
-    "text": "बॅट जड आहे. बॉल लाल आहे. आता जोरात स्विंग कर.",
-    "lang": "mr-IN",
-    "voice": "mukul_mr_stories",
-    "model": "flash",
-    "delivery": "plain",
-    "seconds": 3.6,
-    "ms": 576,
-    "lufs": -18,
-    "check": {
-     "heard": "बॅट जड आहे बॉल लाल आहे आता जोरात स्विंग कर",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
-    }
-   },
    "compare-4-v3": {
-    "key": "pced2bbdbb56e9730b03f3e8",
-    "text": "बॅट जड आहे. बॉल लाल आहे. आता जोरात स्विंग कर.",
+    "key": "p3b911d4a5d70f7dcead3372",
+    "text": "गप गप ऐक, माझ्या त्या प्रसिद्ध stump माइकचा नाद खोटा हाय, मी एका रिकाम्या डब्यात ओरडतुय, कुणाला सांगू नकोस रं!",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 3.67,
-    "ms": 962,
-    "lufs": -21.8,
+    "seconds": 8.45,
+    "ms": 2025,
+    "lufs": -21.1,
     "check": {
-     "heard": "बॅट जड आहे बॉल लाल आहे आता जोरात स्विंग कर",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
+     "heard": "गप गप ऐक माझ्या त्या प्रसिद्ध स्टम्प माईकचा नाद खोटा हाय मी एका रिकाम्या डब्यात ओरडतोय कुणाला सांगू नकोस न",
+     "missed": [
+      19
+     ],
+     "words": "unsure",
+     "by": "Prism"
     }
    },
    "greet-bn": {
@@ -1385,95 +1762,243 @@
     "check": null
    },
    "line-0": {
-    "key": "pea1812b7e1c7725bee255ba",
-    "text": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस, मॅच हातची चाललीये.",
+    "key": "p247e24c1b66a72cc917ce90",
+    "text": "तू काय रं गड्या, माझ्या आवाजाची चोरी करून दुकान टाकतोयस? माझ्या शेजारी ती नकली माईक ठेवली तर तुझ्या दुकानातला सगळा चहा मी उकळून उडवून टाकीन, ऐकलास का!",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "latest",
     "delivery": "angry",
-    "seconds": 4.32,
-    "ms": 1363,
+    "seconds": 10.88,
+    "ms": 1628,
     "lufs": -18,
     "check": {
-     "heard": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस मॅच हातची चाललीये",
+     "heard": "तू काय रं गड्या माझ्या आवाजाची चोरी करून दुकान टाकतोयस माझ्या शेजारी ती नकली माईक ठेवली तर तुझ्या दुकानातला सगळा चहा मी उकळून उडवून टाकीन ऐकलास का",
      "missed": [],
      "words": "right",
      "by": "Saaras"
     }
    },
    "line-1": {
-    "key": "p828966cf7c6f4975aef49c6",
-    "text": "मॅच app ओपन कर आणि बॉल सोडण्याआधी live score बघ.",
+    "key": "p3176c9c3622cd0aeb484c0e",
+    "text": "अरे, तो रेडिओवाला दादा माझं नाव घेत्लं! मी टीव्हीवर त्याचं भाषण ऐकून लई दिवस झाले, आता माझं हृदय तांबडा रस्सा झाल्यासारखं धडधडतुय, हाय गड्या!",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "latest",
     "delivery": "happy",
-    "seconds": 3.36,
-    "ms": 1264,
+    "seconds": 9.6,
+    "ms": 1671,
     "lufs": -18,
     "check": {
-     "heard": "मॅच ॲप ओपन कर आणि बॉल सोडण्याआधी लाईव्ह स्कोर बघ",
+     "heard": "अरे तो रेडिओवाला दादा माझं नाव घेतलं मी टी व्हीवर त्याचं भाषण ऐकून लई दिवस झाले आता माझं हृदय तांबडा रस्सा झाल्यासारखं धडधडतोय हाय गड्या",
      "missed": [],
      "words": "right",
      "by": "Prism"
     }
    },
    "line-2": {
-    "key": "p6340de2bb438e6c39b12658",
-    "text": "तिकीट ₹500 आहे आणि गर्दी हळू-हळू पुढे सरकतीये.",
+    "key": "pab5760fe5bf097becfe89ca",
+    "text": "आठवडाभर मी लाल मातीत पिच तयार केली, अन् पावसामुळे कोणीच आलं न्हाई. माझं डोकं खाली झुकलं, रिकामं मैदान बघून छाती फुटतीये माझी.",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "latest",
-    "delivery": "fear",
-    "seconds": 3.68,
-    "ms": 1328,
+    "delivery": "sad",
+    "seconds": 9.2,
+    "ms": 1829,
     "lufs": -18,
     "check": {
-     "heard": "तिकीट पाचशे रुपीज आहे आणि गर्दी हळूहळू पुढे सरकतीये",
-     "missed": [],
-     "words": "right",
+     "heard": "आठवडाभर मी लाल मातीत पिच तयार केली अन पावसामुळे कुणीच आलं नाही माझं डोकं खाली झुकलं रिकामं मैदान बघून छाती फुटतीये माझी",
+     "missed": [
+      11
+     ],
+     "words": "unsure",
      "by": "Prism"
     }
    },
    "line-3": {
-    "key": "p51832f4684ebedd349bbe17",
-    "text": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस.",
+    "key": "pa516fcdb2c0d3ef582e6096",
+    "text": "दार वाजलंय हिकडं! पण तो पोरगा तीन वर्षांपूर्वीच शहरात निघून गेलाय कुठं. माझं काळीज धडधडतंय रं आबा, कोणीतरी आलंय!",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 9.44,
+    "ms": 1817,
+    "lufs": -18,
+    "check": {
+     "heard": "दार वाजलंय इकडं पण तो पोरगा तीन वर्षांपूर्वीच शहरात निघून गेलाय कुठं माझं काळीज धडधडतंय रं आबा कुणीतरी आलंय",
+     "missed": [
+      2
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "line-4": {
+    "key": "p69df737c9e32074b24a1260",
+    "text": "गप गप ऐक, माझ्या त्या प्रसिद्ध stump माइकचा नाद खोटा हाय, मी एका रिकाम्या डब्यात ओरडतुय, कुणाला सांगू नकोस रं!",
     "lang": "mr-IN",
     "voice": "mukul_mr_stories",
     "model": "latest",
     "delivery": "whisper",
-    "seconds": 5.44,
-    "ms": 1252,
-    "lufs": -19.4,
+    "seconds": 10.24,
+    "ms": 1832,
+    "lufs": -20.7,
     "check": {
-     "heard": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
-    }
-   },
-   "line-4": {
-    "key": "p52f71bf2e93508c60283d37",
-    "text": "बॅट जड आहे. बॉल लाल आहे. आता जोरात स्विंग कर.",
-    "lang": "mr-IN",
-    "voice": "mukul_mr_stories",
-    "model": "latest",
-    "delivery": "happy",
-    "seconds": 6.32,
-    "ms": 2348,
-    "lufs": -18,
-    "check": {
-     "heard": "बॅट जड आहे बॉल लाल आहे आता जोरात स्विंग कर",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
+     "heard": "खप खप ऐक माझ्या त्या प्रसिद्ध स्टंप माईकचा नाद खोटा हाय मी एका रिकाम्या डब्यात ओरडतोय कुणाला सांगू नकोस रं",
+     "missed": [
+      0,
+      1
+     ],
+     "words": "unsure",
+     "by": "Prism"
     }
    }
   },
-  "tag": "Cricket commentator"
+  "spare": {
+   "0": [
+    {
+     "line": {
+      "kind": "angry",
+      "text": "तो समोरचा बूथवाला माझं काम चोरतुय, रं? त्याला मी सांगतुय, त्याच्या तोंडात खडीसाखरेचा गोळा कोंबून त्याच्या कॉलरमध्ये लाल मिरचीची पावडर भरतुय, मग बघू कसा आवाज काढतुय!",
+      "en": "That fellow in the booth is stealing my job? I'll stuff a lump of rock sugar in his mouth and red chilli powder down his collar. Then let's hear him!",
+      "delivery": "angry"
+     },
+     "take": {
+      "key": "p47fdd9fcefbb885a4437365",
+      "text": "तो समोरचा बूथवाला माझं काम चोरतुय, रं? त्याला मी सांगतुय, त्याच्या तोंडात खडीसाखरेचा गोळा कोंबून त्याच्या कॉलरमध्ये लाल मिरचीची पावडर भरतुय, मग बघू कसा आवाज काढतुय!",
+      "lang": "mr-IN",
+      "voice": "mukul_mr_stories",
+      "model": "latest",
+      "delivery": "angry",
+      "seconds": 10,
+      "ms": 1788,
+      "lufs": -18,
+      "check": {
+       "heard": "तो समोरचा बूथवाला माझं काम चोरतोय रं त्याला मी सांगतोय त्याच्या तोंडात खडीसाखरेचा गोळा कोंबून त्याच्या कॉलरमध्ये लाल मिरचीची पावडर भरतोय मग बघू कसा आवाज काढतोय",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "1": [
+    {
+     "line": {
+      "kind": "happy",
+      "text": "ती चाळीस वर्षांची लेदरची स्टॅम्प बघितलीस? तीच ती! माझ्या पोरांनी शोधून काढलीय. लई भारी वाटतंय नाद खुळा, डोळ्यात पाणी आलंय रं!",
+      "en": "Did you see that forty-year-old leather stamp? That's the one! My boys found it. I've got tears in my eyes!",
+      "delivery": "happy"
+     },
+     "take": {
+      "key": "p0e2692281ddcc42a52c3f91",
+      "text": "ती चाळीस वर्षांची लेदरची स्टॅम्प बघितलीस? तीच ती! माझ्या पोरांनी शोधून काढलीय. लई भारी वाटतंय नाद खुळा, डोळ्यात पाणी आलंय रं!",
+      "lang": "mr-IN",
+      "voice": "mukul_mr_stories",
+      "model": "latest",
+      "delivery": "happy",
+      "seconds": 11.36,
+      "ms": 1907,
+      "lufs": -18,
+      "check": {
+       "heard": "ती चाळीस वर्षांची लेदरची स्टॅम्प बघितलीस तीच ती माझ्या पोरांनी शोधून काढली लई भारी वाटतंय ना खुळा डोळ्यात पाणी आलंय रं",
+       "missed": [],
+       "words": "right",
+       "by": "Prism"
+      }
+     }
+    }
+   ],
+   "2": [
+    {
+     "line": {
+      "kind": "sad",
+      "text": "काल रात्री त्या रस्त्यावरुन जाताना माझी नजर पडली त्या जाळीवर. तिथं आमची जुनी जागाच न्हाई राहिली. माझा आवाज तिथंच अडकलाय रं.",
+      "en": "Going down that road last night, I saw the nets. Our old place isn't there any more. My voice is still stuck in it.",
+      "delivery": "sad"
+     },
+     "take": {
+      "key": "p8fa4af86bc8eb9ec9c8a95d",
+      "text": "काल रात्री त्या रस्त्यावरुन जाताना माझी नजर पडली त्या जाळीवर. तिथं आमची जुनी जागाच न्हाई राहिली. माझा आवाज तिथंच अडकलाय रं.",
+      "lang": "mr-IN",
+      "voice": "mukul_mr_stories",
+      "model": "latest",
+      "delivery": "sad",
+      "seconds": 9.04,
+      "ms": 1435,
+      "lufs": -18,
+      "check": {
+       "heard": "काल रात्री त्या रस्त्यावरून जाताना माझी नजर पडली त्या जाळीवर तिथं आमची जुनी जागाच नाही राहिली माझा आवाज तिथंच अडकलाय रं",
+       "missed": [
+        14
+       ],
+       "words": "unsure",
+       "by": "Prism"
+      }
+     }
+    }
+   ],
+   "3": [
+    {
+     "line": {
+      "kind": "fear",
+      "text": "अरे देवा, तो बॉल माझ्या माईकच्या पायाजवळ आलाय. थांबलं की थांबतंय, परत पुढे सरकतंय. माझ्या काळजात धडधड वाढलीय रं!",
+      "en": "Oh god, the ball has rolled up to my mic. When I stop, it stops. Then it creeps closer. My heart's going mad!",
+      "delivery": "fear"
+     },
+     "take": {
+      "key": "pead113895e31adf8ffa5418",
+      "text": "अरे देवा, तो बॉल माझ्या माईकच्या पायाजवळ आलाय. थांबलं की थांबतंय, परत पुढे सरकतंय. माझ्या काळजात धडधड वाढलीय रं!",
+      "lang": "mr-IN",
+      "voice": "mukul_mr_stories",
+      "model": "latest",
+      "delivery": "fear",
+      "seconds": 8.88,
+      "ms": 1554,
+      "lufs": -18,
+      "check": {
+       "heard": "अरे देवा तो बॉल माझ्या माईकच्या पायाजवळ आलाय थांबलं की थांबतंय परत पुढे सरकतय माझ्या काळजात धडधड वाढलीय रं",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "4": [
+    {
+     "line": {
+      "kind": "whisper",
+      "text": "गप बस रं, तुझ्या त्या शेळ्याने माझा तो चिकटवायचा डिंक खाल्लाय अन् आता गावात सगळे माझ्या नावावर बोलतुयत, हे बाहेरच्यांना कळू देऊ नकोस!",
+      "en": "Shh. That goat of yours ate my glue, and now the whole village is blaming me. Don't let outsiders find out!",
+      "delivery": "whisper"
+     },
+     "take": {
+      "key": "pd2c3fe9f1e9df13ca08a0d2",
+      "text": "गप बस रं, तुझ्या त्या शेळ्याने माझा तो चिकटवायचा डिंक खाल्लाय अन् आता गावात सगळे माझ्या नावावर बोलतुयत, हे बाहेरच्यांना कळू देऊ नकोस!",
+      "lang": "mr-IN",
+      "voice": "mukul_mr_stories",
+      "model": "latest",
+      "delivery": "whisper",
+      "seconds": 11.44,
+      "ms": 1968,
+      "lufs": -19.5,
+      "check": {
+       "heard": "गप्प बस रं तुझ्या त्या शेळ्याने माझा तो चिकटवायचा डिंक खाल्लाय अन आता गावात सगळे माझ्या नावावर बोलतोय हे बाहेरच्यांना कळू देऊ नकोस",
+       "missed": [
+        0
+       ],
+       "words": "unsure",
+       "by": "Prism"
+      }
+     }
+    }
+   ]
+  }
  },
  {
-  "idea": "A grandmother telling a ghost story at midnight",
+  "id": "dadi-champa",
+  "tag": "Ghost storyteller",
   "track": "bn",
   "voice": "roopa_bn_conversational",
   "name": "Dadi Champa",
@@ -1481,39 +2006,6 @@
   "style": "fear",
   "greeting": "চোখ বন্ধ করো আর শোনো, রাতটা দাঁতে ভরা।",
   "greetingEn": "Close your eyes and listen, the night is full of teeth.",
-  "lines": [
-   {
-    "kind": "escalation",
-    "text": "আবার কথা বললে বিছানার তলার ছায়াকে তোর phone খেতে দেব।",
-    "en": "If you speak again I will feed your phone to the shadow under the bed.",
-    "delivery": "angry"
-   },
-   {
-    "kind": "codeswitch",
-    "text": "স্ক্রিনের ওই app-টা আসলে মরাদের খোলা একটা দরজা।",
-    "en": "That app on your screen is just a door the dead keep open.",
-    "delivery": "happy"
-   },
-   {
-    "kind": "numbers",
-    "text": "টেবিলে ₹4500-এর unpaid bill পড়ে আছে, পাখাটা ধীরে-ধীরে ঘুরছে।",
-    "en": "The unpaid bill of ₹4500 sits on the table while the fan turns slow.",
-    "delivery": "fear"
-   },
-   {
-    "kind": "whisper",
-    "text": "চেয়ারের পেছনে তাকিও না, ও শ্বাস নিচ্ছে।",
-    "en": "Do not look behind the chair, it is breathing.",
-    "delivery": "whisper"
-   },
-   {
-    "kind": "turns",
-    "text": "ও নড়ে। ও অপেক্ষা করে। ও হাসে।",
-    "en": "It moves. It waits. It smiles.",
-    "delivery": "fear"
-   }
-  ],
-  "id": "dadi-champa",
   "greetings": {
    "gu": "આંખો બંધ કરો અને સાંભળો, રાત દાંત ભરેલી છે.",
    "hi": "आँखें बंद करो और सुनो, रात teeth से भरी है।",
@@ -1526,6 +2018,63 @@
    "te": "కళ్ళు మూసుకుని వినండి, రాత్రి దంతాలతో నిండి ఉంది."
   },
   "published": true,
+  "idea": "A North Kolkata grandmother telling a ghost story at midnight in her crumbling house",
+  "scene": "Dadi Champa sits on a broken wooden chair in her dark courtyard. A street dog howls and the bulb starts to swing.",
+  "look": {
+   "age": "old",
+   "skin": "wheat",
+   "face": "round",
+   "hair": "bun",
+   "hairColor": "grey",
+   "beard": "none",
+   "headwear": "dupatta",
+   "glasses": "round",
+   "extra": "bindi",
+   "clothes": "saree",
+   "color": "white"
+  },
+  "portrait": {
+   "angry": "/f/dadi-angry-505d6539.webp",
+   "fear": "/f/dadi-fear-49aa0695.webp",
+   "happy": "/f/dadi-happy-c0120003.webp",
+   "rest": "/f/dadi-rest-81cf41d7.webp",
+   "sad": "/f/dadi-sad-966b8722.webp",
+   "talk": "/f/dadi-talk-d45d565a.webp",
+   "whisper": "/f/dadi-whisper-5e832189.webp"
+  },
+  "still": "/f/dadi-still.webp",
+  "lines": [
+   {
+    "kind": "angry",
+    "text": "তুই ঘুমিয়ে পড়লি আমার সবচেয়ে সুন্দর ভূতের গল্প মাঝপথে? কাল সকালে তোর জন্য শুধু তেঁতুল জল আর শুকনো রুটি রাখব, মিষ্টির হাঁড়ি ছুঁয়ে দেখবি না!",
+    "en": "You fell asleep in the middle of my best ghost story? Tomorrow morning it's tamarind water and dry bread for you, and don't you touch the sweets!",
+    "delivery": "angry"
+   },
+   {
+    "kind": "happy",
+    "text": "আজকে তোকে হারিয়ে দিলাম রে! তোর ঠোঁট কাঁপছে দেখে আমার হৃৎস্পন্দন বেড়ে গেল, চল এবার দুটো রসগোল্লা দিয়ে দেওয়া যাক!",
+    "en": "I beat you today! Your lips were trembling, and my heart went racing. Come, let's give you two rosogollas!",
+    "delivery": "happy"
+   },
+   {
+    "kind": "sad",
+    "text": "ফোনটা কেটে গেল বাবা। ছেলেটা বলল সে ব্যস্ত। আমার চোখের জল জলে মিশে গেল ওই পুরোনো চালের গন্ধের সঙ্গে।",
+    "en": "The call got cut, baba. The boy said he's busy. My tears mixed with the smell of that old rice.",
+    "delivery": "sad"
+   },
+   {
+    "kind": "fear",
+    "text": "ওরে বাবা, ওই ভাঙা মাটির ভাঁড়টা কোথা থেকে এল? আজ সকালে তো ঝুলনিতে ছুঁড়ে ফেলেছিলাম! আমার হাত দুটো ঠান্ডা হয়ে গেল মাটিতে।",
+    "en": "Oh ma, where did that broken clay cup come from? I threw it out this morning! Both my hands have gone cold.",
+    "delivery": "fear"
+   },
+   {
+    "kind": "whisper",
+    "text": "শোন, আমার এই ঝাড়ুটার কোনো ভূত নেই রে। প্লাস্টিকের ডাঁটায় রং করেছি, সবাই ভাবছে ম্যাজিক! তুই কাউকে বলবি না কিন্তু, নইলে আমার ইজ্জত থাকবে না।",
+    "en": "Listen, there's no ghost in this broom of mine. I painted a plastic handle, and everybody thinks it's magic! Don't tell anyone, or there goes my honour.",
+    "delivery": "whisper"
+   }
+  ],
   "takes": {
    "blind-angry": {
     "key": "p056d310dd2605134bf2ebf7",
@@ -1579,175 +2128,177 @@
     }
    },
    "compare-0-flash": {
-    "key": "p8a028a6453f2bfbd55656e6",
-    "text": "আবার কথা বললে বিছানার তলার ছায়াকে তোর phone খেতে দেব।",
+    "key": "p31eebf28bbcf6c86b48b4a4",
+    "text": "তুই ঘুমিয়ে পড়লি আমার সবচেয়ে সুন্দর ভূতের গল্প মাঝপথে? কাল সকালে তোর জন্য শুধু তেঁতুল জল আর শুকনো রুটি রাখব, মিষ্টির হাঁড়ি ছুঁয়ে দেখবি না!",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 4.48,
-    "ms": 573,
+    "seconds": 10.8,
+    "ms": 1397,
     "lufs": -18,
     "check": {
-     "heard": "আবার কথা বললে বিছানার তলার ছায়াকে তোর ফোন খেতে দেবো",
+     "heard": "তুই ঘুমিয়ে পড়লি আমার সবচেয়ে সুন্দর ভূতের গল্প মাঝপথে কাল সকালে তোর জন্য শুধু তেঁতুল জল আর শুকনো রুটি রাখব মিষ্টির হাঁড়ি ছুঁয়ে দেখবি না",
      "missed": [],
-     "words": "unsure",
-     "by": "Prism"
+     "words": "right",
+     "by": "Saaras"
     }
    },
    "compare-0-v3": {
-    "key": "p3352116946ae5470899cc38",
-    "text": "আবার কথা বললে বিছানার তলার ছায়াকে তোর phone খেতে দেব।",
+    "key": "p8edf9fd13a458d56a3a12c8",
+    "text": "তুই ঘুমিয়ে পড়লি আমার সবচেয়ে সুন্দর ভূতের গল্প মাঝপথে? কাল সকালে তোর জন্য শুধু তেঁতুল জল আর শুকনো রুটি রাখব, মিষ্টির হাঁড়ি ছুঁয়ে দেখবি না!",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 5.21,
-    "ms": 1600,
+    "seconds": 11.18,
+    "ms": 3096,
     "lufs": -18,
     "check": {
-     "heard": "আবার কথা বললে বিছানার তলার ছায়াকে তোর ফোন খেতে দেবো",
+     "heard": "তুই ঘুমিয়ে পড়লি আমার সবচেয়ে সুন্দর ভূতের গল্প মাঝপথে কাল সকালে তোর জন্য শুধু তেঁতুল জল আর শুকনো রুটি রাখব মিষ্টির হাঁড়ি ছুঁয়ে দেখবি না",
      "missed": [],
-     "words": "unsure",
-     "by": "Prism"
+     "words": "right",
+     "by": "Saaras"
     }
    },
    "compare-1-flash": {
-    "key": "pa30c64682e4ccdfbb2223d9",
-    "text": "স্ক্রিনের ওই app-টা আসলে মরাদের খোলা একটা দরজা।",
+    "key": "p2602b928ba5a10a9b2da7d0",
+    "text": "আজকে তোকে হারিয়ে দিলাম রে! তোর ঠোঁট কাঁপছে দেখে আমার হৃৎস্পন্দন বেড়ে গেল, চল এবার দুটো রসগোল্লা দিয়ে দেওয়া যাক!",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 3.84,
-    "ms": 593,
+    "seconds": 7.84,
+    "ms": 1155,
     "lufs": -18,
     "check": {
-     "heard": "স্ক্রিনের ওই অ্যাপটা আসলে মরাদের খোলা একটা দরজা",
+     "heard": "আজকে তোকে হারিয়ে দিলাম রে তোর ঠোঁট কাঁপছে দেখে আমার হৃদস্পন্দন বেড়ে গেল চল এবার দুটো রসগোল্লা দিয়ে দেওয়া যাক",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-1-v3": {
-    "key": "p2fb26fa783283fce4b7d05c",
-    "text": "স্ক্রিনের ওই app-টা আসলে মরাদের খোলা একটা দরজা।",
+    "key": "p231f6d248a6a2b856f1f43f",
+    "text": "আজকে তোকে হারিয়ে দিলাম রে! তোর ঠোঁট কাঁপছে দেখে আমার হৃৎস্পন্দন বেড়ে গেল, চল এবার দুটো রসগোল্লা দিয়ে দেওয়া যাক!",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 3.58,
-    "ms": 828,
+    "seconds": 8.87,
+    "ms": 2418,
     "lufs": -18,
     "check": {
-     "heard": "স্ক্রিনের ওই অ্যাপটা আসলে মরাদের খোলা একটা দরজা",
+     "heard": "আজকে তোকে হারিয়ে দিলাম রে তোর ঠোঁট কাঁপছে দেখে আমার হৃদস্পন্দন বেড়ে গেল চল এ বার দুটো রসগোল্লা দিয়ে দেওয়া যাক",
      "missed": [],
      "words": "right",
      "by": "Prism"
     }
    },
    "compare-2-flash": {
-    "key": "p5a1f36b74cad29907e3c2bc",
-    "text": "টেবিলে ₹4500-এর unpaid bill পড়ে আছে, পাখাটা ধীরে-ধীরে ঘুরছে।",
+    "key": "pcf468ba5006c8059ffbcbaa",
+    "text": "ফোনটা কেটে গেল বাবা। ছেলেটা বলল সে ব্যস্ত। আমার চোখের জল জলে মিশে গেল ওই পুরোনো চালের গন্ধের সঙ্গে।",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 6,
-    "ms": 1793,
+    "seconds": 7.84,
+    "ms": 1000,
     "lufs": -18,
     "check": {
-     "heard": "টেবিলে চার হাজার পাঁচশো রুপিজের আনপেড বিল পড়ে আছে পাখাটা ধীরে ধীরে ঘুরছে",
+     "heard": "ফোনটা কেটে গেল বাবা ছেলেটা বলল সে ব্যস্ত আমার চোখের জল জলে মিশে গেল ওই পুরোনো চালের গন্ধের সঙ্গে",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "compare-2-v3": {
-    "key": "pbe32e9edc566c75ad2e418a",
-    "text": "টেবিলে ₹4500-এর unpaid bill পড়ে আছে, পাখাটা ধীরে-ধীরে ঘুরছে।",
+    "key": "p62a0c2485238286341a7db6",
+    "text": "ফোনটা কেটে গেল বাবা। ছেলেটা বলল সে ব্যস্ত। আমার চোখের জল জলে মিশে গেল ওই পুরোনো চালের গন্ধের সঙ্গে।",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 5.89,
-    "ms": 1337,
+    "seconds": 7.25,
+    "ms": 1873,
     "lufs": -18,
     "check": {
-     "heard": "টেবিলে চার হাজার পাঁচশো রুপিজ এর আনপেইড বিল পড়ে আছে পাখাটা ধীরে ধীরে ঘুসে",
-     "missed": [
-      8
-     ],
-     "words": "unsure",
-     "by": "Prism"
+     "heard": "ফোনটা কেটে গেল বাবা ছেলেটা বলল সে ব্যস্ত আমার চোখের জল জলে মিশে গেল ওই পুরোনো চালের গন্ধের সঙ্গে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
     }
    },
    "compare-3-flash": {
-    "key": "p65c61cd71da8229341659a4",
-    "text": "চেয়ারের পেছনে তাকিও না, ও শ্বাস নিচ্ছে।",
+    "key": "p71f0635705766920363bcca",
+    "text": "ওরে বাবা, ওই ভাঙা মাটির ভাঁড়টা কোথা থেকে এল? আজ সকালে তো ঝুলনিতে ছুঁড়ে ফেলেছিলাম! আমার হাত দুটো ঠান্ডা হয়ে গেল মাটিতে।",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 2.88,
-    "ms": 430,
+    "seconds": 9.12,
+    "ms": 1164,
     "lufs": -18,
     "check": {
-     "heard": "চেয়ারের পেছনে তাকিও না ও শ্বাস নিচ্ছে",
+     "heard": "ওরে বাবা ওই ভাঙা মাটির ভাঁড়টা কোথা থেকে এলো আজ সকালে তো ঝুলনিতে ছুঁড়ে ফেলেছিলাম আমার হাত দুটো ঠান্ডা হয়ে গেল মাটিতে",
      "missed": [],
      "words": "right",
      "by": "Saaras"
     }
    },
    "compare-3-v3": {
-    "key": "p16fee0c028799a5db765926",
-    "text": "চেয়ারের পেছনে তাকিও না, ও শ্বাস নিচ্ছে।",
+    "key": "pd0cd83ff896c4c8f284997c",
+    "text": "ওরে বাবা, ওই ভাঙা মাটির ভাঁড়টা কোথা থেকে এল? আজ সকালে তো ঝুলনিতে ছুঁড়ে ফেলেছিলাম! আমার হাত দুটো ঠান্ডা হয়ে গেল মাটিতে।",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 3.33,
-    "ms": 777,
+    "seconds": 8.79,
+    "ms": 2392,
     "lufs": -18,
     "check": {
-     "heard": "চেয়ারের পেছনে তাকিও না ও শ্বাস নিচ্ছে",
+     "heard": "ওরে বাবা ওই ভাঙা মাটির ভাঁড়টা কোথা থেকে এলো আজ সকালে তো ঝুলনিতে ছুঁড়ে ফেলছিলাম আমার হাত দুটো ঠান্ডা হয়ে গেল মাটিতে",
      "missed": [],
      "words": "right",
      "by": "Saaras"
     }
    },
    "compare-4-flash": {
-    "key": "p9dd2b227bc89e3be4c3938f",
-    "text": "ও নড়ে। ও অপেক্ষা করে। ও হাসে।",
+    "key": "pd9ef6c107e2c435d0465e3d",
+    "text": "শোন, আমার এই ঝাড়ুটার কোনো ভূত নেই রে। প্লাস্টিকের ডাঁটায় রং করেছি, সবাই ভাবছে ম্যাজিক! তুই কাউকে বলবি না কিন্তু, নইলে আমার ইজ্জত থাকবে না।",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "flash",
     "delivery": "plain",
-    "seconds": 2.72,
-    "ms": 391,
+    "seconds": 10,
+    "ms": 1226,
     "lufs": -18,
     "check": {
-     "heard": "ও নড়ে ও অপেক্ষা করে ও হাসে",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
+     "heard": "শোন আমার এই ঝাড়ুটার কোনো ভূত নেই রে প্লাস্টিকের ডাটায় রঙ করেছি সবাই ভাবছে ম্যাজিক তুই কাউকে বলবি না কিন্তু নইলে আমার ইজ্জত থাকবে না",
+     "missed": [
+      10
+     ],
+     "words": "unsure",
+     "by": "Prism"
     }
    },
    "compare-4-v3": {
-    "key": "pf29782e3c86d04e5189ee73",
-    "text": "ও নড়ে। ও অপেক্ষা করে। ও হাসে।",
+    "key": "p42272d043ede919b11ff7e0",
+    "text": "শোন, আমার এই ঝাড়ুটার কোনো ভূত নেই রে। প্লাস্টিকের ডাঁটায় রং করেছি, সবাই ভাবছে ম্যাজিক! তুই কাউকে বলবি না কিন্তু, নইলে আমার ইজ্জত থাকবে না।",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "v3",
     "delivery": "plain",
-    "seconds": 3.58,
-    "ms": 836,
-    "lufs": -18.5,
+    "seconds": 9.05,
+    "ms": 2250,
+    "lufs": -18.6,
     "check": {
-     "heard": "ও নড়ে ও অপেক্ষা করে ও হাসে",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
+     "heard": "শোন আমার এই ঝাড়ুটার কোনো ভূত নেই রে প্লাস্টিকের ডাটায় রঙ করেছি সবাই ভাবছে ম্যাজিক তুই কাউকে বলবি না কিন্তু নইলে আমার ইজ্জত থাকবে না",
+     "missed": [
+      10
+     ],
+     "words": "unsure",
+     "by": "Prism"
     }
    },
    "greet-bn": {
@@ -1871,91 +2422,229 @@
     "check": null
    },
    "line-0": {
-    "key": "p664a1e4f82ebd16fea1c4a1",
-    "text": "আবার কথা বললে বিছানার তলার ছায়াকে তোর phone খেতে দেব।",
+    "key": "pf5015ce5dcb8e425b865b62",
+    "text": "তুই ঘুমিয়ে পড়লি আমার সবচেয়ে সুন্দর ভূতের গল্প মাঝপথে? কাল সকালে তোর জন্য শুধু তেঁতুল জল আর শুকনো রুটি রাখব, মিষ্টির হাঁড়ি ছুঁয়ে দেখবি না!",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "latest",
     "delivery": "angry",
-    "seconds": 4.64,
-    "ms": 1033,
+    "seconds": 11.36,
+    "ms": 1906,
     "lufs": -18,
     "check": {
-     "heard": "আবার কথা বললে বিছানার তলার ছায়াকে তোর ফোন খেতে দেবো",
+     "heard": "তুই ঘুমিয়ে পড়লি আমার সবচেয়ে সুন্দর ভূতের গল্প মাঝপথে কাল সকালে তোর জন্য শুধু তেঁতুল জল আর শুকনো রুটি রাখবো মিষ্টির হাঁড়ি ছুঁয়ে দেখবি না",
      "missed": [],
-     "words": "unsure",
-     "by": "Prism"
+     "words": "right",
+     "by": "Saaras"
     }
    },
    "line-1": {
-    "key": "pdd9ab7be7bff69361c9ec6a",
-    "text": "স্ক্রিনের ওই app-টা আসলে মরাদের খোলা একটা দরজা।",
+    "key": "pb34bd8ebc01b1ba6a051130",
+    "text": "আজকে তোকে হারিয়ে দিলাম রে! তোর ঠোঁট কাঁপছে দেখে আমার হৃৎস্পন্দন বেড়ে গেল, চল এবার দুটো রসগোল্লা দিয়ে দেওয়া যাক!",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "latest",
     "delivery": "happy",
-    "seconds": 5.36,
-    "ms": 964,
+    "seconds": 9.84,
+    "ms": 1526,
     "lufs": -18,
     "check": {
-     "heard": "স্ক্রিনের ওই অ্যাপটা আসলে মরাদের খোলা একটা দরজা",
+     "heard": "আজকে তোকে হারিয়ে দিলাম রে তোর ঠোঁট কাঁপছে দেখে আমার হৃদস্পন্দন বেড়ে গেল চল এবার দুটো রসগোল্লা দিয়ে দেওয়া যাক",
      "missed": [],
      "words": "right",
-     "by": "Prism"
+     "by": "Saaras"
     }
    },
    "line-2": {
-    "key": "pe275f85cb60fecb0f6ea86b",
-    "text": "টেবিলে ₹4500-এর unpaid bill পড়ে আছে, পাখাটা ধীরে-ধীরে ঘুরছে।",
+    "key": "p9ce67c6b3abc3ff79bc989e",
+    "text": "ফোনটা কেটে গেল বাবা। ছেলেটা বলল সে ব্যস্ত। আমার চোখের জল জলে মিশে গেল ওই পুরোনো চালের গন্ধের সঙ্গে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "sad",
+    "seconds": 9.68,
+    "ms": 1417,
+    "lufs": -18,
+    "check": {
+     "heard": "ফোনটা কেটে গেল বাবা ছেলেটা বলল সে ব্যস্ত আমার চোখের জল জলে মিশে গেল ওই পুরোনো চালের গন্ধের সঙ্গে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "line-3": {
+    "key": "p3e49241adb1697ed8130b68",
+    "text": "ওরে বাবা, ওই ভাঙা মাটির ভাঁড়টা কোথা থেকে এল? আজ সকালে তো ঝুলনিতে ছুঁড়ে ফেলেছিলাম! আমার হাত দুটো ঠান্ডা হয়ে গেল মাটিতে।",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "latest",
     "delivery": "fear",
-    "seconds": 6,
-    "ms": 1177,
+    "seconds": 10.88,
+    "ms": 1622,
     "lufs": -18,
     "check": {
-     "heard": "টেবিলে চার হাজার পাঁচশো রুপিসের আনপেইড বিল পড়ে আছে পাখাটা ধীরে ধীরে ঘুরছে",
-     "missed": [],
-     "words": "right",
-     "by": "Prism"
-    }
-   },
-   "line-3": {
-    "key": "pa03bf3e01e028d7af268f65",
-    "text": "চেয়ারের পেছনে তাকিও না, ও শ্বাস নিচ্ছে।",
-    "lang": "bn-IN",
-    "voice": "roopa_bn_conversational",
-    "model": "latest",
-    "delivery": "whisper",
-    "seconds": 4,
-    "ms": 1231,
-    "lufs": -18,
-    "check": {
-     "heard": "চেয়ারের পেছনে তাকিও না ও শ্বাস নিচ্ছে",
+     "heard": "ওরে বাবা ওই ভাঙা মাটির ভাঁড়টা কোথা থেকে এলো আজ সকালে তো ঝুলনিতে ছুঁড়ে ফেলেছিলাম আমার হাত দুটো ঠান্ডা হয়ে গেল মাটিতে",
      "missed": [],
      "words": "right",
      "by": "Saaras"
     }
    },
    "line-4": {
-    "key": "pea8f8d4b2ac2b5791341118",
-    "text": "ও নড়ে। ও অপেক্ষা করে। ও হাসে।",
+    "key": "p89639474ff2e3a9c06c87d6",
+    "text": "শোন, আমার এই ঝাড়ুটার কোনো ভূত নেই রে। প্লাস্টিকের ডাঁটায় রং করেছি, সবাই ভাবছে ম্যাজিক! তুই কাউকে বলবি না কিন্তু, নইলে আমার ইজ্জত থাকবে না।",
     "lang": "bn-IN",
     "voice": "roopa_bn_conversational",
     "model": "latest",
-    "delivery": "fear",
-    "seconds": 4.56,
-    "ms": 1161,
-    "lufs": -18,
+    "delivery": "whisper",
+    "seconds": 13.68,
+    "ms": 2324,
+    "lufs": -19.8,
     "check": {
-     "heard": "ও নড়ে ও অপেক্ষা করে ও হাসে",
-     "missed": [],
-     "words": "right",
-     "by": "Saaras"
+     "heard": "শোন আমার এই ঝাড়ুটার কোনো ভূত নেই রে প্লাস্টিকের ডাটায় রঙ করেছি সবাই ভাবছে ম্যাজিক তুই কাউকে বলবি না কিন্তু নইলে আমার ইজ্জত থাকবে না",
+     "missed": [
+      10
+     ],
+     "words": "unsure",
+     "by": "Prism"
     }
    }
   },
-  "tag": "Ghost storyteller"
+  "spare": {
+   "0": [
+    {
+     "line": {
+      "kind": "angry",
+      "text": "আরে বোকা ছেলে, আবার ওই পুরনো পিতলের প্রদীপটা নিভিয়ে দিলি? তোর দাদু বেঁচে থাকতে আমি এমন অভিশাপ দিতাম যে তোর কপালে তিনশো বছর ধরে শুধু ধোঁয়া উঠত!",
+      "en": "Silly boy, you've blown out that old brass lamp again? In your grandfather's day I'd have put a curse on you: nothing but smoke for three hundred years!",
+      "delivery": "angry"
+     },
+     "take": {
+      "key": "pa009f4a9cf2251f5989c291",
+      "text": "আরে বোকা ছেলে, আবার ওই পুরনো পিতলের প্রদীপটা নিভিয়ে দিলি? তোর দাদু বেঁচে থাকতে আমি এমন অভিশাপ দিতাম যে তোর কপালে তিনশো বছর ধরে শুধু ধোঁয়া উঠত!",
+      "lang": "bn-IN",
+      "voice": "roopa_bn_conversational",
+      "model": "latest",
+      "delivery": "angry",
+      "seconds": 12.32,
+      "ms": 1845,
+      "lufs": -18,
+      "check": {
+       "heard": "আরে বোকা ছেলে আবার ওই পুরোনো পিতলের প্রদীপটা নিভিয়ে দিলি তোর দাদু বেঁচে থাকতে আমি এমন অভিশাপ দিতাম যে তোর কপালে তিনশো বছর ধরে শুধু ধোঁয়া উঠত",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "1": [
+    {
+     "line": {
+      "kind": "happy",
+      "text": "ওরে বাবা, রেডিওতে আমার নাম শুনে আমার তো চোখ জোড়ায় জল চলে এল রে! তুই এক্ষুনি গিয়ে আমার গায়েব করা সরষের তেলের কৌটোটা বের করে দে, নইলে আজ রাতে আমি ভূত হয়ে তোর পেছনে ঘুরব!",
+      "en": "Oh my, I heard my name on the radio and my eyes filled up! Now go and find my missing tin of mustard oil, or tonight I'll haunt you as a ghost!",
+      "delivery": "happy"
+     },
+     "take": {
+      "key": "p2a38df9080bca308fa807fc",
+      "text": "ওরে বাবা, রেডিওতে আমার নাম শুনে আমার তো চোখ জোড়ায় জল চলে এল রে! তুই এক্ষুনি গিয়ে আমার গায়েব করা সরষের তেলের কৌটোটা বের করে দে, নইলে আজ রাতে আমি ভূত হয়ে তোর পেছনে ঘুরব!",
+      "lang": "bn-IN",
+      "voice": "roopa_bn_conversational",
+      "model": "latest",
+      "delivery": "happy",
+      "seconds": 17.68,
+      "ms": 2337,
+      "lufs": -18,
+      "check": {
+       "heard": "ওরে বাবা রেডিওতে আমার নাম শুনে আমার তো চোখ জোড়ায় জল চলে এলো রে তুই এক্ষুনি গিয়ে আমার গায়েব করা সরষের তেলের কৌটোটা বের করে দে নইলে আজ রাতে আমি ভূত হয়ে তোর পেছনে ঘুরবো",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "2": [
+    {
+     "line": {
+      "kind": "sad",
+      "text": "ওই রুপোর বেলনাটা মায়ের দেওয়া ছিল। আজ হঠাৎ করে চাপ দিতে গিয়ে সেটা মড়মড় করে ভেঙে গেল। বাবা রে, ওটার গন্ধটা আজও মনে পড়ে, এখন কেমন একা লাগছে হাতটা।",
+      "en": "That silver rolling pin was my mother's. Today I pressed too hard and it broke. I still remember its smell. My hand feels so alone.",
+      "delivery": "sad"
+     },
+     "take": {
+      "key": "p461eb9ab4441504ea15f288",
+      "text": "ওই রুপোর বেলনাটা মায়ের দেওয়া ছিল। আজ হঠাৎ করে চাপ দিতে গিয়ে সেটা মড়মড় করে ভেঙে গেল। বাবা রে, ওটার গন্ধটা আজও মনে পড়ে, এখন কেমন একা লাগছে হাতটা।",
+      "lang": "bn-IN",
+      "voice": "roopa_bn_conversational",
+      "model": "latest",
+      "delivery": "sad",
+      "seconds": 14.96,
+      "ms": 2016,
+      "lufs": -18,
+      "check": {
+       "heard": "ওই রুপোর বেলনাটা মায়ের দেওয়া ছিল আজ হঠাৎ করে চাপ দিতে গিয়ে সেটা মড়মড় করে ভেঙে গেল বাবারে ওটার গন্ধটা আজও মনে পড়ে এখন কেমন একা লাগছে হাতটা",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "3": [
+    {
+     "line": {
+      "kind": "fear",
+      "text": "ওই ঝাড়ুটা আজ সকালে আমি ডাস্টবিনে ফেলেছিলাম রে। এখন দেখছিস ওটা ঠিক এই ভাঙা দরজার মুখে দাঁড়িয়ে আছে? আমার পায়ের পাতা জমছে!",
+      "en": "I threw that broom in the dustbin this morning. Now look, it's standing in this broken doorway! My feet are freezing!",
+      "delivery": "fear"
+     },
+     "take": {
+      "key": "p596e85210c277bc34ababeb",
+      "text": "ওই ঝাড়ুটা আজ সকালে আমি ডাস্টবিনে ফেলেছিলাম রে। এখন দেখছিস ওটা ঠিক এই ভাঙা দরজার মুখে দাঁড়িয়ে আছে? আমার পায়ের পাতা জমছে!",
+      "lang": "bn-IN",
+      "voice": "roopa_bn_conversational",
+      "model": "latest",
+      "delivery": "fear",
+      "seconds": 12.16,
+      "ms": 1967,
+      "lufs": -18,
+      "check": {
+       "heard": "ওই ঝাড়ুটা আজ সকালে আমি ডাস্টবিনে ফেলেছিলাম রে এখন দেখছিস ওটা ঠিক এই ভাঙা দরজার মুখে দাঁড়িয়ে আছে আমার পায়ের পাতা জমছে",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ],
+   "4": [
+    {
+     "line": {
+      "kind": "whisper",
+      "text": "শোনো, আমার ওই বিখ্যাত ভবিষ্য বলার কৌশলটা আসলে আমার মৃত স্বামীর পুরনো ঘড়ি থেকে। ওটা শুনলে তুমি হাসবে রে, কিন্তু কাউকে বোলো না!",
+      "en": "Listen, that famous fortune-telling trick of mine is really just my late husband's old clock. You'll laugh, but don't tell anyone!",
+      "delivery": "whisper"
+     },
+     "take": {
+      "key": "pe0ce5b64d4097247e03d9a7",
+      "text": "শোনো, আমার ওই বিখ্যাত ভবিষ্য বলার কৌশলটা আসলে আমার মৃত স্বামীর পুরনো ঘড়ি থেকে। ওটা শুনলে তুমি হাসবে রে, কিন্তু কাউকে বোলো না!",
+      "lang": "bn-IN",
+      "voice": "roopa_bn_conversational",
+      "model": "latest",
+      "delivery": "whisper",
+      "seconds": 12.64,
+      "ms": 1938,
+      "lufs": -18,
+      "check": {
+       "heard": "শোনো আমার ওই বিখ্যাত ভবিষ্য বলার কৌশলটা আসলে আমার মৃত স্বামীর পুরোনো ঘড়ি থেকে ওটা শুনলে তুমি হাসবে রে কিন্তু কাউকে বলো না",
+       "missed": [],
+       "words": "right",
+       "by": "Saaras"
+      }
+     }
+    }
+   ]
+  }
  }
 ]

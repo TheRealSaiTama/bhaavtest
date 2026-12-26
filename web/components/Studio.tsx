@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { Portrait } from "@/lib/look";
 import { prime, unlock } from "@/lib/player";
 import { borrowed, current, language, LANGUAGES, LIMITS, TEN, voiceLike, type Bot, type Take } from "@/lib/studio";
 import { BHAAV, bhaav, type Track } from "@/lib/types";
@@ -13,7 +14,7 @@ import { Rolling, Stage } from "./Stage";
 /** Asks for one recording. The voice arrives first and can play at once, and the word check follows. */
 async function record(bot: string, slot: string, got: (take: Take) => void) {
   const r = await fetch("/api/studio/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bot, slot }), signal: AbortSignal.timeout(45_000) }).catch(() => null);
-  if (!r?.ok || !r.body) throw new Error(((await r?.json().catch(() => null)) as { error?: string } | null)?.error ?? "The connection dropped. Press the scene to try again.");
+  if (!r?.ok || !r.body) throw new Error(((await r?.json().catch(() => null)) as { error?: string } | null)?.error ?? "The connection dropped. Press the story to try again.");
   const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
   let text = "", heard = false;
   const take = (line: string) => {
@@ -50,7 +51,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   const [waiting, setWaiting] = useState<ReadonlySet<string>>(new Set());
   const [problems, setProblems] = useState<Record<string, string>>({});
   const [took, setTook] = useState<number | null>(null), [fresh, setFresh] = useState("");
-  const result = useRef<HTMLElement>(null), live = useRef(bot);
+  const result = useRef<HTMLElement>(null), live = useRef(bot), scene = useRef(0);
   live.current = bot;
   const ready = Boolean(bot && presets.some((p) => p.id === bot.id));
   const problem = (where: string, text: string) => setProblems((p) => ({ ...p, [where]: text }));
@@ -59,7 +60,29 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   const change = useCallback((id: string, fn: (b: Bot) => Bot) => setBot((b) => (b?.id === id ? fn(b) : b)), []);
 
   // One recording per scene at a time, and never before a change to the voice or the line has been saved.
-  const inFlight = useRef(new Map<string, Promise<void>>()), saving = useRef<Promise<unknown>>(Promise.resolve()), scene = useRef(0);
+  // The drawn face performs straight away. Paintings replace it one frame at a time: the resting face, the talking one, then a feeling when its story comes up.
+  const [painting, setPainting] = useState(false), faces = useRef<{ id: string; keys: Record<string, string>; asked: Set<string>; off: boolean }>({ id: "", keys: {}, asked: new Set(), off: false });
+  const paint = useCallback(async (id: string, frame: string) => {
+    const f = faces.current;
+    if (f.id !== id || f.off || f.asked.has(frame) || (frame !== "rest" && !f.keys.rest)) return;
+    f.asked.add(frame);
+    const got = await send<{ key: string | null }>("portrait", { bot: id, frame }).catch(() => null);
+    if (faces.current !== f) return;
+    if (!got?.key) { if (frame === "rest" || frame === "talk") f.off = true; return; }
+    f.keys = { ...f.keys, [frame]: got.key };
+    if (f.keys.rest && f.keys.talk) { const portrait = f.keys as unknown as Portrait; change(id, (b) => ({ ...b, portrait })); }
+  }, [change]);
+  const sit = useCallback(async (b: Bot, first: string) => {
+    faces.current = { id: b.id, keys: {}, asked: new Set(), off: false };
+    setPainting(true);
+    await paint(b.id, "rest");
+    await Promise.all([paint(b.id, "talk"), paint(b.id, first)]);
+    setPainting(false);
+    const now = live.current; // a story they moved on to while the first pictures were being painted
+    if (now?.id === b.id && now.lines[scene.current]) await paint(b.id, now.lines[scene.current]!.delivery);
+  }, [paint]);
+
+  const inFlight = useRef(new Map<string, Promise<void>>()), saving = useRef<Promise<unknown>>(Promise.resolve());
   const speak = useCallback((id: string, slot: string): Promise<void> => {
     // The same scene with new words, a new voice or a new feeling is a different recording.
     const b = live.current, line = b?.lines[Number(slot.split("-")[1])], same = [id, slot, b?.voice, b?.style, line?.text, line?.delivery].join("|"), now = inFlight.current.get(same);
@@ -96,12 +119,14 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
       const { bot: made } = await send<{ bot: Bot }>("build", { idea: what, track: where });
       setBot(made); setBusy("");
       setFresh(made.id);
+      scene.current = 0;
+      void sit(made, made.lines[0]!.delivery);
       await sayAll(made, () => setTook((t) => t ?? performance.now() - began));
       const { greetings } = await send<{ greetings: Bot["greetings"] }>("greetings", { bot: made.id });
       change(made.id, (b) => ({ ...b, greetings }));
     } catch (e) { problem(live.current ? "greetings" : "build", said(e)); }
     setBusy("");
-  }, [sayAll, change]);
+  }, [sayAll, change, sit]);
 
   useEffect(() => {
     let left = "";
@@ -111,7 +136,10 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
     if (open) void build(left, "hinglish");
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  useEffect(() => { if (busy === "write" || (bot && start === bot.id)) result.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [busy === "write", start]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (busy === "write" || (bot && start === bot.id)) (result.current?.querySelector(".stage") ?? result.current)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [busy === "write", start]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Once somebody walks in, the stage fills the screen.
+  useEffect(() => { if (fresh) result.current?.querySelector(".stage")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [fresh]);
 
   async function save(patch: Partial<Pick<Bot, "name" | "voice" | "style" | "lines">>, then?: string) {
     if (!bot) return;
@@ -128,6 +156,21 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
       if (again) await speak(bot.id, again);
     } catch (e) { setBot(before); problem(where, said(e)); }
     setBusy("");
+  }
+
+  async function retell(i: number) {
+    if (!bot) return;
+    const id = bot.id, slot = `story-${i}`, off = () => setWaiting((w) => { const n = new Set(w); n.delete(slot); return n; });
+    setWaiting((w) => new Set(w).add(slot)); problem(slot, "");
+    try {
+      await saving.current;
+      const { line } = await send<{ line: Bot["lines"][number] }>("retell", { bot: id, scene: i });
+      change(id, (b) => ({ ...b, lines: b.lines.map((x, n) => (n === i ? line : x)) }));
+      live.current = live.current && live.current.id === id ? { ...live.current, lines: live.current.lines.map((x, n) => (n === i ? line : x)) } : live.current;
+      off();
+      await speak(id, `line-${i}`);
+    } catch (e) { problem(slot, said(e)); }
+    off();
   }
 
   async function rewrite(prompt: string, to: Track) {
@@ -154,14 +197,14 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
 
   const pick = (p: Bot) => {
     setBot(p); setProblems({}); setTook(null);
-    requestAnimationFrame(() => result.current?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    requestAnimationFrame(() => (result.current?.querySelector(".stage") ?? result.current)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   };
   const locked = ready || !open;
 
   return (
     <article className="page studio">
       <Kinetic as="h1">Cast a voice</Kinetic>
-      <p className="lead">{open ? "Say who you want to hear. They walk in talking like themselves, play five scenes, and strangers decide if they believed it." : "These four are ready to perform. Play their scenes, then decide if you believe them. New casting is closed right now."}</p>
+      <p className="lead">{open ? "Say who you want to hear. They walk in talking like themselves, tell you five stories and face five judges. Then strangers decide if they believed it." : "These four are ready to perform. Play their stories, then decide if you believe them. New casting is closed right now."}</p>
 
       {open && <form className="idea" onSubmit={(e) => { e.preventDefault(); unlock(); if (idea.trim()) void build(idea.trim(), track); }}>
         <label className="sr" htmlFor="idea">Who&apos;s walking in?</label>
@@ -180,14 +223,15 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
       {presets.length > 0 && <div className="shelf" role="group" aria-label="Already cast">
         {presets.map((p) => { const b = bhaav(p.style); return (
           <button key={p.id} aria-pressed={bot?.id === p.id} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties} onClick={() => pick(p)}>
-            <strong>{p.name}</strong><span>{p.idea}</span></button>); })}
+            {p.still && <img src={p.still} alt="" width={300} height={372} />}<strong>{p.name}</strong><span>{p.idea}</span></button>); })}
       </div>}
 
       <section ref={result} className="made" aria-live="off">
         {busy === "write" && <div className="green-room"><Rolling>Sarvam 105B is getting them into character</Rolling></div>}
         {bot && <>
-          <Stage key={`${bot.id}/${bot.track}`} bot={bot} eager={fresh === bot.id} onScene={(n) => { scene.current = n; }} waiting={waiting} problems={problems} {...(locked ? {} : { direct: {
+          <Stage key={`${bot.id}/${bot.track}`} bot={bot} eager={fresh === bot.id} judges={`/judges/${bot.id}`} painting={painting} onScene={(n) => { scene.current = n; if (!locked && bot.lines[n]) void paint(bot.id, bot.lines[n]!.delivery); }} waiting={waiting} problems={problems} {...(locked ? {} : { direct: {
             speak: (slot: string) => void speak(bot.id, slot),
+            retell: (i: number) => void retell(i),
             change: (i: number, line: { text?: string; delivery?: string }) => void save({ lines: bot.lines.map((y, j) => (j === i ? { ...y, ...line } : y)) }, `line-${i}`) } })}>
             <Kinetic as="h2">{bot.name}</Kinetic>
             <p className="lead">{bot.scene ?? bot.idea}</p>
@@ -204,7 +248,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
               <div className="row"><Link className="next" href={`/bot/${bot.id}/test`}>Judge it blind</Link><Link className="plain-button" href={`/bot/${bot.id}`}>Open their page</Link></div>
               <div className="row"><ShareRow path={`/bot/${bot.id}/test`} text={`${bot.name} is auditioning. Do you believe the voice?`} /></div>
             </> : <>
-              <p>Their scenes give the feeling away, so listeners first hear them say one neutral sentence three ways. Then they get a scene, and one question: did you believe it?</p>
+              <p>Their stories give the feeling away, so listeners first hear them say one neutral sentence three ways. Then they get a story, and one question: did you believe it?</p>
               <div className="row"><button className="next" disabled={!open || Boolean(busy)} onClick={publish}>{busy === "publish" ? "Opening the doors" : "Let strangers judge"}</button></div>
             </>}
             {problems.publish && <p role="alert">{problems.publish}</p>}
@@ -235,7 +279,7 @@ function Settings({ bot, locked, busy, problem, onSave, onRewrite }: {
         <label className="pick">Language<select value={track} onChange={(e) => setTrack(e.target.value as Track)}>{LANGUAGES.map((x) => <option key={x.id} value={x.id}>{x.name}{x.guest ? ", Hindi voice" : ""}</option>)}</select></label>
         <label className="pick">Voice<select value={bot.voice} disabled={Boolean(busy) || track !== bot.track} onChange={(e) => onSave({ voice: e.target.value })}>{l.voices.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select></label>
         <label className="pick">Usual feeling<select value={bot.style} disabled={Boolean(busy)} onChange={(e) => onSave({ style: e.target.value })}>{BHAAV.map((b) => <option key={b.id} value={b.id}>{b.en}</option>)}</select></label>
-        {changed && <button className="next" disabled={Boolean(busy)} onClick={() => onRewrite(prompt.trim(), track)}>{busy === "rewrite" ? "Rewriting" : "Write new scenes"}</button>}
+        {changed && <button className="next" disabled={Boolean(busy)} onClick={() => onRewrite(prompt.trim(), track)}>{busy === "rewrite" ? "Rewriting" : "Write new stories"}</button>}
         {busy === "rewrite" && <Rolling>Sarvam 105B is getting them back into character</Rolling>}
         {problem && <p className="notice" role="alert">{problem}</p>}
       </div>
