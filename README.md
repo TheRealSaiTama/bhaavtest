@@ -4,7 +4,7 @@
 
 Speech tests usually check whether the words came out right. They don't check whether a whisper sounds like a whisper, or whether anger sounds angry. BhaavTest asks human listeners instead, using clips from Sarvam's latest TTS model next to plain readings and real people.
 
-You can also bring your own bot. Say who you want to hear, and Sarvam casts them. They get a face that speaks, five stories in their own dialect, and an interrogation by five AI judges. Then real people decide if they believed it.
+You can also bring your own bot. Say who you want to hear, and Sarvam casts them. They get a face that speaks, five stories in their own dialect, and an interrogation by AI judges from fifteen towns across India. Then real people decide if they believed it.
 
 Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track.
 
@@ -24,7 +24,7 @@ Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track
 | Stress ladder with a 1 to 5 lever | Working |
 | Live auditions: cast a character, hear five stories, ask for a new one, compare models, publish it for blind judging | Working |
 | Portraits that lip-sync, blink and change expression with the voice | Working |
-| Judge lab: five AI judges question the character out loud, one by one | Working |
+| Judge lab: 15 AI judges in three benches, each asking and answering back out loud in their own language | Working |
 | 3D voices that move with the sound, and a 3D board of what people heard | Working |
 | Four ready-made voices that need no key and no database | Working |
 
@@ -58,19 +58,23 @@ If there's a Gemini key, an image model then paints the same character: one rest
 
 ### The judge lab
 
-`/judges/[voice]` puts the character in front of five judges, one after another. Sarvam 105B writes a situation out of that character's own life for each of them. The character answers out loud in their dialect, and the judge reacts with two marks.
+`/judges/[voice]` puts the character in front of a bench of five judges. Every judge is a person with a town, a temper, a face, a voice and a language of their own. They ask out loud, the character answers out loud in their dialect, and the judge reacts out loud and gives two marks. English subtitles run under all of it.
 
-| Judge | Looks at |
-| --- | --- |
-| Masterni Kusum | Dialect |
-| Ustad Dard | Emotional punch |
-| Havaldar Shinde | Realism |
-| DJ Taar | Delivery, from the measured pace, pitch and loudness |
-| Nani Googly | Staying in character when the question makes no sense |
+| Looks at | Ballia to Rajkot | Madurai to Guntur | Jaisalmer to Mysuru |
+| --- | --- | --- | --- |
+| Dialect | Masterni Kusum, Ballia (Bhojpuri) | Vathiyar Sollmani, Madurai (Tamil) | Kaki Kesar, Jaisalmer (Marwari) |
+| Emotional punch | Ustad Dard, Hyderabad (Dakhni) | Jatra Nibaran, Kolkata (Bengali) | Lavani Surekha, Kolhapur (Marathi) |
+| Realism | Havaldar Shinde, Pune (Marathi) | Tai Bimla, Rohtak (Haryanvi) | Lallan Bhaiya, Patna (Bhojpuri) |
+| Delivery, from the measurements | DJ Taar, Bengaluru (Kannada) | Dholi Balkar, Amritsar (Punjabi) | Cinema Srinu, Warangal (Telugu) |
+| Staying in character when it makes no sense | Nani Googly, Rajkot (Gujarati) | Ammamma Mirchi, Guntur (Telugu) | Ajji Bombat, Mysuru (Kannada) |
 
-The judges are a text model. They read the words, what Saaras wrote down and what we measured, and they can't hear. So their marks sit next to the human votes and never go into the score. What was measured also puts a ceiling on what they can give: lost words cap "believed" at 5, and a flat shout caps "feeling" at 6. A reaction that quotes a number nobody measured is thrown away. The rules are in `web/lib/judges.ts`.
+**Nobody gets the same questions.** Sarvam 105B invents five situations out of the character's own life for each bench, and it's told which ones the other benches have used. Each judge then breaks the news in their own way.
 
-The four ready-made voices play a saved run, with no calls to anyone.
+**A judge thinks in English and speaks at home.** 105B works out the line first, and a second call puts it into the judge's own tongue. Asked for both at once, the voice and the subtitle drifted apart. A line that leaves the situation it was given, or quotes a number nobody measured, is thrown away.
+
+The judges are a text model. They read the words, what Saaras wrote down and what we measured, and they can't hear. So their marks sit next to the human votes and never go into the score. What was measured also puts a ceiling on what they can give: lost words cap "believed" at 5, and a flat shout caps "feeling" at 6. The rules are in `web/lib/judges.ts` and the cast is in `web/lib/bench.ts`.
+
+The four ready-made voices have already faced all three benches. Those twelve shows are saved files, so they play with no calls to anyone. We rewrote their lines by hand, and the page says so. The marks are the ones 105B gave each answer. A voice you cast yourself gets a live run that nobody edits.
 
 ### Did the voice sell the character?
 
@@ -93,9 +97,11 @@ Every visitor's build costs real credits, so the server books the cost in the da
 | New voices for everyone | 40 a day (`STUDIO_DAILY_BUILDS`), 100 in total |
 | Characters spoken for one voice | 1,600 |
 | Characters spoken for everyone | 20,000 a day, 50,000 in total |
+| Characters the judges and the character speak in the lab, for one voice | 3,600, about three benches |
+| Kept each day for new voices, so judge runs can't use them | 5,000 characters |
 | Portrait frames painted | 11 for one voice, 150 a day for everyone (`PORTRAIT_DAILY`) |
 
-New stories and judge runs count towards the 1,600 characters. The last 170 are kept back for the blind test, so a voice can always be published.
+New stories count towards the 1,600 characters. The last 170 are kept back for the blind test, so a voice can always be published.
 
 The same words in the same voice are only ever paid for once. Ideas, edited lines and published bots are checked for sexual content, hate, scams and real people before anything is spoken or shown.
 
@@ -215,8 +221,8 @@ People are only stored as a random code. To remove someone, run `bench\human.py 
 
 | Product | What it does here |
 | --- | --- |
-| Sarvam's latest TTS model, v4 Flash and v3 | Speak every test line (`bench/run.py`) and every studio voice (`web/lib/sarvam.ts`) |
-| Sarvam 105B | Writes each character: who they are, their dialect, voice, hello, look, five stories and subtitles (`web/lib/studio.ts`). Plays all five judges, and answers them in character (`web/lib/judges.ts`) |
+| Sarvam's latest TTS model, v4 Flash and v3 | Speak every test line (`bench/run.py`) every studio voice and all fifteen judges (`web/lib/sarvam.ts`) |
+| Sarvam 105B | Writes each character: who they are, their dialect, voice, hello, look, five stories and subtitles (`web/lib/studio.ts`). Plays all fifteen judges and answers them in character (`web/lib/judges.ts`) |
 | Mayura | Translates the neutral line (`bench/translate.py`) and each bot's hello |
 | Saaras | Writes down every clip, so lost or changed words are caught (`bench/listen.py`, `web/lib/sarvam.ts`) |
 | Prism | Decides whether a different spelling is still the same word, and turns away unsafe ideas |

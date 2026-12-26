@@ -10,7 +10,8 @@ import { ShareRow } from "@/components/Share";
 import { Slam } from "@/components/Shutter";
 import { Stage } from "@/components/Stage";
 import { Verdict } from "@/components/Verdict";
-import { finished, JUDGES, ruling } from "@/lib/judges";
+import { BENCHES, SEATS } from "@/lib/bench";
+import { finished, ruling } from "@/lib/judges";
 import { VERIFIED } from "@/lib/results";
 import { appraise, ballots, type Tally } from "@/lib/score";
 import { borrowed, current, language, TEN } from "@/lib/studio";
@@ -29,7 +30,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Page(props: Props) {
   const f = await load(props);
   if (!f) notFound();
-  const { bot, panel } = f, r = finished(panel) ? ruling(panel.turns) : null;
+  const { bot, panels } = f, faced = panels.flatMap((p, b) => (finished(p) ? [{ b, p, ...ruling(p.turns) }] : [])), yes = faced.reduce((s, x) => s + x.yes, 0), of = faced.length * SEATS, best = faced.toSorted((x, y) => y.total - x.total)[0];
   const l = language(bot.track)!;
   const votes: Record<string, Tally> = Object.fromEntries(await Promise.all(ballots(bot).map(async (key) => [key, await store?.tally(key).catch(() => null) ?? {}] as const)));
   const a = appraise(bot, votes), judge = `/bot/${bot.id}/test`;
@@ -47,10 +48,10 @@ export default async function Page(props: Props) {
 
       <Verdict name={bot.name} a={a} />
 
-      {r && <section className="panel-note">
-        <div className="bench-faces">{JUDGES.map((j) => <Face key={j.id} look={j.look} portrait={j.portrait} label={j.name} rings={false} feeling="plain" />)}</div>
-        <div><Kinetic>{`The AI panel says: ${r.word.toLowerCase()}`}</Kinetic>
-          <p>{r.yes} of 5 judges said yes, {r.total} out of 100. {panel!.closing}</p>
+      {best && <section className="panel-note">
+        <div className="bench-faces">{faced.flatMap((x) => BENCHES[x.b]!.judges).map((j) => <Face key={j.id} look={j.look} portrait={j.portrait} label={j.name} rings={false} feeling="plain" />)}</div>
+        <div><Kinetic>{`${yes} of ${of} AI judges said yes`}</Kinetic>
+          <p>They come from across India and each one asks in their own language. {BENCHES[best.b]!.judges[0]!.name} from {BENCHES[best.b]!.judges[0]!.town} said: &ldquo;{best.p.closingEn}&rdquo;</p>
           <p className="note">The judges are Sarvam 105B. They read words and measurements and can&apos;t hear, so this stays out of the human score above.</p>
           <div className="row"><Slam href={`/judges/${bot.id}`}>Watch them get questioned</Slam></div></div>
       </section>}

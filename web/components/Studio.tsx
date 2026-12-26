@@ -204,7 +204,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   return (
     <article className="page studio">
       <Kinetic as="h1">Cast a voice</Kinetic>
-      <p className="lead">{open ? "Say who you want to hear. They walk in talking like themselves, tell you five stories and face five judges. Then strangers decide if they believed it." : "These four are ready to perform. Play their stories, then decide if you believe them. New casting is closed right now."}</p>
+      <p className="lead">{open ? "Say who you want to hear. They walk in talking like themselves, tell you five stories, and face judges from fifteen towns across India. Then strangers decide if they believed it." : "These four are ready to perform. Play their stories, then decide if you believe them. New casting is closed right now."}</p>
 
       {open && <form className="idea" onSubmit={(e) => { e.preventDefault(); unlock(); if (idea.trim()) void build(idea.trim(), track); }}>
         <label className="sr" htmlFor="idea">Who&apos;s walking in?</label>

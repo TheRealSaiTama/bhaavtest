@@ -1,354 +1,150 @@
 {
  "billa-coach": {
-  "panel": {
+  "panel-0": {
    "key": "panel",
    "run": 1,
-   "questions": [
-    "Your best squat rack is completely ruined by Sharma ji's careless tractor tyres. Roast Sharma ji now.",
-    "Your torn Delhi gym towel still smells like your lost puppy Rocky. Tell the newcomer now.",
-    "That glowing blue ghost is silently floating right behind your sweaty water bottle. Warn your trainee now.",
-    "You just saw the gym owner's secret cash box under your dead cactus. Whisper to the cleaner now.",
-    "Your rubber resistance band just did a perfect yoga pose by itself. Laugh at Raju now."
+   "moments": [
+    "Somebody left your best iron dumbbell out in the Delhi rain all night, and now it's orange with rust. Shout at the gym cleaner.",
+    "The Metro swallowed your old gym whistle at Rajiv Chowk, the one you've blown all your life. Say goodbye to the whistle.",
+    "The gym is locked, the lights are off, and somebody invisible is doing perfect squats on your rack. Shout at whoever is there.",
+    "You just found your strictest trainee's secret laddoo box, and he's standing two steps away. Whisper to the watchman.",
+    "The treadmill has learnt to do perfect squats, and all it took you was one banana. Praise the treadmill."
    ],
-   "closing": "Billa Coach, your yoga-band bowing to Raju was brilliant, but warning a trainee about a ghost drinking ghee certainly fell flat, dear."
+   "closing": "संतरा वाला लाइन चौचक रहे! बाकिर अंधेरा में घुटना देखे के बात घरे से सुधार के लइहऽ।",
+   "closingEn": "That orange line was first class! But the bit about seeing knees in the dark, take that home and correct it.",
+   "closeTake": {
+    "key": "p495f0bc6f78b63ec662d411",
+    "text": "संतरा वाला लाइन चौचक रहे! बाकिर अंधेरा में घुटना देखे के बात घरे से सुधार के लइहऽ।",
+    "lang": "hi-IN",
+    "voice": "ritu_hi_customer_warm",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 5.92,
+    "ms": 3388,
+    "lufs": -18,
+    "check": null
+   }
   },
-  "judge-0": {
-   "key": "p9d93e6cb33c0c8f13dbf613",
-   "text": "अरे शर्मा जी, थारे ट्रैक्टर के टायर देख कै मेरा लट्ठ कसूता घी खा ग्या सै! उरै मेरी खाट भी टूट गयी।",
+  "judge-0-0": {
+   "key": "p0e21f98ed9d063226be1c4a",
+   "text": "अरे उड़ै झाड़ू आले! म्हारा 25 किलो का लोहा बारिश में सड़ ग्या! इब यो डंबल सै के संतरा?",
    "lang": "hi-IN",
    "voice": "shubh_hi_stories_dramatic",
    "model": "latest",
    "delivery": "angry",
-   "seconds": 7.52,
-   "ms": 1473,
+   "seconds": 7.2,
+   "ms": 2498,
    "lufs": -18,
    "check": {
-    "heard": "अरे शर्मा जी, थारे ट्रैक्टर के टायर देख के मेरा लठ कसूता घी खा गया सै। उरे मेरी खाट भी टूट गई।",
+    "heard": "अरे उड़े झाड़ू वाले। मारा पच्चीस किलो का लोहा बारिश में सड़ गया। इब यो डंबल सह के संतरा।",
     "missed": [
-     10,
-     21
+     3,
+     16
     ],
     "words": "unsure",
     "by": "Prism"
    },
    "turn": {
     "run": 1,
-    "question": "Your best squat rack is completely ruined by Sharma ji's careless tractor tyres. Roast Sharma ji now.",
-    "reply": "अरे शर्मा जी, थारे ट्रैक्टर के टायर देख कै मेरा लट्ठ कसूता घी खा ग्या सै! उरै मेरी खाट भी टूट गयी।",
-    "en": "Hey Sharma ji, looking at your tractor tires my thick wooden bar has eaten so much grease! Even my cot broke right here.",
-    "reaction": "Thare tractor tires alone justify this gym tragedy, Sharma ji.",
-    "feeling": 8,
-    "belief": 8
-   }
-  },
-  "judge-1": {
-   "key": "p964649b507fa5c5b50d28e1",
-   "text": "अरे रै, म्हारी यो लट्ठ जैसी गंदी तौलिया तन्ने रगड़ के देख ली! यो Rocky की सूंघण तै बद्दबू मार रह्या सै।",
-   "lang": "hi-IN",
-   "voice": "shubh_hi_stories_dramatic",
-   "model": "latest",
-   "delivery": "sad",
-   "seconds": 7.68,
-   "ms": 1533,
-   "lufs": -18,
-   "check": {
-    "heard": "अरे रे म्हारी यो लठ जैसी गंदी तौलिया तन्ने रगड़ के देख ली। यो रॉकी की सूंघण तै बद्दू मार रहया सै।",
-    "missed": [
-     4
-    ],
-    "words": "unsure",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "Your torn Delhi gym towel still smells like your lost puppy Rocky. Tell the newcomer now.",
-    "reply": "अरे रै, म्हारी यो लट्ठ जैसी गंदी तौलिया तन्ने रगड़ के देख ली! यो Rocky की सूंघण तै बद्दबू मार रह्या सै।",
-    "en": "Hey, you try rubbing this thick, gym-towel! It reeks of my lost puppy Rocky's stench.",
-    "reaction": "This bitter rag reeks of true Delhi grief, my child, and it finally cracked my chest open.",
-    "feeling": 8,
-    "belief": 7
-   }
-  },
-  "judge-2": {
-   "key": "p731466e660290f20971bc71",
-   "text": "अरे रै! यो चमकता भूत म्हारे पसीने आले पानी के बोतल के पीछे उड़ै सै! जल्दी पाछे हट जा वरना यो म्हारा घी पी जासै!",
-   "lang": "hi-IN",
-   "voice": "shubh_hi_stories_dramatic",
-   "model": "latest",
-   "delivery": "fear",
-   "seconds": 8.4,
-   "ms": 3924,
-   "lufs": -18,
-   "check": {
-    "heard": "अरे रे, यो चमकता भूत म्हारे पसीने आले पानी के बोतल के पीछे उड़े से। जल्दी पाछे हट जा वरना यो म्हारा घी पी जासे।",
-    "missed": [],
-    "words": "right",
-    "by": "Saaras"
-   },
-   "turn": {
-    "run": 1,
-    "question": "That glowing blue ghost is silently floating right behind your sweaty water bottle. Warn your trainee now.",
-    "reply": "अरे रै! यो चमकता भूत म्हारे पसीने आले पानी के बोतल के पीछे उड़ै सै! जल्दी पाछे हट जा वरना यो म्हारा घी पी जासै!",
-    "en": "Hey! This glowing ghost is floating right behind our sweaty water bottle! Move back fast or it'll drink our ghee!",
-    "reaction": "Yeh ghost wali kahani toh bilkul bakwas hai, haryana ke coach aise nahi bolte.",
-    "feeling": 2,
-    "belief": 2
-   }
-  },
-  "judge-3": {
-   "key": "p4e9de9e92a3366419621dcd",
-   "text": "अरे रै सफाई वाले, यो म्हारे सूखे कैक्टस के नीचे थारा घी का डिब्बा क्यूँ सै! अरै उड़ै देख, कैश बॉक्स खुल्या सै!",
-   "lang": "hi-IN",
-   "voice": "shubh_hi_stories_dramatic",
-   "model": "latest",
-   "delivery": "whisper",
-   "seconds": 12.64,
-   "ms": 2114,
-   "lufs": -18.6,
-   "check": {
-    "heard": "अरे रे सफाई वाले यो म्हारे सूखे कैक्टस के नीचे थारा घी का डिब्बा क्यों सै अरे उड़ै देख कैश बॉक्स खुल्या सै",
-    "missed": [],
-    "words": "right",
-    "by": "Saaras"
-   },
-   "turn": {
-    "run": 1,
-    "question": "You just saw the gym owner's secret cash box under your dead cactus. Whisper to the cleaner now.",
-    "reply": "अरे रै सफाई वाले, यो म्हारे सूखे कैक्टस के नीचे थारा घी का डिब्बा क्यूँ सै! अरै उड़ै देख, कैश बॉक्स खुल्या सै!",
-    "en": "Hey, cleaner, why is your ghee box under our dried cactus! Look over there, the cash box is open!",
-    "reaction": "1.8 words a second with 16 dB of panic, dear, that sounded like a meter reading falling down stairs.",
+    "ask": "ए मरदवा, तोहार सबसे बढ़िया लोहा वाला डंबल रात भर दिल्ली के बरसात में छूट गइल! जंग से नारंगी हो गइल बा। सफाई वाला के डाँटऽ!",
+    "askEn": "Hey! Your best iron dumbbell sat out in the Delhi rain all night! It's orange with rust. Go scold the cleaner!",
+    "askTake": {
+     "key": "pc3eaf9e3137f33651b376c3",
+     "text": "ए मरदवा, तोहार सबसे बढ़िया लोहा वाला डंबल रात भर दिल्ली के बरसात में छूट गइल! जंग से नारंगी हो गइल बा। सफाई वाला के डाँटऽ!",
+     "lang": "hi-IN",
+     "voice": "ritu_hi_customer_warm",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 9.6,
+     "ms": 7726,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अरे उड़ै झाड़ू आले! म्हारा 25 किलो का लोहा बारिश में सड़ ग्या! इब यो डंबल सै के संतरा?",
+    "en": "Oi, broom man! My 25 kilos of iron rotted in the rain! Is this a dumbbell now, or an orange?",
+    "reaction": "“संतरा” पर गोल्ड स्टार बाबू! बाकिर “लोहा” त केहू बोल दी, ओह पर लाल घेरा।",
+    "reactionEn": "Gold star for “orange”, babu! But anybody can say “iron”, so that gets a red circle.",
     "feeling": 5,
-    "belief": 3
+    "belief": 8,
+    "reactTake": {
+     "key": "p6e77b92c52079672bf2be1b",
+     "text": "“संतरा” पर गोल्ड स्टार बाबू! बाकिर “लोहा” त केहू बोल दी, ओह पर लाल घेरा।",
+     "lang": "hi-IN",
+     "voice": "ritu_hi_customer_warm",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 5.68,
+     "ms": 2986,
+     "lufs": -18,
+     "check": null
+    }
    }
   },
-  "judge-4": {
-   "key": "p3ed43ca811508be8be5ab8e",
-   "text": "रै राजू, तेरी बैंड ने खुद प्रणामा ला दिया, इब फटाफट इस घी की बाल्टी उठा ले!",
+  "judge-0-1": {
+   "key": "p6167239741d87cbb21bb703",
+   "text": "अलविदा रै सीटी। तेरे बिना इब मन्ने मुँह तै सीटी बजाणी पड़ैगी। अर वा भी काँपै सै।",
    "lang": "hi-IN",
    "voice": "shubh_hi_stories_dramatic",
    "model": "latest",
-   "delivery": "happy",
-   "seconds": 5.2,
-   "ms": 1519,
+   "delivery": "sad",
+   "seconds": 6.64,
+   "ms": 2428,
    "lufs": -18,
    "check": {
-    "heard": "रैराजू तेरी बैंड ने खुद प्रणामा ला दिया इब फटाफट इस घी की बाल्टी उठा ले",
+    "heard": "अलविदा रे सीटी। तेरे बिना इब मन्ने मुंह तै सीटी बजाणी पड़ेगी। अर वा भी कांपै सै।",
     "missed": [],
     "words": "right",
     "by": "Saaras"
    },
    "turn": {
     "run": 1,
-    "question": "Your rubber resistance band just did a perfect yoga pose by itself. Laugh at Raju now.",
-    "reply": "रै राजू, तेरी बैंड ने खुद प्रणामा ला दिया, इब फटाफट इस घी की बाल्टी उठा ले!",
-    "en": "Hey Raju, your band bowed on its own, now quickly lift this bucket of ghee!",
-    "reaction": "I will marry your ghee bucket if you make Raju carry it upstairs today.",
+    "ask": "अरे मियाँ, राजीव चौक पे मेट्रो तेरी पुरानी सीटी निगल गई, जो तू सारी उमर बजाया। अब उसको अलविदा बोल दे।",
+    "askEn": "Miyan, the Metro swallowed your old whistle at Rajiv Chowk, the one you blew all your life. Say goodbye to it.",
+    "askTake": {
+     "key": "p3c1644545b82c67d513ebf9",
+     "text": "अरे मियाँ, राजीव चौक पे मेट्रो तेरी पुरानी सीटी निगल गई, जो तू सारी उमर बजाया। अब उसको अलविदा बोल दे।",
+     "lang": "hi-IN",
+     "voice": "mukul_hi_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 8.64,
+     "ms": 3014,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अलविदा रै सीटी। तेरे बिना इब मन्ने मुँह तै सीटी बजाणी पड़ैगी। अर वा भी काँपै सै।",
+    "en": "Goodbye, whistle. Without you I'll have to whistle with my own mouth. And even that shakes.",
+    "reaction": "हाय मियाँ, सीटी चली गई और तू होंटाँ से बजाता फिरेगा! कोई मेरी शाल पकड़ो!",
+    "reactionEn": "Hai, miyan, the whistle's gone and you'll go about blowing with your lips! Somebody hold my shawl!",
     "feeling": 9,
-    "belief": 8
-   }
-  }
- },
- "kavin-mani": {
-  "panel": {
-   "key": "panel",
-   "run": 1,
-   "questions": [
-    "Your neighbour Rajan threw your prize jasmine garland into the Vaigai, sir. Talk to the angry caller now.",
-    "Your late mother's silver tumbler is stuck inside the ATM at KK Nagar, sir. Speak to the manager immediately.",
-    "Your locker door is opening by itself while you stand at your desk, sir. Address the front desk clerk now.",
-    "You see a live cobra coiled behind the counter near the cash drawer, sir. Look at the security guard standing there.",
-    "Your dosa batter has fermented into a perfect sourdough loaf, sir. Tell the caller about the good news."
-   ],
-   "closing": "Kavin Mani, your description of that sambar rice loaf truly delighted us, yet that spinning head comment fell somewhat flat, darling."
-  },
-  "judge-0": {
-   "key": "p42b0dd02d6c59272b4c0f4e",
-   "text": "அப்பி ராஜன் என் காதை பிடிச்சு முறுக்கி வாணலில போட்டுருக்கான் அங்கிட்டு!",
-   "lang": "ta-IN",
-   "voice": "vijay_ta_narration",
-   "model": "latest",
-   "delivery": "angry",
-   "seconds": 5.04,
-   "ms": 1129,
-   "lufs": -18,
-   "check": {
-    "heard": "அப்பி ராஜன் என் காதை பிடிச்சு முறுக்கி வானலியில் போட்டிருக்கான் அங்கிட்டு",
-    "missed": [
-     6
-    ],
-    "words": "unsure",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "Your neighbour Rajan threw your prize jasmine garland into the Vaigai, sir. Talk to the angry caller now.",
-    "reply": "அப்பி ராஜன் என் காதை பிடிச்சு முறுக்கி வாணலில போட்டுருக்கான் அங்கிட்டு!",
-    "en": "Man, that Rajan grabbed my ear and threw it into the fire over there!",
-    "reaction": "That ear-twisting detail is pure Madurai bank agent gold star, though threw is lazy.",
-    "feeling": 8,
-    "belief": 8
+    "belief": 8,
+    "reactTake": {
+     "key": "p6c8a083df4bcd8530539023",
+     "text": "हाय मियाँ, सीटी चली गई और तू होंटाँ से बजाता फिरेगा! कोई मेरी शाल पकड़ो!",
+     "lang": "hi-IN",
+     "voice": "mukul_hi_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 6.96,
+     "ms": 3213,
+     "lufs": -18,
+     "check": null
+    }
    }
   },
-  "judge-1": {
-   "key": "pd59db9cdb518ca3160d5e7b",
-   "text": "அப்பு! அங்கிட்டு KK Nagar ATM-ல என்னோட அம்மாகாரியோட வெள்ளிக் கும்பிள அப்படியே உள்ளேயே வெச்சிருக்காங்க பாரு! என் மண்டை வெடிச்சிருமா என்னய்யா!",
-   "lang": "ta-IN",
-   "voice": "vijay_ta_narration",
-   "model": "latest",
-   "delivery": "sad",
-   "seconds": 9.52,
-   "ms": 1948,
-   "lufs": -18,
-   "check": {
-    "heard": "அப்பு அங்கிட்டு கேகே நகர் ஏடிஎம்ல என்னோட அம்மா கரியோட வெள்ளி கும்பலை அப்படியே உள்ளேயே வச்சிருக்காங்க பாரு என் மண்டை வெடிச்சிருமா என்னய்யா",
-    "missed": [
-     6
-    ],
-    "words": "unsure",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "Your late mother's silver tumbler is stuck inside the ATM at KK Nagar, sir. Speak to the manager immediately.",
-    "reply": "அப்பு! அங்கிட்டு KK Nagar ATM-ல என்னோட அம்மாகாரியோட வெள்ளிக் கும்பிள அப்படியே உள்ளேயே வெச்சிருக்காங்க பாரு! என் மண்டை வெடிச்சிருமா என்னய்யா!",
-    "en": "Oh son! Look, they've left my late mother's silver tumbler stuck right inside that KK Nagar ATM! My head is going to explode, man!",
-    "reaction": "That silver tumbler of yours pierces my own chest, child, truly.",
-    "feeling": 9,
-    "belief": 7
-   }
-  },
-  "judge-2": {
-   "key": "p6e72fd51092dd8e77cea0e1",
-   "text": "அண்ணே, இங்கிட்டு இருக்குற என்னோட மண்டை சுத்துது! இந்த locker கதவு தானா திறக்குது பாரு! நில்லுங்க!",
-   "lang": "ta-IN",
-   "voice": "vijay_ta_narration",
+  "judge-0-2": {
+   "key": "p17da547108dd8e890e8e36f",
+   "text": "अरे उड़ै कौन सै? ताला बंद, बत्ती बंद, फेर यो रॉड क्यूकर हालै सै! अर घुटने भी सीधे सैं!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
    "model": "latest",
    "delivery": "fear",
-   "seconds": 6.72,
-   "ms": 1422,
+   "seconds": 6.24,
+   "ms": 2392,
    "lufs": -18,
    "check": {
-    "heard": "அண்ணே இங்கிட்டு இருக்கிற என்னோட மண்டை சுத்துது இந்த லாக்கர் கதவு தானா திறக்குது பாரு நில்லுங்க",
-    "missed": [],
-    "words": "right",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "Your locker door is opening by itself while you stand at your desk, sir. Address the front desk clerk now.",
-    "reply": "அண்ணே, இங்கிட்டு இருக்குற என்னோட மண்டை சுத்துது! இந்த locker கதவு தானா திறக்குது பாரு! நில்லுங்க!",
-    "en": "Brother, my head is spinning right here! Look, this locker door is opening by itself! Stop!",
-    "reaction": "Your head spins, but Madras banks do not use the word ingittu for inside.",
-    "feeling": 3,
-    "belief": 2
-   }
-  },
-  "judge-3": {
-   "key": "p861509f61ebaad9da1f7c0d",
-   "text": "அண்ணே, அங்கிட்டு நின்னுட்டு இருக்கானே அந்தப் பாம்பு, எங்கடா காசு டிராயர் இருக்குமோன்னு பாக்குது! சலம்பல் பண்றது என்னுங்க!",
-   "lang": "ta-IN",
-   "voice": "vijay_ta_narration",
-   "model": "latest",
-   "delivery": "whisper",
-   "seconds": 12.72,
-   "ms": 2055,
-   "lufs": -18,
-   "check": {
-    "heard": "அண்ணே அங்கிட்டு நின்னுட்டு இருக்கானே அந்தப் பாம்பு எங்கடா காசு ட்ராயர் இருக்குமோன்னு பாக்குது சலம்பல் பண்றது என்னுங்க",
-    "missed": [],
-    "words": "right",
-    "by": "Saaras"
-   },
-   "turn": {
-    "run": 1,
-    "question": "You see a live cobra coiled behind the counter near the cash drawer, sir. Look at the security guard standing there.",
-    "reply": "அண்ணே, அங்கிட்டு நின்னுட்டு இருக்கானே அந்தப் பாம்பு, எங்கடா காசு டிராயர் இருக்குமோன்னு பாக்குது! சலம்பல் பண்றது என்னுங்க!",
-    "en": "Sir, that snake standing over there is looking right at the cash drawer! It's creating a mess!",
-    "reaction": "That 1.1 wps pace suggests dead air, sir, not a calm bank agent.",
-    "feeling": 3,
-    "belief": 7
-   }
-  },
-  "judge-4": {
-   "key": "pffd2cde173ed6a7a3bb3cc9",
-   "text": "அப்பு! என் தோசை மா புளிச்சு ஒரு பெரிய சாம்பார் சாதம் மாதிரி லோஃப் ஆயிடுச்சுய்யா! இங்கிட்டு வாசனையா இருக்கு!",
-   "lang": "ta-IN",
-   "voice": "vijay_ta_narration",
-   "model": "latest",
-   "delivery": "happy",
-   "seconds": 8.72,
-   "ms": 1813,
-   "lufs": -18,
-   "check": {
-    "heard": "அப்பு என் தோசை மா புளிச்சு ஒரு பெரிய சாம்பார் சாதம் மாதிரி லோஃப் ஆயிடுச்சியா இங்கிட்டு வாசனையா இருக்கு",
-    "missed": [],
-    "words": "right",
-    "by": "Saaras"
-   },
-   "turn": {
-    "run": 1,
-    "question": "Your dosa batter has fermented into a perfect sourdough loaf, sir. Tell the caller about the good news.",
-    "reply": "அப்பு! என் தோசை மா புளிச்சு ஒரு பெரிய சாம்பார் சாதம் மாதிரி லோஃப் ஆயிடுச்சுய்யா! இங்கிட்டு வாசனையா இருக்கு!",
-    "en": "Oh my god! My dosa batter has fermented and turned into a huge sambar rice loaf! It smells amazing right here!",
-    "reaction": "I will trade my gold teeth for that sambar loaf immediately, akka.",
-    "feeling": 9,
-    "belief": 10
-   }
-  }
- },
- "raghunath-kaka": {
-  "panel": {
-   "key": "panel",
-   "run": 1,
-   "questions": [
-    "Your prized brass umpire bell has just been tossed into the sugarcane press by Baburao. Shout straight at the front row.",
-    "Your old All India Radio microphone has just been swapped for your grandson's plastic toy. Cough toward the second row.",
-    "A glowing red buffalo with three eyes has just kicked your commentary chair from behind. Scream at the aisle seat.",
-    "You have just spotted a ghost writing notes on your scorebook two steps away from you. Mumble toward the balcony guest.",
-    "Your rubber chicken has just laid a perfect yorker on the matka. Roar at the back wall."
-   ],
-   "closing": "Raghunath Kaka, your promise to roast that bell in the sugarcane press delighted us, yet your olfactory claim about the ghost's burnt peanuts made us chuckle."
-  },
-  "judge-0": {
-   "key": "p9eeff988a9e68da382bbea5",
-   "text": "अरे बाबुराव, माझा तांबडा रस्सा बेल कुठं नेलास? त्या उसाच्या प्रेसमधी भाजून त्याची राख करतुय मी!",
-   "lang": "mr-IN",
-   "voice": "mukul_mr_stories",
-   "model": "latest",
-   "delivery": "angry",
-   "seconds": 7.12,
-   "ms": 1731,
-   "lufs": -18,
-   "check": {
-    "heard": "अरे बाबुराव माझा तांबडा रस्सा बेल कुठं नेलास त्या उसाच्या प्रेसमध्ये भाजून त्याची राख करतोय मी",
-    "missed": [],
-    "words": "right",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "Your prized brass umpire bell has just been tossed into the sugarcane press by Baburao. Shout straight at the front row.",
-    "reply": "अरे बाबुराव, माझा तांबडा रस्सा बेल कुठं नेलास? त्या उसाच्या प्रेसमधी भाजून त्याची राख करतुय मी!",
-    "en": "Hey Baburao, where did you take my red-hot bell? I'll roast it in that sugarcane press till it turns to ash!",
-    "reaction": "Sit down. I'm still correcting it in my head.",
-    "feeling": 9,
-    "belief": 9
-   }
-  },
-  "judge-1": {
-   "key": "p84346ac518a9ef3070304d3",
-   "text": "अरे पैलवान, हे प्लास्टिकचं खेळतंय मायक्रोफोन हिकडं माझ्या तोंडावर मारलंय, माझ्या कानाला वारा पण न्हाई लागतोय!",
-   "lang": "mr-IN",
-   "voice": "mukul_mr_stories",
-   "model": "latest",
-   "delivery": "sad",
-   "seconds": 8.96,
-   "ms": 1875,
-   "lufs": -18,
-   "check": {
-    "heard": "अरे पैलवान हे प्लास्टिकचं खेळतंय मायक्रोफोन इकडं माझ्या तोंडावर मारलंय माझ्या कानाला वारा पण नाही लागतोय",
+    "heard": "अरे, उड़े कौन से? ताला बंद, बत्ती बंद, फेर यो रॉड क्यूकर हाले से? और घुटने भी सीधे से।",
     "missed": [
-     6,
      14
     ],
     "words": "unsure",
@@ -356,26 +152,1440 @@
    },
    "turn": {
     "run": 1,
-    "question": "Your old All India Radio microphone has just been swapped for your grandson's plastic toy. Cough toward the second row.",
-    "reply": "अरे पैलवान, हे प्लास्टिकचं खेळतंय मायक्रोफोन हिकडं माझ्या तोंडावर मारलंय, माझ्या कानाला वारा पण न्हाई लागतोय!",
-    "en": "Oh wrestler, this plastic toy microphone has been shoved right in front of my face here, I can't even feel the breeze on my ear!",
-    "reaction": "My shawl tightens—this Kolhapur grief could only tear from your cracked throat, dard!",
-    "feeling": 8,
-    "belief": 8
+    "ask": "बरं का, जिमला कुलूप आहे, लाईट बंद आहेत, आणि कुणीतरी अदृश्य माणूस तुमच्या रॅकवर परफेक्ट स्क्वॉट मारतोय. विचारा त्याला, कोण आहे!",
+    "askEn": "Look here. The gym is locked, the lights are off, and somebody invisible is doing perfect squats on your rack. Ask him who he is!",
+    "askTake": {
+     "key": "p1362ef055cc26ff959c1b9d",
+     "text": "बरं का, जिमला कुलूप आहे, लाईट बंद आहेत, आणि कुणीतरी अदृश्य माणूस तुमच्या रॅकवर परफेक्ट स्क्वॉट मारतोय. विचारा त्याला, कोण आहे!",
+     "lang": "mr-IN",
+     "voice": "nilesh_mr_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 12.24,
+     "ms": 3952,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अरे उड़ै कौन सै? ताला बंद, बत्ती बंद, फेर यो रॉड क्यूकर हालै सै! अर घुटने भी सीधे सैं!",
+    "en": "Who's over there? Door locked, lights off, so how is that bar moving! And his knees are straight too!",
+    "reaction": "गुडघे सरळ दिसले म्हणता, आणि बत्ती बंद? अंधारात दिसलं कसं, बरं का?",
+    "reactionEn": "You saw straight knees, you say, with the lights off? And how did you see that in the dark?",
+    "feeling": 7,
+    "belief": 3,
+    "reactTake": {
+     "key": "p45ce62dfb78fa8700841c16",
+     "text": "गुडघे सरळ दिसले म्हणता, आणि बत्ती बंद? अंधारात दिसलं कसं, बरं का?",
+     "lang": "mr-IN",
+     "voice": "nilesh_mr_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 4.32,
+     "ms": 1287,
+     "lufs": -18,
+     "check": null
+    }
    }
   },
-  "judge-2": {
-   "key": "p65acf278af8eaf85ed23fb1",
-   "text": "आबा, हिकडं बघ, तो लाल तांबडा रस्सा माझ्या खुर्चीला लाथ मारतुय, वास सुंगून बघ गड्या!",
-   "lang": "mr-IN",
-   "voice": "mukul_mr_stories",
+  "judge-0-3": {
+   "key": "p4848e35102a98d062ab2769",
+   "text": "अरै ताऊ, धीरे बोल! उस छोरे का लड्डू आला डिब्बा उरै सै। दो तू दबा ले, दो मैं।",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
    "model": "latest",
-   "delivery": "fear",
-   "seconds": 6.96,
-   "ms": 2131,
+   "delivery": "whisper",
+   "seconds": 11.76,
+   "ms": 3900,
+   "lufs": -18.2,
+   "check": {
+    "heard": "अरे ताऊ धीरे बोल उस छोरे का लड्डू आला डिब्बा उरै सै दो तू दबा ले दो मैं",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ಗುರು, ನಿನ್ನ strict trainee ಮುಚ್ಚಿಟ್ಟಿರೋ ಲಡ್ಡು ಡಬ್ಬಿ ಸಿಕ್ತು, ಅವ್ನು ಎರಡೇ ಹೆಜ್ಜೆ ದೂರ ನಿಂತವ್ನೆ. ಮೆಲ್ಲಗೆ watchman ಗೆ ಹೇಳು.",
+    "askEn": "Guru, you've found your strict trainee's hidden laddoo box, and he's standing just two steps away. Tell the watchman, softly.",
+    "askTake": {
+     "key": "pdbbeafb6d24a61e9a9fecb6",
+     "text": "ಗುರು, ನಿನ್ನ strict trainee ಮುಚ್ಚಿಟ್ಟಿರೋ ಲಡ್ಡು ಡಬ್ಬಿ ಸಿಕ್ತು, ಅವ್ನು ಎರಡೇ ಹೆಜ್ಜೆ ದೂರ ನಿಂತವ್ನೆ. ಮೆಲ್ಲಗೆ watchman ಗೆ ಹೇಳು.",
+     "lang": "kn-IN",
+     "voice": "chetan_kn_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 9.52,
+     "ms": 3566,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अरै ताऊ, धीरे बोल! उस छोरे का लड्डू आला डिब्बा उरै सै। दो तू दबा ले, दो मैं।",
+    "en": "Tau, keep your voice down! That boy's laddoo box is right here. You pocket two, I'll pocket two.",
+    "reaction": "1.5 words a second ಗುರು. ಇದು whisper ಅಲ್ಲ, ಲಡ್ಡು ಬಾಯಲ್ಲಿಟ್ಕೊಂಡು ಮಾತಾಡಿದಂಗೈತೆ.",
+    "reactionEn": "1.5 words a second, guru. That's not a whisper, that's talking with a laddoo in your mouth.",
+    "feeling": 7,
+    "belief": 5,
+    "reactTake": {
+     "key": "p772d85b44f86f05cdb93fc3",
+     "text": "1.5 words a second ಗುರು. ಇದು whisper ಅಲ್ಲ, ಲಡ್ಡು ಬಾಯಲ್ಲಿಟ್ಕೊಂಡು ಮಾತಾಡಿದಂಗೈತೆ.",
+     "lang": "kn-IN",
+     "voice": "chetan_kn_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 6.72,
+     "ms": 3687,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-4": {
+   "key": "p1233e4bf6684351f4d49d44",
+   "text": "शाबाश रै मशीन! एक केले में यो squat! म्हारे छोरे तो दर्जन खा कै भी ना बैठते!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 6.72,
+   "ms": 1852,
    "lufs": -18,
    "check": {
-    "heard": "आबा इकडं बघ तो लाल तांबडा रस्सा माझ्या खुर्चीला लाथ मारतोय वास सुंगून बघ गड्या",
+    "heard": "शाबाश रे मशीन। एक केले में यो स्क्वाट। मारे छोरे तो दर्जन खा के भी ना बैठते।",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "એલા બાપલા, તેં એક કેળું ખવડાવ્યું ને આ ટ્રેડમિલ પરફેક્ટ સ્ક્વોટ શીખી ગઈ! હાલ, હવે એના વખાણ કર.",
+    "askEn": "Arre bapla, you fed it one banana and this treadmill learnt perfect squats! Come on, praise it.",
+    "askTake": {
+     "key": "pa3805d84a36badd1bdd2260",
+     "text": "એલા બાપલા, તેં એક કેળું ખવડાવ્યું ને આ ટ્રેડમિલ પરફેક્ટ સ્ક્વોટ શીખી ગઈ! હાલ, હવે એના વખાણ કર.",
+     "lang": "gu-IN",
+     "voice": "pooja_gu_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.28,
+     "ms": 3386,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "शाबाश रै मशीन! एक केले में यो squat! म्हारे छोरे तो दर्जन खा कै भी ना बैठते!",
+    "en": "Well done, machine! A squat like that for one banana! My boys eat a dozen and still can't get down!",
+    "reaction": "એલા બાપલા, કાલે તારા છોકરાંવ હાટુ બાર કેળાં મોકલું સું, ને ટ્રેડમિલ હારે મારા પૌત્રનું સગપણ પાકું!",
+    "reactionEn": "Arre bapla, I'm sending twelve bananas for your boys tomorrow, and my grandson's engaged to that treadmill!",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "pf6e8206aecb77e16465bfae",
+     "text": "એલા બાપલા, કાલે તારા છોકરાંવ હાટુ બાર કેળાં મોકલું સું, ને ટ્રેડમિલ હારે મારા પૌત્રનું સગપણ પાકું!",
+     "lang": "gu-IN",
+     "voice": "pooja_gu_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.36,
+     "ms": 2652,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "panel-1": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "Your laziest trainee just lifted the big bar, and he did it while eating a samosa. Congratulate him.",
+    "Your very first skipping rope has snapped, and only its two wooden handles are left. Talk to the rope.",
+    "Somebody has hung wet laundry on your squat rack and gone home for lunch. Shout at the neighbour.",
+    "You caught the gym owner asleep on the yoga mat, with the cash box for a pillow. Whisper to the receptionist.",
+    "Something cold and wet is breathing down your neck from behind the squat rack. Shout at it."
+   ],
+   "closing": "சட்னி சிந்தாத சமோசா வரி அருமை மாப்ள! ஆனா பேய்க்கிட்டயே டவல் கேட்ட பாரு, அதுக்குத் தான் சிவப்புப் பேனா!",
+   "closingEn": "The samosa with no spilt chutney was lovely, mapla! But asking a ghost for a towel, that's what the red pen is for!",
+   "closeTake": {
+    "key": "pa941e39fc280a9c24da253a",
+    "text": "சட்னி சிந்தாத சமோசா வரி அருமை மாப்ள! ஆனா பேய்க்கிட்டயே டவல் கேட்ட பாரு, அதுக்குத் தான் சிவப்புப் பேனா!",
+    "lang": "ta-IN",
+    "voice": "gokul_ta_narration",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 11.04,
+    "ms": 3271,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-1-0": {
+   "key": "p7d4439a35a4692a388f5189",
+   "text": "अरे वाह रै छोरे! एक हाथ में समोसा, दूसरे में bar! चटनी की एक बूँद भी ना गिरी!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 7.28,
+   "ms": 1930,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे वाह रे छोरे एक हाथ में समोसा दूसरे में बार चटनी की एक बूंद भी ना गिरी",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ஏய் மாப்ள, உன் சோம்பேறிப் பையன் சமோசா சாப்பிட்டுக்கிட்டே பெரிய பாரைத் தூக்கிட்டான்யா! போய் அவனைப் பாராட்டு.",
+    "askEn": "Hey mapla, your lazy boy lifted the big bar while eating a samosa! Go and praise him.",
+    "askTake": {
+     "key": "p7dfbb526f507a2d76d026c9",
+     "text": "ஏய் மாப்ள, உன் சோம்பேறிப் பையன் சமோசா சாப்பிட்டுக்கிட்டே பெரிய பாரைத் தூக்கிட்டான்யா! போய் அவனைப் பாராட்டு.",
+     "lang": "ta-IN",
+     "voice": "gokul_ta_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 7.84,
+     "ms": 2540,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अरे वाह रै छोरे! एक हाथ में समोसा, दूसरे में bar! चटनी की एक बूँद भी ना गिरी!",
+    "en": "Oh wow, boy! Samosa in one hand, the bar in the other! And not one drop of chutney fell!",
+    "reaction": "“சட்னி” க்கு பத்துக்குப் பத்து மாப்ள! அந்த ஒரு வார்த்தையில ஜிம்மே டீக்கடை வாசம் அடிக்குது.",
+    "reactionEn": "Ten out of ten for “chutney”, mapla! One word, and the whole gym smells of a tea stall.",
+    "feeling": 8,
+    "belief": 9,
+    "reactTake": {
+     "key": "pcf5b0d68d7c3b0d6f073534",
+     "text": "“சட்னி” க்கு பத்துக்குப் பத்து மாப்ள! அந்த ஒரு வார்த்தையில ஜிம்மே டீக்கடை வாசம் அடிக்குது.",
+     "lang": "ta-IN",
+     "voice": "gokul_ta_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.44,
+     "ms": 2318,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-1": {
+   "key": "pc519378d150591287633b2e",
+   "text": "रै रस्सी, तेरे साथ मन्ने पहली बार कूदणा सीख्या था। इब ये दो हत्थे सैं, अर मैं सूँ।",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 6.96,
+   "ms": 2274,
+   "lufs": -18,
+   "check": {
+    "heard": "रै रस्सी, तेरे साथ मन्ने पहली बार कूदना सीखा था। इब ये दो हत्थे सैं, अर मैं सूं।",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "আহা রে, তোর প্রথম দড়িটা ছিঁড়ে গেল, পড়ে রইল শুধু দুটো কাঠের হাতল। দড়িটার সঙ্গে একবার কথা বল।",
+    "askEn": "Ah, your very first rope has snapped, and only two wooden handles are left. Talk to that rope once.",
+    "askTake": {
+     "key": "pe6d5da2e4f8939258c005b5",
+     "text": "আহা রে, তোর প্রথম দড়িটা ছিঁড়ে গেল, পড়ে রইল শুধু দুটো কাঠের হাতল। দড়িটার সঙ্গে একবার কথা বল।",
+     "lang": "bn-IN",
+     "voice": "bimal_bn_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 7.36,
+     "ms": 2662,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "रै रस्सी, तेरे साथ मन्ने पहली बार कूदणा सीख्या था। इब ये दो हत्थे सैं, अर मैं सूँ।",
+    "en": "Rope, it was with you that I first learnt to jump. Now there are these two handles, and me.",
+    "reaction": "আহা রে, “আর আমি”! নশো বার মঞ্চে মরেছি, এমন চুপচাপ একবারও মরতে পারিনি।",
+    "reactionEn": "Ah, “and me”! I've died on stage nine hundred times, and never once that quietly.",
+    "feeling": 9,
+    "belief": 7,
+    "reactTake": {
+     "key": "paa71bb8c1138b008eb0ef5d",
+     "text": "আহা রে, “আর আমি”! নশো বার মঞ্চে মরেছি, এমন চুপচাপ একবারও মরতে পারিনি।",
+     "lang": "bn-IN",
+     "voice": "bimal_bn_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 6.56,
+     "ms": 1380,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-2": {
+   "key": "p1ddd5e5e4522b5f7229aa8b",
+   "text": "ओ पड़ोसी! यो squat rack सै, तेरी छत ना सै! इब तेरा पजामा 100 किलो उठावैगा के?",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 7.68,
+   "ms": 2211,
+   "lufs": -18,
+   "check": {
+    "heard": "ओ पड़ोसी, यो स्कॉट रैक से। तेरी छत ना से। इब तेरा पजामा एक सौ किलो उठावेगा के?",
+    "missed": [],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "अरै, पड़ोसी नै थारी squat rack पै गीले कपड़े सुखा दिए, अर आप घर जाकै रोटी खाण लाग रह्या सै! सुणा दे उसनै!",
+    "askEn": "Arre, the neighbour has hung wet clothes on your squat rack and gone home to eat his lunch! Give him an earful!",
+    "askTake": {
+     "key": "p3537e841231de914613aca0",
+     "text": "अरै, पड़ोसी नै थारी squat rack पै गीले कपड़े सुखा दिए, अर आप घर जाकै रोटी खाण लाग रह्या सै! सुणा दे उसनै!",
+     "lang": "hi-IN",
+     "voice": "simran_hi_social_energetic",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 8.88,
+     "ms": 1889,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ओ पड़ोसी! यो squat rack सै, तेरी छत ना सै! इब तेरा पजामा 100 किलो उठावैगा के?",
+    "en": "Oi, neighbour! This is a squat rack, not your roof! Is your pyjama going to lift 100 kilos now?",
+    "reaction": "पजामा आळी बात खालिस दूध सै! बाकी छत आळी बात में थोड़ा सा पाणी सै।",
+    "reactionEn": "The pyjama bit is pure milk! The roof bit has a little water in it.",
+    "feeling": 6,
+    "belief": 8,
+    "reactTake": {
+     "key": "p85b7b4da2d775e5ad23aca7",
+     "text": "पजामा आळी बात खालिस दूध सै! बाकी छत आळी बात में थोड़ा सा पाणी सै।",
+     "lang": "hi-IN",
+     "voice": "simran_hi_social_energetic",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 6.56,
+     "ms": 1600,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-3": {
+   "key": "p7f263c3ee5b7ab85cebb04e",
+   "text": "सुण, हल्ला मत करियो। मालिक cash box सिर तलै रख कै सोवै सै। म्हारी तनखा उसी में सै!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 9.76,
+   "ms": 1885,
+   "lufs": -18.1,
+   "check": {
+    "heard": "सुण हल्ला मत करियो मालिक कैश बॉक्स सिर तले रख के सोवै सै मारी तनख्वाह उसी में सै",
+    "missed": [
+     14
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ਓਏ ਯਾਰ, ਜਿੰਮ ਦਾ ਮਾਲਕ ਯੋਗਾ ਮੈਟ 'ਤੇ ਸੁੱਤਾ ਪਿਆ, ਕੈਸ਼ ਬਾਕਸ ਦਾ ਸਿਰਹਾਣਾ ਬਣਾ ਕੇ! ਰਿਸੈਪਸ਼ਨ ਵਾਲੀ ਨੂੰ ਹੌਲੀ ਜਿਹੀ ਦੱਸ।",
+    "askEn": "Oye yaar, the gym owner is asleep on the yoga mat, with the cash box for a pillow! Tell the receptionist, softly.",
+    "askTake": {
+     "key": "pac8ec646530d95722be0fd5",
+     "text": "ਓਏ ਯਾਰ, ਜਿੰਮ ਦਾ ਮਾਲਕ ਯੋਗਾ ਮੈਟ 'ਤੇ ਸੁੱਤਾ ਪਿਆ, ਕੈਸ਼ ਬਾਕਸ ਦਾ ਸਿਰਹਾਣਾ ਬਣਾ ਕੇ! ਰਿਸੈਪਸ਼ਨ ਵਾਲੀ ਨੂੰ ਹੌਲੀ ਜਿਹੀ ਦੱਸ।",
+     "lang": "pa-IN",
+     "voice": "harpreet_pa_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.8,
+     "ms": 1818,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "सुण, हल्ला मत करियो। मालिक cash box सिर तलै रख कै सोवै सै। म्हारी तनखा उसी में सै!",
+    "en": "Listen, don't make a noise. The owner's asleep with the cash box under his head. Our salaries are in it!",
+    "reaction": "ਓਏ ਯਾਰ, 20 dB ਦਾ ਝੂਲਾ! ਇਹ ਤਾਂ ਉਹ ਬਰਾਤ ਐ ਜਿਹੜੀ ਚੋਰੀ-ਚੋਰੀ ਰੋਟੀ ਖਾ ਕੇ ਨਿਕਲ ਗਈ!",
+    "reactionEn": "Oye yaar, a 20 dB swing! That's a baraat that ate the wedding dinner on the quiet and slipped away!",
+    "feeling": 7,
+    "belief": 8,
+    "reactTake": {
+     "key": "p8b8f17a767b611d65a3afc2",
+     "text": "ਓਏ ਯਾਰ, 20 decibel ਦਾ ਝੂਲਾ! ਇਹ ਤਾਂ ਉਹ ਬਰਾਤ ਐ ਜਿਹੜੀ ਚੋਰੀ-ਚੋਰੀ ਰੋਟੀ ਖਾ ਕੇ ਨਿਕਲ ਗਈ!",
+     "lang": "pa-IN",
+     "voice": "harpreet_pa_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.52,
+     "ms": 1569,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-4": {
+   "key": "pd2775c11b5b0eee0671aa05",
+   "text": "अरे रै, पाछै कौन सै? यो ठंडी साँस किसकी सै! जो भी सै, पहल्याँ towel लगा कै आ!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 7.6,
+   "ms": 1473,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे रे पाछे कौन सै यो ठंडी सांस किसकी सै जो भी सै पहले टावल लगा के आ",
+    "missed": [
+     13
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ఒరేయ్, squat rack వెనకాల నుంచి ఏదో చల్లగా, తడిగా నీ మెడ మీద ఊపిరి వదులుతోందిరా! గట్టిగా అరువు దాని మీద!",
+    "askEn": "Orey, something cold and wet is breathing on your neck from behind the squat rack! Shout at it, loudly!",
+    "askTake": {
+     "key": "pd31f286c5698b62c0d5a4a5",
+     "text": "ఒరేయ్, squat rack వెనకాల నుంచి ఏదో చల్లగా, తడిగా నీ మెడ మీద ఊపిరి వదులుతోందిరా! గట్టిగా అరువు దాని మీద!",
+     "lang": "te-IN",
+     "voice": "kavitha_te_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 10.24,
+     "ms": 3496,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अरे रै, पाछै कौन सै? यो ठंडी साँस किसकी सै! जो भी सै, पहल्याँ towel लगा कै आ!",
+    "en": "Arre, who's behind me? Whose cold breath is this! Whoever you are, go and get a towel first!",
+    "reaction": "దయ్యానికే టవల్ తెమ్మన్నావా! నీకు రెండు మిరపకాయలు చాలు, ఆ దయ్యానికి పది!",
+    "reactionEn": "You told a ghost to bring a towel! Two chillies are enough for you, and ten for that ghost!",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "p7b9e9a0915d4d8b7fc4762a",
+     "text": "దయ్యానికే టవల్ తెమ్మన్నావా! నీకు రెండు మిరపకాయలు చాలు, ఆ దయ్యానికి పది!",
+     "lang": "te-IN",
+     "voice": "kavitha_te_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8,
+     "ms": 1754,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "panel-2": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "Your own secret laddoo box has fallen open on the gym floor, and your strictest student is two steps away. Whisper to the laddoos.",
+    "Your nephew threw your favourite dumbbell into the Yamuna to see if it would float. Shout at your nephew.",
+    "Your oldest student has moved to Kanpur and left behind only his torn wrist wrap. Talk to the wrist wrap.",
+    "The gym mirror shows you doing push-ups, but you're standing still. Shout at the mirror.",
+    "A buffalo walked into the gym and did a better squat than everybody in it. Congratulate the buffalo."
+   ],
+   "closing": "थारी बत्तख आळी बात घणी चोखी लागी सा! पण शीशै सूँ हारग्या, आ बात म्हे आखै जैसलमेर नै बतास्यूँ।",
+   "closingEn": "That duck of yours was a delight, sa! But you lost to a mirror, and all Jaisalmer will hear about it.",
+   "closeTake": {
+    "key": "p892fe6f35d427b06f6bd956",
+    "text": "थारी बत्तख आळी बात घणी चोखी लागी सा! पण शीशै सूँ हारग्या, आ बात म्हे आखै जैसलमेर नै बतास्यूँ।",
+    "lang": "hi-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 8.88,
+    "ms": 2256,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-2-0": {
+   "key": "p1afa11886b1bd6f76b4c0db",
+   "text": "चुप रहो रै लड्डुओ, हिलियो मत! मन्ने उस छोरे की मिठाई काल ही बंद करी सै!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 6.16,
+   "ms": 1176,
+   "lufs": -18,
+   "check": {
+    "heard": "चुप रहो रे लड्डूओ। हिलियो मत। मन्ने उस छोरे की मिठाई काल ही बंद करी सै।",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "सुणो सा, थारो छानो लाडू रो डिब्बो फरस पर खुल ग्यो, अर थारो सब सूँ कड़क चेलो दो पग दूर खड़्यो है। लाडुआँ नै धीरै सूँ समझा द्यो।",
+    "askEn": "Listen, sa. Your secret laddoo box has come open on the floor, and your strictest student is two steps away. Have a quiet word with the laddoos.",
+    "askTake": {
+     "key": "p8a8824055eb466192d25f95",
+     "text": "सुणो सा, थारो छानो लाडू रो डिब्बो फरस पर खुल ग्यो, अर थारो सब सूँ कड़क चेलो दो पग दूर खड़्यो है। लाडुआँ नै धीरै सूँ समझा द्यो।",
+     "lang": "hi-IN",
+     "voice": "roopa_hi_companion",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 9.2,
+     "ms": 2140,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "चुप रहो रै लड्डुओ, हिलियो मत! मन्ने उस छोरे की मिठाई काल ही बंद करी सै!",
+    "en": "Quiet, laddoos, don't move! I banned that boy from sweets only yesterday!",
+    "reaction": "भाया, “हिलियो मत” तो म्हनै बेच दे। बदळै में एक ऊँट ले ज्या, लाडू थारा ई रैसी।",
+    "reactionEn": "Bhaya, sell me that “don't move”. Take a camel for it, and you can keep the laddoos.",
+    "feeling": 8,
+    "belief": 8,
+    "reactTake": {
+     "key": "p46f9f5de705de74beb53200",
+     "text": "भाया, “हिलियो मत” तो म्हनै बेच दे। बदळै में एक ऊँट ले ज्या, लाडू थारा ई रैसी।",
+     "lang": "hi-IN",
+     "voice": "roopa_hi_companion",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.76,
+     "ms": 2437,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-1": {
+   "key": "p5047c4e83ae1aee8046307a",
+   "text": "रै भाणजे! 20 किलो का लोहा सै, बत्तख ना सै! इब यमुना में तू कूदैगा या मैं?",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 6.48,
+   "ms": 1222,
+   "lufs": -18,
+   "check": {
+    "heard": "रे भांजे बीस किलो का लोहा सै बत्तख ना सै इब यमुना में तू कूदेगा या मैं",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "काय रं गड्या, तुझ्या भाच्यानं तुझा लाडका डंबेल यमुनेत फेकला, तरंगतोय का बघायला! वरड त्याच्यावर!",
+    "askEn": "What's this, gadya? Your nephew threw your favourite dumbbell into the Yamuna to see if it would float! Shout at him!",
+    "askTake": {
+     "key": "p712632e59454238f7ec9df4",
+     "text": "काय रं गड्या, तुझ्या भाच्यानं तुझा लाडका डंबेल यमुनेत फेकला, तरंगतोय का बघायला! वरड त्याच्यावर!",
+     "lang": "mr-IN",
+     "voice": "ishita_mr_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.88,
+     "ms": 1673,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "रै भाणजे! 20 किलो का लोहा सै, बत्तख ना सै! इब यमुना में तू कूदैगा या मैं?",
+    "en": "Nephew! It's 20 kilos of iron, not a duck! So who's jumping into the Yamuna now, you or me?",
+    "reaction": "बत्तख म्हणालास अन् पाचशे फेटं हवेत उडालं असतं भावा! लई भारी!",
+    "reactionEn": "You said “duck”, and five hundred turbans would've gone up in the air, bhava! Superb!",
+    "feeling": 8,
+    "belief": 9,
+    "reactTake": {
+     "key": "p6376edc5799ae61c42d7f8b",
+     "text": "बत्तख म्हणालास अन् पाचशे फेटं हवेत उडालं असतं भावा! लई भारी!",
+     "lang": "mr-IN",
+     "voice": "ishita_mr_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 6.32,
+     "ms": 1423,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-2": {
+   "key": "p393acc8b1aca4d4fd37dd97",
+   "text": "तू तो उरै रह ग्या, अर छोरा कानपुर चल्या ग्या। पाँच साल तन्ने उसकी कलाई थामी थी।",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 5.52,
+   "ms": 1395,
+   "lufs": -18,
+   "check": {
+    "heard": "तू तो उरे रह गया और छोरा कानपुर चल्या गया। पांच साल तन्ने उसकी कलाई थामी थी।",
+    "missed": [
+     5
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ए भइया, तोहार सबसे पुरान चेला कानपुर चल गइल, आ खाली आपन फाटल wrist wrap छोड़ गइल बा। तनी ओकरा से बतियावऽ।",
+    "askEn": "Bhaiya, your oldest student has gone to Kanpur, and all he's left is his torn wrist wrap. Talk to it a little.",
+    "askTake": {
+     "key": "p4aee29308bbc272bd607f18",
+     "text": "ए भइया, तोहार सबसे पुरान चेला कानपुर चल गइल, आ खाली आपन फाटल wrist wrap छोड़ गइल बा। तनी ओकरा से बतियावऽ।",
+     "lang": "hi-IN",
+     "voice": "ratan_hi_sports",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.24,
+     "ms": 1674,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "तू तो उरै रह ग्या, अर छोरा कानपुर चल्या ग्या। पाँच साल तन्ने उसकी कलाई थामी थी।",
+    "en": "You stayed here, and the boy went off to Kanpur. Five years you held that wrist of his.",
+    "reaction": "ए भइया, पाँच साल कलाई थमले रहल, ई झूठ ना हो सकेला। चलऽ, आज भाड़ा माफ।",
+    "reactionEn": "Bhaiya, five years of holding his wrist, nobody makes that up. Go on, no fare today.",
+    "feeling": 7,
+    "belief": 8,
+    "reactTake": {
+     "key": "pe8ac0d7494d2369b250bc02",
+     "text": "ए भइया, पाँच साल कलाई थमले रहल, ई झूठ ना हो सकेला। चलऽ, आज भाड़ा माफ।",
+     "lang": "hi-IN",
+     "voice": "ratan_hi_sports",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.64,
+     "ms": 2050,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-3": {
+   "key": "p0d0f86469fd4eddc91a46b4",
+   "text": "अरे रै, मैं तो खड़्या सूँ! फेर शीशे में push-up कौण मारै सै? अर मेरे तै बढ़िया क्यूँ मारै सै!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 7.76,
+   "ms": 3306,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे रे, मैं तो खड्या सूं। फेर शीशे में पुशअप कौन मारे से? और मेरे ते बढ़िया क्यों मारे से?",
+    "missed": [
+     13
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ఏందిరా బిడ్డా, అద్దంల నువ్వు push-ups కొడుతున్నవ్, కానీ బయట నువ్వు నిలబడే ఉన్నవ్! ఆ అద్దాన్ని గట్టిగ అడుగు!",
+    "askEn": "What's this, bidda? In the mirror you're doing push-ups, but out here you're standing still! Ask that mirror, loudly!",
+    "askTake": {
+     "key": "pcb672ee45f7af0682c495bf",
+     "text": "ఏందిరా బిడ్డా, అద్దంల నువ్వు push-ups కొడుతున్నవ్, కానీ బయట నువ్వు నిలబడే ఉన్నవ్! ఆ అద్దాన్ని గట్టిగ అడుగు!",
+     "lang": "te-IN",
+     "voice": "tarun_te_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 7.76,
+     "ms": 1806,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अरे रै, मैं तो खड़्या सूँ! फेर शीशे में push-up कौण मारै सै? अर मेरे तै बढ़िया क्यूँ मारै सै!",
+    "en": "Arre, I'm standing still! So who's doing push-ups in the mirror? And why are his better than mine!",
+    "reaction": "సెకనుకు 2.6 words! భయపడ్డోడు గింత సాఫీగ మాట్లాడుతడా బిడ్డా? టికెట్ చింపేసిన!",
+    "reactionEn": "2.6 words a second! Does a frightened man talk this smoothly, bidda? I've torn your ticket!",
+    "feeling": 4,
+    "belief": 7,
+    "reactTake": {
+     "key": "p59703fe8d289afa436abb23",
+     "text": "సెకనుకు 2.6 words! భయపడ్డోడు గింత సాఫీగ మాట్లాడుతడా బిడ్డా? టికెట్ చింపేసిన!",
+     "lang": "te-IN",
+     "voice": "tarun_te_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 6.96,
+     "ms": 2136,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-4": {
+   "key": "p0de2550eb3444cbb3414210",
+   "text": "वाह री भैंस! कमर सीधी, घुटने बाहर! छोरो, देख ल्यो, इसनै कहवैं सैं squat!",
+   "lang": "hi-IN",
+   "voice": "shubh_hi_stories_dramatic",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 8,
+   "ms": 7097,
+   "lufs": -18,
+   "check": {
+    "heard": "वाह री भैंस। कमर सीधी घुटने बाहर। छोरो देख ल्यो। इसने कहवे सैं स्क्वाट।",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ನೋಡಪ್ಪಾ, ಒಂದು ಎಮ್ಮೆ ಜಿಮ್ ಒಳಗೆ ಬಂದು ಎಲ್ಲರಿಗಿಂತ ಚೆನ್ನಾಗಿ squat ಮಾಡ್ತು ಕಣೋ! ದಯವಿಟ್ಟು ಅದಕ್ಕೆ ಶಭಾಷ್ ಹೇಳು.",
+    "askEn": "Look, dear, a buffalo walked into the gym and did a better squat than everybody! Please tell it well done.",
+    "askTake": {
+     "key": "pfb3bbd28803be03dc2d6fd4",
+     "text": "ನೋಡಪ್ಪಾ, ಒಂದು ಎಮ್ಮೆ ಜಿಮ್ ಒಳಗೆ ಬಂದು ಎಲ್ಲರಿಗಿಂತ ಚೆನ್ನಾಗಿ squat ಮಾಡ್ತು ಕಣೋ! ದಯವಿಟ್ಟು ಅದಕ್ಕೆ ಶಭಾಷ್ ಹೇಳು.",
+     "lang": "kn-IN",
+     "voice": "suchitra_kn_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.68,
+     "ms": 2979,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "वाह री भैंस! कमर सीधी, घुटने बाहर! छोरो, देख ल्यो, इसनै कहवैं सैं squat!",
+    "en": "Bravo, buffalo! Back straight, knees out! Look, boys, this is what you call a squat!",
+    "reaction": "ಅಯ್ಯೋ, ಎಂಥಾ ಮರ್ಯಾದಸ್ಥ ಎಮ್ಮೆ! ನಾಳೆ ಅದನ್ನ ನಮ್ಮನೆ ಟೆರೇಸಿಗೆ ಕರ್ಕೊಂಡ್ ಬಾ, ಬರೋವಾಗ ಮೈಸೂರ್ ಪಾಕ್ ತಾ.",
+    "reactionEn": "Oh, what a well-bred buffalo! Bring her up to our terrace tomorrow, and bring some Mysore pak along.",
+    "feeling": 9,
+    "belief": 7,
+    "reactTake": {
+     "key": "p47a10c446439a949161ac6c",
+     "text": "ಅಯ್ಯೋ, ಎಂಥಾ ಮರ್ಯಾದಸ್ಥ ಎಮ್ಮೆ! ನಾಳೆ ಅದನ್ನ ನಮ್ಮನೆ ಟೆರೇಸಿಗೆ ಕರ್ಕೊಂಡ್ ಬಾ, ಬರೋವಾಗ ಮೈಸೂರ್ ಪಾಕ್ ತಾ.",
+     "lang": "kn-IN",
+     "voice": "suchitra_kn_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.92,
+     "ms": 1590,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  }
+ },
+ "kavin-mani": {
+  "panel-0": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "The new trainee has spilt curd all over your ledger, the one with your perfect handwriting. Shout at the trainee.",
+    "Your lucky pen has run dry for good, one word before the end of your manager's farewell card. Talk to the pen.",
+    "The strongroom is locked, and somebody inside it is counting coins out loud. Shout at whoever is inside.",
+    "The angry customer's missing passbook is under your own lunch box, and he's standing right behind you. Whisper to the cashier.",
+    "Your rubber stamp has printed a dancing elephant on every passbook, and the customers love it. Praise the stamp."
+   ],
+   "closing": "दही-भात वाला जवाब पर पूरा क्लास हँस दी बाबू! बाकिर अगिला बेर सांभर के डिब्बा घरे छोड़ के अइहऽ।",
+   "closingEn": "The whole class would laugh at that curd rice, babu! But next time leave the sambar tin at home.",
+   "closeTake": {
+    "key": "pe8f57b80cfda068afbebdff",
+    "text": "दही-भात वाला जवाब पर पूरा क्लास हँस दी बाबू! बाकिर अगिला बेर सांभर के डिब्बा घरे छोड़ के अइहऽ।",
+    "lang": "hi-IN",
+    "voice": "ritu_hi_customer_warm",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 7.44,
+    "ms": 1800,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-0-0": {
+   "key": "p0cc41da7fe10beeedc64e34",
+   "text": "ஏய் மாப்ள, இது லெட்ஜரா, தயிர் சாதமா? என் கையெழுத்து பூராம் கரைஞ்சு போச்சுய்யா!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 6.16,
+   "ms": 2266,
+   "lufs": -18,
+   "check": {
+    "heard": "ஏய் மாப்ள இது லெட்ஜரா தயிர் சாதமா என் கையெழுத்து பூராம் கரைஞ்சு போச்சியா",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ए बाबू, ऊ नयका लइका तोहार मोती जइसन लिखावट वाला बही पर दही गिरा देलस! ओकरा के अभिए डाँटऽ!",
+    "askEn": "Babu, that new boy has spilt curd on your ledger, the one with handwriting like pearls! Scold him this minute!",
+    "askTake": {
+     "key": "pd15a1758423aa0d4f5c1651",
+     "text": "ए बाबू, ऊ नयका लइका तोहार मोती जइसन लिखावट वाला बही पर दही गिरा देलस! ओकरा के अभिए डाँटऽ!",
+     "lang": "hi-IN",
+     "voice": "ritu_hi_customer_warm",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 7.12,
+     "ms": 1628,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ஏய் மாப்ள, இது லெட்ஜரா, தயிர் சாதமா? என் கையெழுத்து பூராம் கரைஞ்சு போச்சுய்யா!",
+    "en": "Hey mapla, is this a ledger or curd rice? All my handwriting has washed away!",
+    "reaction": "“दही-भात” कह के तू त बही के खाना बना देलऽ बाबू! जा, गोल्ड स्टार ले लऽ।",
+    "reactionEn": "“Curd rice”! You've made a meal of that ledger, babu! Go on, take your gold star.",
+    "feeling": 7,
+    "belief": 9,
+    "reactTake": {
+     "key": "p295d8160b3e3f1cf6231057",
+     "text": "“दही-भात” कह के तू त बही के खाना बना देलऽ बाबू! जा, गोल्ड स्टार ले लऽ।",
+     "lang": "hi-IN",
+     "voice": "ritu_hi_customer_warm",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 5.84,
+     "ms": 2068,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-1": {
+   "key": "p498c41a4d7d3c9b646c8bcc",
+   "text": "இன்னும் ஒரே ஒரு வார்த்தை தான்யா இருந்துச்சு. இருபது வருஷம் எழுதுன நீ, இங்கிட்டு வந்து நின்னுட்டியே.",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 6.64,
+   "ms": 2145,
+   "lufs": -18,
+   "check": {
+    "heard": "இன்னும் ஒரே ஒரு வார்த்தை தான்யா இருந்துச்சு இருபது வருஷம் எழுதின நீ இங்கிட்டு வந்து நின்னுட்டியே",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "अरे मियाँ, तेरा lucky pen सूख गया, manager साब के farewell card पे बस एक लफ़्ज़ बाकी था। उससे दो बाताँ कर ले।",
+    "askEn": "Miyan, your lucky pen has run dry, with just one word left on the manager's farewell card. Have a word with it.",
+    "askTake": {
+     "key": "p63a84e7d91f525f51f61ffe",
+     "text": "अरे मियाँ, तेरा lucky pen सूख गया, manager साब के farewell card पे बस एक लफ़्ज़ बाकी था। उससे दो बाताँ कर ले।",
+     "lang": "hi-IN",
+     "voice": "mukul_hi_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 9.68,
+     "ms": 7178,
+     "lufs": -18.8,
+     "check": null
+    },
+    "reply": "இன்னும் ஒரே ஒரு வார்த்தை தான்யா இருந்துச்சு. இருபது வருஷம் எழுதுன நீ, இங்கிட்டு வந்து நின்னுட்டியே.",
+    "en": "There was only one word left. You wrote for twenty years, and this is where you stopped.",
+    "reaction": "“यहीं रुक गया” बोला तू, और मेरी भी साँस वहींच रुक गई मियाँ। मेरी शाल भीग गई।",
+    "reactionEn": "You said “this is where you stopped”, and my breath stopped right there too, miyan. My shawl is soaked.",
+    "feeling": 9,
+    "belief": 7,
+    "reactTake": {
+     "key": "pcac15e1c7a05db5b18c3c19",
+     "text": "“यहीं रुक गया” बोला तू, और मेरी भी साँस वहींच रुक गई मियाँ। मेरी शाल भीग गई।",
+     "lang": "hi-IN",
+     "voice": "mukul_hi_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 6.56,
+     "ms": 5980,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-2": {
+   "key": "pda49a8d5aa0c41a472ef895",
+   "text": "யாருய்யா உள்ள? சாவி என் கையில இருக்கு, கதவும் பூட்டியிருக்கு! நீ எப்புடி எண்ணுற?",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 5.68,
+   "ms": 1416,
+   "lufs": -18,
+   "check": {
+    "heard": "யார்யா உள்ள சாவி என் கையில இருக்கு கதவும் பூட்டி இருக்கு நீ எப்படி என்ற",
+    "missed": [
+     7,
+     10
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "बरं का, strongroom ला बाहेरून कुलूप आहे, आणि आत कुणीतरी मोठ्याने नाणी मोजतंय. विचारा, कोण आहे आत!",
+    "askEn": "Look here. The strongroom is locked from outside, and somebody inside is counting coins out loud. Ask who's in there!",
+    "askTake": {
+     "key": "pb7dd18233714d30dcac9120",
+     "text": "बरं का, strongroom ला बाहेरून कुलूप आहे, आणि आत कुणीतरी मोठ्याने नाणी मोजतंय. विचारा, कोण आहे आत!",
+     "lang": "mr-IN",
+     "voice": "nilesh_mr_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 7.12,
+     "ms": 4266,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "யாருய்யா உள்ள? சாவி என் கையில இருக்கு, கதவும் பூட்டியிருக்கு! நீ எப்புடி எண்ணுற?",
+    "en": "Who's in there? The key is in my hand, and the door's still locked! How are you counting?",
+    "reaction": "चावी तुमच्याच हातात, कुलूप तुमचंच, आणि चोर मी शोधायचा? नाव सांगा आधी.",
+    "reactionEn": "The key's in your hand, the lock's yours, and I'm supposed to find the thief? Your name first, please.",
+    "feeling": 8,
+    "belief": 3,
+    "reactTake": {
+     "key": "pf881184027ca7f6f84e8222",
+     "text": "चावी तुमच्याच हातात, कुलूप तुमचंच, आणि चोर मी शोधायचा? नाव सांगा आधी.",
+     "lang": "mr-IN",
+     "voice": "nilesh_mr_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 4.4,
+     "ms": 3650,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-3": {
+   "key": "p5e8024d47fb0111c4a389bd",
+   "text": "பங்காளி, திரும்பிப் பாக்காத. அந்த passbook என் சாப்பாட்டு டப்பாவுக்கு அடியில இருக்கு. சாம்பார் வேற கொட்டிருச்சு!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 10.32,
+   "ms": 2644,
+   "lufs": -18,
+   "check": {
+    "heard": "பங்காளி திரும்பிப் பார்க்காத அந்த பாஸ்புக் என் சாப்பாட்டு டப்பாவுக்கு அடியில இருக்கு சாம்பார் வேற கொட்டிருச்சு",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ಗುರು, ಆ ಕೋಪದ customer ಹುಡುಕ್ತಿರೋ passbook ನಿನ್ನ lunch box ಕೆಳಗೇ ಐತೆ, ಅವ್ನು ನಿನ್ನ ಹಿಂದೇನೇ ನಿಂತವ್ನೆ! Cashier ಗೆ ಮೆಲ್ಲಗೆ ಹೇಳು.",
+    "askEn": "Guru, the passbook that angry customer is looking for is right under your lunch box, and he's standing right behind you! Tell the cashier, softly.",
+    "askTake": {
+     "key": "pf746ecc4146b5510ac5b75f",
+     "text": "ಗುರು, ಆ ಕೋಪದ customer ಹುಡುಕ್ತಿರೋ passbook ನಿನ್ನ lunch box ಕೆಳಗೇ ಐತೆ, ಅವ್ನು ನಿನ್ನ ಹಿಂದೇನೇ ನಿಂತವ್ನೆ! Cashier ಗೆ ಮೆಲ್ಲಗೆ ಹೇಳು.",
+     "lang": "kn-IN",
+     "voice": "chetan_kn_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.64,
+     "ms": 2259,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "பங்காளி, திரும்பிப் பாக்காத. அந்த passbook என் சாப்பாட்டு டப்பாவுக்கு அடியில இருக்கு. சாம்பார் வேற கொட்டிருச்சு!",
+    "en": "Pangali, don't look round. That passbook is under my lunch box. And I've spilt sambar on it!",
+    "reaction": "21 dB swing ಗುರು. Whisper ಅಲ್ಲ ಇದು, ಸಾಂಬಾರ್ ಡಬ್ಬಿ ಕೆಳಗೆ ಬಿದ್ದ ಸೌಂಡು.",
+    "reactionEn": "A 21 dB swing, guru. That's no whisper, that's the sound of a sambar tin hitting the floor.",
+    "feeling": 4,
+    "belief": 7,
+    "reactTake": {
+     "key": "p69243e8b92b18fc6abed6f4",
+     "text": "21 decibel swing ಗುರು. Whisper ಅಲ್ಲ ಇದು, ಸಾಂಬಾರ್ ಡಬ್ಬಿ ಕೆಳಗೆ ಬಿದ್ದ ಸೌಂಡು.",
+     "lang": "kn-IN",
+     "voice": "chetan_kn_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 5.76,
+     "ms": 1821,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-4": {
+   "key": "pf52a2adc7d82d8e3c547b97",
+   "text": "அடடா, என் செல்ல stamp-ஏ! வட்டி கேக்க வந்தவங்க எல்லாம் யானையைப் பாத்து விசில் அடிக்கிறாய்ங்க!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 8.48,
+   "ms": 3366,
+   "lufs": -18,
+   "check": {
+    "heard": "அடடா என் செல்ல ஸ்டாம்பே வட்டி கேட்க வந்தவங்க எல்லாம் யானையை பார்த்து விசில் அடிக்கிறாய்ங்க",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "એલા મોટા, તારા રબર સ્ટેમ્પે તો બધી પાસબુકમાં નાચતો હાથી છાપી દીધો, ને ઘરાક તો ગાંડા થઈ ગયા! હાલ, સ્ટેમ્પના વખાણ કર.",
+    "askEn": "Hey mota, your rubber stamp has printed a dancing elephant in every passbook, and the customers have gone mad for it! Come on, praise the stamp.",
+    "askTake": {
+     "key": "ped59451b53ef765f9040460",
+     "text": "એલા મોટા, તારા રબર સ્ટેમ્પે તો બધી પાસબુકમાં નાચતો હાથી છાપી દીધો, ને ઘરાક તો ગાંડા થઈ ગયા! હાલ, સ્ટેમ્પના વખાણ કર.",
+     "lang": "gu-IN",
+     "voice": "pooja_gu_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 10.48,
+     "ms": 2607,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "அடடா, என் செல்ல stamp-ஏ! வட்டி கேக்க வந்தவங்க எல்லாம் யானையைப் பாத்து விசில் அடிக்கிறாய்ங்க!",
+    "en": "Oh, my darling stamp! People who came to ask about interest are whistling at the elephant!",
+    "reaction": "એલા મોટા, ઈ હાથી હારે હું લગન કરીશ! જાનમાં આખી બેંક આવજો, ને વ્યાજ માફ!",
+    "reactionEn": "Hey mota, I'm going to marry that elephant! The whole bank's invited to the wedding, and no interest for anyone!",
+    "feeling": 8,
+    "belief": 7,
+    "reactTake": {
+     "key": "p361b4f90bfcc2a34873ec3b",
+     "text": "એલા મોટા, ઈ હાથી હારે હું લગન કરીશ! જાનમાં આખી બેંક આવજો, ને વ્યાજ માફ!",
+     "lang": "gu-IN",
+     "voice": "pooja_gu_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.16,
+     "ms": 2014,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "panel-1": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "The angriest caller in Madurai has rung back just to sing you a thank-you song. Thank the caller.",
+    "Your father's steel tumbler, the one he drank coffee from every morning, is gone from your desk. Talk to the watchman.",
+    "A monkey has walked across your finished loan files with muddy feet, and then it yawned. Shout at the monkey.",
+    "The branch manager is fast asleep in his chair, and the head office team has just walked in. Whisper to the manager.",
+    "The phone on your desk has been unplugged since Monday, and it has just started ringing. Talk to the phone."
+   ],
+   "closing": "காபி வாசம் சொன்ன வரி நெஞ்சுல நின்னுருச்சு மாப்ள. ஆனா குரங்குக்குப் பாடம் எடுத்தியே, அதுக்கு மார்க் குரங்குக்குத் தான்!",
+   "closingEn": "The line about the smell of coffee stayed in my heart, mapla. But you gave a monkey a lesson, and the marks go to the monkey!",
+   "closeTake": {
+    "key": "p9470c9aee4e09392f58c324",
+    "text": "காபி வாசம் சொன்ன வரி நெஞ்சுல நின்னுருச்சு மாப்ள. ஆனா குரங்குக்குப் பாடம் எடுத்தியே, அதுக்கு மார்க் குரங்குக்குத் தான்!",
+    "lang": "ta-IN",
+    "voice": "gokul_ta_narration",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 9.04,
+    "ms": 5720,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-1-0": {
+   "key": "p61799b8ec7ee16e2da48a42",
+   "text": "அண்ணே, நேத்து திட்டுன வாயா இது? இங்கிட்டு மொத்த பேங்க்கும் கை தட்டுதுண்ணே! இன்னொரு பாட்டு!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 8.48,
+   "ms": 1525,
+   "lufs": -18,
+   "check": {
+    "heard": "அண்ணே நேத்து திட்டுனவாயா இது இங்கிட்டு மொத்த பேங்கும் கைதட்டுதுண்ணே இன்னொரு பாட்டு",
+    "missed": [
+     8
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ஏய் மாப்ள, மதுரையிலயே ரொம்பக் கோவக்கார ஆளு திரும்பக் கூப்பிட்டு, உனக்கு நன்றிப் பாட்டுப் பாடுறான்யா! அவனுக்கு நன்றி சொல்லு.",
+    "askEn": "Hey mapla, the angriest man in all Madurai has rung back to sing you a thank-you song! Thank him.",
+    "askTake": {
+     "key": "p740ced35efc9ff19c7b95f7",
+     "text": "ஏய் மாப்ள, மதுரையிலயே ரொம்பக் கோவக்கார ஆளு திரும்பக் கூப்பிட்டு, உனக்கு நன்றிப் பாட்டுப் பாடுறான்யா! அவனுக்கு நன்றி சொல்லு.",
+     "lang": "ta-IN",
+     "voice": "gokul_ta_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 9.36,
+     "ms": 5409,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "அண்ணே, நேத்து திட்டுன வாயா இது? இங்கிட்டு மொத்த பேங்க்கும் கை தட்டுதுண்ணே! இன்னொரு பாட்டு!",
+    "en": "Anne, is this the mouth that was scolding me yesterday? The whole bank is clapping here! One more song!",
+    "reaction": "“இன்னொரு பாட்டு!” முழு மார்க் மாப்ள! அதுல மல்லிப்பூவும் பேங்க் வரிசையும் சேந்து மணக்குது.",
+    "reactionEn": "“One more song!” Full marks, mapla! It smells of jasmine and a bank queue, both at once.",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "pceed66f4c6b71b0a25b1b24",
+     "text": "“இன்னொரு பாட்டு!” முழு மார்க் மாப்ள! அதுல மல்லிப்பூவும் பேங்க் வரிசையும் சேந்து மணக்குது.",
+     "lang": "ta-IN",
+     "voice": "gokul_ta_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.68,
+     "ms": 5563,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-1": {
+   "key": "p23ad38ac3a5613f8674d137",
+   "text": "அண்ணே, அப்பாவோட டம்ளரைப் பாத்தீங்களா? வெறும் டம்ளர் தான்ணே. ஆனா காபி வாசம் இன்னும் அப்பிடியே இருக்கும்.",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 8.32,
+   "ms": 1724,
+   "lufs": -18,
+   "check": {
+    "heard": "அண்ணே அப்பாவோட டம்ளரை பார்த்தீங்களா வெறும் டம்ளர் தானே ஆனா காஃபி வாசம் இன்னும் அப்படியே இருக்கும்",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "আহা রে, তোর বাবার স্টিলের গেলাসটা, রোজ সকালে যেটায় কফি খেতেন, টেবিল থেকে উধাও! দারোয়ানকে একবার জিজ্ঞেস কর।",
+    "askEn": "Ah, your father's steel tumbler, the one he drank his coffee from every morning, is gone from your desk! Ask the watchman.",
+    "askTake": {
+     "key": "pfe60918d373ace3798fa81f",
+     "text": "আহা রে, তোর বাবার স্টিলের গেলাসটা, রোজ সকালে যেটায় কফি খেতেন, টেবিল থেকে উধাও! দারোয়ানকে একবার জিজ্ঞেস কর।",
+     "lang": "bn-IN",
+     "voice": "bimal_bn_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 8.72,
+     "ms": 4789,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "அண்ணே, அப்பாவோட டம்ளரைப் பாத்தீங்களா? வெறும் டம்ளர் தான்ணே. ஆனா காபி வாசம் இன்னும் அப்பிடியே இருக்கும்.",
+    "en": "Anne, have you seen my father's tumbler? It's only an empty tumbler. But it still smells of his coffee.",
+    "reaction": "কফির গন্ধ! ওই একটা কথায় আমার নশো মৃত্যু হেরে গেল রে। আমি আজ আর মরব না।",
+    "reactionEn": "The smell of coffee! That one line beat all nine hundred of my deaths. I won't be dying today.",
+    "feeling": 8,
+    "belief": 7,
+    "reactTake": {
+     "key": "p0d5b81a8d4e068b15a05aed",
+     "text": "কফির গন্ধ! ওই একটা কথায় আমার নশো মৃত্যু হেরে গেল রে। আমি আজ আর মরব না।",
+     "lang": "bn-IN",
+     "voice": "bimal_bn_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 5.92,
+     "ms": 4487,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-2": {
+   "key": "pf6826b86fdc8e1f2a85d71b",
+   "text": "ஏய்! ஒரு வாரமா உக்காந்து போட்ட ஃபைல்டா அது! மிதிச்சதும் இல்லாம கொட்டாவி வேறயா? எறங்குடா கீழ!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 6.24,
+   "ms": 1248,
+   "lufs": -18,
+   "check": {
+    "heard": "ஏய் ஒரு வாரமா உக்காந்து போட்ட ஃபைல்டா அது மிதிச்சதும் இல்லாம கொட்டாவி வேறயா இறங்குடா கீழ",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "अरै, एक बंदर थारी तैयार loan फाइलाँ पै गारे के पाँव धर कै चाल्या, अर फेर उबासी ले ली! सुणा उसनै!",
+    "askEn": "Arre, a monkey walked over your finished loan files with muddy feet, and then it yawned! Give it an earful!",
+    "askTake": {
+     "key": "pcf9ff187576db8eafb3f754",
+     "text": "अरै, एक बंदर थारी तैयार loan फाइलाँ पै गारे के पाँव धर कै चाल्या, अर फेर उबासी ले ली! सुणा उसनै!",
+     "lang": "hi-IN",
+     "voice": "simran_hi_social_energetic",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 8.08,
+     "ms": 4157,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ஏய்! ஒரு வாரமா உக்காந்து போட்ட ஃபைல்டா அது! மிதிச்சதும் இல்லாம கொட்டாவி வேறயா? எறங்குடா கீழ!",
+    "en": "Hey! I sat a whole week over that file! You trample it, and then you yawn as well? Get down from there!",
+    "reaction": "एक हफ्ते आळी बात निखालस दूध सै! पर बांदर के नीचै उतरण की उम्मीद, उसमें पाणी सै।",
+    "reactionEn": "That week of work is pure milk! But hoping the monkey will climb down, that one's got water in it.",
+    "feeling": 7,
+    "belief": 9,
+    "reactTake": {
+     "key": "p8ca79168964b629ea9a78d0",
+     "text": "एक हफ्ते आळी बात निखालस दूध सै! पर बांदर के नीचै उतरण की उम्मीद, उसमें पाणी सै।",
+     "lang": "hi-IN",
+     "voice": "simran_hi_social_energetic",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.24,
+     "ms": 3247,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-3": {
+   "key": "p8098b4349c0ae1af60e0e9d",
+   "text": "சார், சார், கண்ணைத் தொறக்காதீங்க, தலையை மட்டும் ஆட்டுங்க. Head office உங்க முன்னாடி நிக்குது!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 8.88,
+   "ms": 1661,
+   "lufs": -21.1,
+   "check": {
+    "heard": "சார் சார் கண்ணைத் திறக்காதீங்க தலையை மட்டும் ஆட்டுங்க ஹெட் ஆஃபீஸ் உங்க முன்னாடி நிக்குது",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ਓਏ ਯਾਰ, ਮੈਨੇਜਰ ਸਾਹਬ ਕੁਰਸੀ 'ਤੇ ਘੁਰਾੜੇ ਮਾਰ ਰਹੇ ਨੇ, ਤੇ head office ਵਾਲੇ ਅੰਦਰ ਆ ਗਏ! ਹੌਲੀ ਜਿਹੀ ਜਗਾ ਉਹਨਾਂ ਨੂੰ।",
+    "askEn": "Oye yaar, manager sahab is snoring in his chair, and the head office people have walked in! Wake him up, softly.",
+    "askTake": {
+     "key": "pc80157d0aed0d9dae4f12fd",
+     "text": "ਓਏ ਯਾਰ, ਮੈਨੇਜਰ ਸਾਹਬ ਕੁਰਸੀ 'ਤੇ ਘੁਰਾੜੇ ਮਾਰ ਰਹੇ ਨੇ, ਤੇ head office ਵਾਲੇ ਅੰਦਰ ਆ ਗਏ! ਹੌਲੀ ਜਿਹੀ ਜਗਾ ਉਹਨਾਂ ਨੂੰ।",
+     "lang": "pa-IN",
+     "voice": "harpreet_pa_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 6.96,
+     "ms": 2650,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "சார், சார், கண்ணைத் தொறக்காதீங்க, தலையை மட்டும் ஆட்டுங்க. Head office உங்க முன்னாடி நிக்குது!",
+    "en": "Sir, sir, don't open your eyes, just nod your head. Head office is standing in front of you!",
+    "reaction": "ਓਏ ਯਾਰ, 16 dB ਦਾ ਝੂਲਾ! ਇਹ ਉਹ ਬਰਾਤ ਐ ਜਿਹਦਾ ਲਾੜਾ ਘੋੜੀ 'ਤੇ ਈ ਸੌਂ ਗਿਆ!",
+    "reactionEn": "Oye yaar, a 16 dB swing! That's a baraat where the groom has fallen asleep on his horse!",
+    "feeling": 8,
+    "belief": 7,
+    "reactTake": {
+     "key": "p6be0cc33fe75f2338c0c21f",
+     "text": "ਓਏ ਯਾਰ, 16 decibel ਦਾ ਝੂਲਾ! ਇਹ ਉਹ ਬਰਾਤ ਐ ਜਿਹਦਾ ਲਾੜਾ ਘੋੜੀ 'ਤੇ ਈ ਸੌਂ ਗਿਆ!",
+     "lang": "pa-IN",
+     "voice": "harpreet_pa_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.64,
+     "ms": 3875,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-4": {
+   "key": "pb94890deac0cb5f0c156b87",
+   "text": "ஐயோ, wire என் கையில இருக்கு! நீ எப்புடிய்யா அடிக்கிற? யாரு பேசுறது? திங்கக்கிழமை வந்தவரா?",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 6.56,
+   "ms": 1574,
+   "lufs": -18,
+   "check": {
+    "heard": "ஐயோ வயரு என் கையில் இருக்கு நீ எப்படியா அடிக்கிற யாரு பேசுறது திங்கட்கிழமை வந்தவரா",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ఒరేయ్, నీ టేబుల్ మీద ఫోన్ సోమవారం నుంచి ప్లగ్ తీసేసి ఉంది కదా, ఇప్పుడు అది మోగుతోందిరా! మాట్లాడు దాంతో!",
+    "askEn": "Orey, the phone on your desk has been unplugged since Monday, and now it's ringing! Talk to it!",
+    "askTake": {
+     "key": "p472b075b66ca11c0a9afdd4",
+     "text": "ఒరేయ్, నీ టేబుల్ మీద ఫోన్ సోమవారం నుంచి ప్లగ్ తీసేసి ఉంది కదా, ఇప్పుడు అది మోగుతోందిరా! మాట్లాడు దాంతో!",
+     "lang": "te-IN",
+     "voice": "kavitha_te_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 10.64,
+     "ms": 5362,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ஐயோ, wire என் கையில இருக்கு! நீ எப்புடிய்யா அடிக்கிற? யாரு பேசுறது? திங்கக்கிழமை வந்தவரா?",
+    "en": "Aiyo, the wire is in my hand! How are you ringing? Who's speaking? The man who came on Monday?",
+    "reaction": "ప్లగ్ లేని ఫోన్ తో ఎంత మర్యాదగా మాట్లాడావురా! నీకు ఒక్క మిరపకాయే, అది కూడా నెయ్యిలో వేయించి!",
+    "reactionEn": "You were so polite to a phone with no plug! Only one chilli for you, and that too fried in ghee!",
+    "feeling": 9,
+    "belief": 10,
+    "reactTake": {
+     "key": "p1ebb51c21368010d6c459a1",
+     "text": "ప్లగ్ లేని ఫోన్ తో ఎంత మర్యాదగా మాట్లాడావురా! నీకు ఒక్క మిరపకాయే, అది కూడా నెయ్యిలో వేయించి!",
+     "lang": "te-IN",
+     "voice": "kavitha_te_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.88,
+     "ms": 2831,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "panel-2": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "You just saw the manager hide three idlis in the gold locker, and he's two steps away. Whisper to the cashier.",
+    "The tea seller has wrapped hot bajjis in a customer's signed gold loan form. Shout at the tea seller.",
+    "Old Meenakshi, who came to chat every pension day, has moved away and left you her empty tiffin box. Talk to the box.",
+    "The ceiling fan is switched off, but it's turning backwards and calling out token numbers. Shout at the fan.",
+    "A goat walked into the bank, stood in the queue and took the right token. Welcome the goat."
+   ],
+   "closing": "खाली डिब्बा आळी बात सुण'र म्हारो रेगिस्तान भी भीजग्यो सा। पण इडली लॉकर में? आ तो ऊँट भी कोनी मानै!",
+   "closingEn": "That empty tiffin box made even my desert wet, sa. But idlis in a locker? Even a camel wouldn't believe that!",
+   "closeTake": {
+    "key": "p3ce8ac534229118dd8c7dac",
+    "text": "खाली डिब्बा आळी बात सुण'र म्हारो रेगिस्तान भी भीजग्यो सा। पण इडली लॉकर में? आ तो ऊँट भी कोनी मानै!",
+    "lang": "hi-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 9.52,
+    "ms": 2732,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-2-0": {
+   "key": "p0a76c6589c27e117f6fd921",
+   "text": "பங்காளி, மெதுவா கேளு. நகை locker-ல மூணு இட்லி இருக்கு. சட்னியை எங்க ஒளிச்சு வச்சாரோ!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 9.36,
+   "ms": 5887,
+   "lufs": -18.1,
+   "check": {
+    "heard": "பங்காளி மெதுவா கேளு நகை லாக்கர்ல மூணு இட்லி இருக்கு சட்னியை எங்க ஒளிச்சு வச்சாரோ",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "सुणो सा, manager सा सोना आळा लॉकर में तीन इडली लुकाई है, अर वै दो पग दूर ई खड़्या है। cashier नै धीरै सूँ बता द्यो।",
+    "askEn": "Listen, sa. Manager-sa has hidden three idlis in the gold locker, and he's only two steps away. Tell the cashier, softly.",
+    "askTake": {
+     "key": "pdd7040d9f2842bb3880e90d",
+     "text": "सुणो सा, manager सा सोना आळा लॉकर में तीन इडली लुकाई है, अर वै दो पग दूर ई खड़्या है। cashier नै धीरै सूँ बता द्यो।",
+     "lang": "hi-IN",
+     "voice": "roopa_hi_companion",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.48,
+     "ms": 4283,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "பங்காளி, மெதுவா கேளு. நகை locker-ல மூணு இட்லி இருக்கு. சட்னியை எங்க ஒளிச்சு வச்சாரோ!",
+    "en": "Pangali, listen quietly. There are three idlis in the jewel locker. Who knows where he's hidden the chutney!",
+    "reaction": "“चटनी” तो म्हे मुफत में ई कोनी ल्यूँ सा! इडली राखो, पण लॉकर री चाबी म्हनै दे द्यो।",
+    "reactionEn": "“Chutney” I wouldn't take even for free, sa! Keep the idlis, but give me the key to that locker.",
+    "feeling": 3,
+    "belief": 4,
+    "reactTake": {
+     "key": "p0c3ca6295b180d98fa81761",
+     "text": "“चटनी” तो म्हे मुफत में ई कोनी ल्यूँ सा! इडली राखो, पण लॉकर री चाबी म्हनै दे द्यो।",
+     "lang": "hi-IN",
+     "voice": "roopa_hi_companion",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 5.92,
+     "ms": 2307,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-1": {
+   "key": "p782a6ca911166494084ae7f",
+   "text": "யோவ், அது பஜ்ஜி மடிக்கிற பேப்பரா? அஞ்சு பவுன் நகைக் கடன்யா! கையெழுத்து மேலயே எண்ணெய் நிக்குது!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 6.24,
+   "ms": 3401,
+   "lufs": -18,
+   "check": {
+    "heard": "யோவ் அது பஜ்ஜி மடிக்கிற பேப்பரா அஞ்சு பவுன் நகைக்கடன்யா கையெழுத்து மேலேயே எண்ணெய் நிக்குது",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "काय रं गड्या, चहावाल्यानं सही केलेल्या gold loan फॉर्ममधी गरम भजी गुंडाळली की! जा, वरड त्याच्यावर!",
+    "askEn": "What's this, gadya? The tea seller has wrapped hot bhajis in a signed gold loan form! Go, shout at him!",
+    "askTake": {
+     "key": "p414e47f43222c1d86a8d0fe",
+     "text": "काय रं गड्या, चहावाल्यानं सही केलेल्या gold loan फॉर्ममधी गरम भजी गुंडाळली की! जा, वरड त्याच्यावर!",
+     "lang": "mr-IN",
+     "voice": "ishita_mr_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.32,
+     "ms": 3074,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "யோவ், அது பஜ்ஜி மடிக்கிற பேப்பரா? அஞ்சு பவுன் நகைக் கடன்யா! கையெழுத்து மேலயே எண்ணெய் நிக்குது!",
+    "en": "Yov, is that paper for wrapping bajjis? That's a five-sovereign gold loan! There's oil sitting right on the signature!",
+    "reaction": "सहीवर तेल म्हणालास अन् पाचशे माणसं चहा सोडून उभी राहिली असती गड्या!",
+    "reactionEn": "You said “oil on the signature”, and five hundred people would've left their tea and stood up, gadya!",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "pb5f43ba1424b4b862fa35d1",
+     "text": "सहीवर तेल म्हणालास अन् पाचशे माणसं चहा सोडून उभी राहिली असती गड्या!",
+     "lang": "mr-IN",
+     "voice": "ishita_mr_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 6.8,
+     "ms": 2189,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-2": {
+   "key": "pb1f92038ebdbcdd43bcbcc6",
+   "text": "பாட்டி உன்னைக் காலியா குடுக்கவே மாட்டாங்களே. இந்த மாசம் பென்சன் தேதியில நான் யாருகிட்ட பேசுவேன்?",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 7.92,
+   "ms": 2975,
+   "lufs": -18,
+   "check": {
+    "heard": "பாட்டி உன்ன காலியா கொடுக்கவே மாட்டாங்களே இந்த மாசம் பென்ஷன் தேதியில நான் யாருகிட்ட பேசுவேன்",
     "missed": [
      1
     ],
@@ -384,200 +1594,828 @@
    },
    "turn": {
     "run": 1,
-    "question": "A glowing red buffalo with three eyes has just kicked your commentary chair from behind. Scream at the aisle seat.",
-    "reply": "आबा, हिकडं बघ, तो लाल तांबडा रस्सा माझ्या खुर्चीला लाथ मारतुय, वास सुंगून बघ गड्या!",
-    "en": "Uncle, look here, that red buffalo is kicking my commentary chair, smell it, man!",
-    "reaction": "A buffalo kicking a chair is normal, but smelling it while commenting is total nonsense, haan.",
-    "feeling": 8,
-    "belief": 3
+    "ask": "ए भइया, हर पेंशन के दिन बतियावे वाली मीनाक्षी चाची दोसर शहर चल गइली, आ आपन खाली डिब्बा तोहरा खातिर छोड़ गइली। ओकरा से बतियावऽ।",
+    "askEn": "Bhaiya, Meenakshi chachi, who came to chat every pension day, has moved to another town and left her empty tiffin box for you. Talk to it.",
+    "askTake": {
+     "key": "p89e40dcc6d2b6f1969b1c26",
+     "text": "ए भइया, हर पेंशन के दिन बतियावे वाली मीनाक्षी चाची दोसर शहर चल गइली, आ आपन खाली डिब्बा तोहरा खातिर छोड़ गइली। ओकरा से बतियावऽ।",
+     "lang": "hi-IN",
+     "voice": "ratan_hi_sports",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 10.96,
+     "ms": 3093,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "பாட்டி உன்னைக் காலியா குடுக்கவே மாட்டாங்களே. இந்த மாசம் பென்சன் தேதியில நான் யாருகிட்ட பேசுவேன்?",
+    "en": "Paatti would never have handed you over empty. Who will I talk to this pension day?",
+    "reaction": "ए भइया, अइसन सवारी से हम भाड़ा ना लेईं। उलटे घर तक छोड़ के चाय पिया देतीं।",
+    "reactionEn": "Bhaiya, I'd take no fare from a passenger like that. I'd drop him home and give him tea as well.",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "p31e1db15b745e30476a3313",
+     "text": "ए भइया, अइसन सवारी से हम भाड़ा ना लेईं। उलटे घर तक छोड़ के चाय पिया देतीं।",
+     "lang": "hi-IN",
+     "voice": "ratan_hi_sports",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.04,
+     "ms": 2362,
+     "lufs": -18,
+     "check": null
+    }
    }
   },
-  "judge-3": {
-   "key": "p150ff319fc83790998e3717",
-   "text": "बाल्कनीत बसलेल्या आबा, तो भूत माझ्या स्कोरबुकवर आकडे लिहितोय, वास येतोय जळलेल्या शेंगांचा!.",
+  "judge-2-3": {
+   "key": "pfe21ad69d25e7b1917fe788",
+   "text": "ஏய், நிறுத்து! switch off-ல இருக்கு, நீ எப்புடி சுத்துற? அய்யய்யோ, அது என் token நம்பர்யா!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 6.8,
+   "ms": 13225,
+   "lufs": -18,
+   "check": {
+    "heard": "ஏய் நிறுத்து ஸ்விட்ச் ஆஃப்ல இருக்கு நீ எப்படி சுத்துற அய்யய்யோ அது என் டோக்கன் நம்பர்யா",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ఏందిరా బిడ్డా, fan switch బందున్నది, కానీ అది ఉల్టా తిరుగుతూ token నంబర్లు పిలుస్తున్నది! గట్టిగ అడుగు దాన్ని!",
+    "askEn": "What's this, bidda? The fan is switched off, but it's turning backwards and calling out token numbers! Ask it, loudly!",
+    "askTake": {
+     "key": "p0535a2e3ec7d14091679419",
+     "text": "ఏందిరా బిడ్డా, fan switch బందున్నది, కానీ అది ఉల్టా తిరుగుతూ token నంబర్లు పిలుస్తున్నది! గట్టిగ అడుగు దాన్ని!",
+     "lang": "te-IN",
+     "voice": "tarun_te_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8,
+     "ms": 1825,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ஏய், நிறுத்து! switch off-ல இருக்கு, நீ எப்புடி சுத்துற? அய்யய்யோ, அது என் token நம்பர்யா!",
+    "en": "Hey, stop! The switch is off, so how are you turning? Aiyaiyo, that's my token number!",
+    "reaction": "Pitch 8 semitones ఎగిరింది, గానీ ఫ్యాన్ కంటే నువ్వే ఎక్కువ తిరిగినవ్ అన్నా! టికెట్ చింపిన.",
+    "reactionEn": "The pitch jumped 8 semitones, but you spun more than the fan did, anna! Ticket torn.",
+    "feeling": 4,
+    "belief": 5,
+    "reactTake": {
+     "key": "p71c62fba551ac018232ccfc",
+     "text": "Pitch 8 semitones ఎగిరింది, గానీ ఫ్యాన్ కంటే నువ్వే ఎక్కువ తిరిగినవ్ అన్నా! టికెట్ చింపిన.",
+     "lang": "te-IN",
+     "voice": "tarun_te_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 7.04,
+     "ms": 1623,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-4": {
+   "key": "p1655c96341382082fd7b65e",
+   "text": "வாங்கண்ணே, உக்காருங்க! முப்பது வருஷத்துல வரிசையில ஒழுங்கா நின்ன முதல் ஆளு நீங்கதாண்ணே!",
+   "lang": "ta-IN",
+   "voice": "vijay_ta_narration",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 7.44,
+   "ms": 1826,
+   "lufs": -18,
+   "check": {
+    "heard": "வாங்கண்ணே உட்காருங்க முப்பது வருஷத்துல வரிசையில ஒழுங்கா நின்ன முதல் ஆளு நீங்கதானே",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ನೋಡಪ್ಪಾ, ಒಂದು ಮೇಕೆ ಬ್ಯಾಂಕಿಗೆ ಬಂದು, ಸಾಲಲ್ಲಿ ನಿಂತು, ಸರಿಯಾದ token ತಗೊಂಡ್ತು ಕಣೋ! ದಯವಿಟ್ಟು ಅದಕ್ಕೆ ಸ್ವಾಗತ ಹೇಳು.",
+    "askEn": "Look, dear, a goat came to the bank, stood in the queue and took the right token! Please welcome it.",
+    "askTake": {
+     "key": "pf9ba6dd86c3256394d3210e",
+     "text": "ನೋಡಪ್ಪಾ, ಒಂದು ಮೇಕೆ ಬ್ಯಾಂಕಿಗೆ ಬಂದು, ಸಾಲಲ್ಲಿ ನಿಂತು, ಸರಿಯಾದ token ತಗೊಂಡ್ತು ಕಣೋ! ದಯವಿಟ್ಟು ಅದಕ್ಕೆ ಸ್ವಾಗತ ಹೇಳು.",
+     "lang": "kn-IN",
+     "voice": "suchitra_kn_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.96,
+     "ms": 2793,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "வாங்கண்ணே, உக்காருங்க! முப்பது வருஷத்துல வரிசையில ஒழுங்கா நின்ன முதல் ஆளு நீங்கதாண்ணே!",
+    "en": "Come, anne, sit down! In thirty years you're the first one who's stood properly in the queue!",
+    "reaction": "ಎಂಥಾ ಸಭ್ಯ ಮೇಕೆ ಕಣೋ! ಭಾನುವಾರ ಮನೆಗೆ ಕರ್ಕೊಂಡ್ ಬಾ, ನಮ್ಮ ಕೋಳಿಗಳಿಗೆ ಕ್ಯೂ ನಿಲ್ಲೋದು ಕಲಿಸ್ಲಿ. ಟೋಕನ್ ತರೋದು ಮರೀಬೇಡ.",
+    "reactionEn": "Such a polite goat! Bring him home on Sunday, so he can teach our hens to queue. And don't forget the token.",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "pb538887eb40077e5ac8c591",
+     "text": "ಎಂಥಾ ಸಭ್ಯ ಮೇಕೆ ಕಣೋ! ಭಾನುವಾರ ಮನೆಗೆ ಕರ್ಕೊಂಡ್ ಬಾ, ನಮ್ಮ ಕೋಳಿಗಳಿಗೆ ಕ್ಯೂ ನಿಲ್ಲೋದು ಕಲಿಸ್ಲಿ. ಟೋಕನ್ ತರೋದು ಮರೀಬೇಡ.",
+     "lang": "kn-IN",
+     "voice": "suchitra_kn_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.44,
+     "ms": 2168,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  }
+ },
+ "raghunath-kaka": {
+  "panel-0": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "Dattu's buffalo has sat down on the pitch in the last over, and Dattu says it's tired. Shout at Dattu.",
+    "The old radio you did your first commentary on was washed away in the rains, and only its knob came back. Talk to the knob.",
+    "The match ended an hour ago, the ground is empty, and somebody is still clapping behind you. Shout at whoever is clapping.",
+    "The umpire has hidden the match ball in his lunch box, and he's two steps away from you. Whisper to the front row.",
+    "A hen has laid an egg right where the wicket should be, and the crowd has gone mad. Tell the front row."
+   ],
+   "closing": "भैंस के शतक वाला बात पर हम खुदे ताली बजा देनी काका! बाकिर knob से बतियावे में मन ना लागल, फेर से लिख के लावऽ।",
+   "closingEn": "I clapped for that buffalo's century myself, kaka! But your heart wasn't in that talk with the knob. Write it again.",
+   "closeTake": {
+    "key": "p1d5699907959f1b85dc831f",
+    "text": "भैंस के शतक वाला बात पर हम खुदे ताली बजा देनी काका! बाकिर knob से बतियावे में मन ना लागल, फेर से लिख के लावऽ।",
+    "lang": "hi-IN",
+    "voice": "ritu_hi_customer_warm",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 8.16,
+    "ms": 2224,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-0-0": {
+   "key": "p0aabbbd5cbf3869fdaf6348",
+   "text": "अरं दत्तू, शेवटची ओवर हाय अन् तुझी म्हस पिचवर बसलीय! दमली म्हणं! तिनं काय शतक मारलं काय रं?",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 7.28,
+   "ms": 2554,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे दत्तू शेवटची ओव्हर हाय आणि तुझी मस पिचवर बसलीये दमली म्हणा तिनं काय शतक मारलं काय रं",
+    "missed": [
+     3,
+     5,
+     7
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ए काका, आखिरी ओवर में दत्तू के भैंस पिच पर बइठ गइल बा, आ दत्तू कहत बा कि ऊ थाकल बिया! डाँटऽ दत्तू के!",
+    "askEn": "Kaka, in the last over Dattu's buffalo has sat down on the pitch, and Dattu says she's tired! Scold Dattu!",
+    "askTake": {
+     "key": "pd6b3679376dec98a06d6378",
+     "text": "ए काका, आखिरी ओवर में दत्तू के भैंस पिच पर बइठ गइल बा, आ दत्तू कहत बा कि ऊ थाकल बिया! डाँटऽ दत्तू के!",
+     "lang": "hi-IN",
+     "voice": "ritu_hi_customer_warm",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 7.52,
+     "ms": 1616,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अरं दत्तू, शेवटची ओवर हाय अन् तुझी म्हस पिचवर बसलीय! दमली म्हणं! तिनं काय शतक मारलं काय रं?",
+    "en": "Dattu! It's the last over and your buffalo's sitting on the pitch! Tired, he says! Did she score a century or what?",
+    "reaction": "शतक वाला बात पर गोल्ड स्टार काका! भैंस के भी हम पास कर देनी।",
+    "reactionEn": "A gold star for that century, kaka! I've passed the buffalo as well.",
+    "feeling": 7,
+    "belief": 7,
+    "reactTake": {
+     "key": "p9b62663a4305c7caae90485",
+     "text": "शतक वाला बात पर गोल्ड स्टार काका! भैंस के भी हम पास कर देनी।",
+     "lang": "hi-IN",
+     "voice": "ritu_hi_customer_warm",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 4.08,
+     "ms": 1829,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-1": {
+   "key": "p8cf20c6a4ec847cd1b4a939",
+   "text": "तू एकटाच आलास व्हय रं? तुझ्याच जोरावर गावानं पहिल्यांदा माझा आवाज ऐकला हुता.",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 5.04,
+   "ms": 1375,
+   "lufs": -18,
+   "check": {
+    "heard": "तू एकटाच आलास वय र तुझ्याच जोरावर गावानं पहिल्यांदा माझा आवाज ऐकला होता",
+    "missed": [
+     3,
+     4
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "अरे मियाँ, तेरी पहली कमेंट्री वाला रेडियो बारिश में बह गया, बस उसका knob वापस आया। उससे दो बाताँ कर ले।",
+    "askEn": "Miyan, the radio from your first commentary was washed away in the rain, and only its knob came back. Have a word with it.",
+    "askTake": {
+     "key": "pea2ee184bf60908d7477b6a",
+     "text": "अरे मियाँ, तेरी पहली कमेंट्री वाला रेडियो बारिश में बह गया, बस उसका knob वापस आया। उससे दो बाताँ कर ले।",
+     "lang": "hi-IN",
+     "voice": "mukul_hi_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 8.48,
+     "ms": 1746,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "तू एकटाच आलास व्हय रं? तुझ्याच जोरावर गावानं पहिल्यांदा माझा आवाज ऐकला हुता.",
+    "en": "So you came back alone, did you? It was thanks to you that the village first heard my voice.",
+    "reaction": "मियाँ, उस बेचारे knob को एक बार गले तो लगाता! इत्ता सूखा रखा मेरे कू, शाल भी नहीं भीगी।",
+    "reactionEn": "Miyan, you could've hugged that poor knob at least once! You left me so dry, even my shawl isn't wet.",
+    "feeling": 3,
+    "belief": 7,
+    "reactTake": {
+     "key": "pe009af7c83c824dd6d71530",
+     "text": "मियाँ, उस बेचारे knob को एक बार गले तो लगाता! इत्ता सूखा रखा मेरे कू, शाल भी नहीं भीगी।",
+     "lang": "hi-IN",
+     "voice": "mukul_hi_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 7.12,
+     "ms": 1764,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-2": {
+   "key": "p0d4528ebaf35864a9413512",
+   "text": "कोण हाय रं तिकडं? समदं गाव घरला गेलं! मग ह्या टाळ्या कुणाच्या? अन् माझं नाव कोण घेतंय!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 7.2,
+   "ms": 1792,
+   "lufs": -18,
+   "check": {
+    "heard": "कोण हाय रं तिकडं समदं गाव घरला गेलं मग ह्या टाळ्या कुणाच्या अन माझं नाव कोण घेतंय",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "बरं का, सामना संपून एक तास झाला, मैदान रिकामं आहे, आणि तुमच्या मागे कुणीतरी अजून टाळ्या वाजवतंय. विचारा, कोण आहे!",
+    "askEn": "Look here. The match ended an hour ago, the ground is empty, and somebody behind you is still clapping. Ask who it is!",
+    "askTake": {
+     "key": "p3f243ca6a62cff052779b87",
+     "text": "बरं का, सामना संपून एक तास झाला, मैदान रिकामं आहे, आणि तुमच्या मागे कुणीतरी अजून टाळ्या वाजवतंय. विचारा, कोण आहे!",
+     "lang": "mr-IN",
+     "voice": "nilesh_mr_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 7.44,
+     "ms": 1979,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "कोण हाय रं तिकडं? समदं गाव घरला गेलं! मग ह्या टाळ्या कुणाच्या? अन् माझं नाव कोण घेतंय!",
+    "en": "Who's there? The whole village has gone home! So whose clapping is this? And who's saying my name!",
+    "reaction": "टाळ्यांना घाबरला नाहीत, स्वतःच्या नावाला घाबरलात. हे खरं वाटतंय, बरं का. लिहून घेतो.",
+    "reactionEn": "The clapping didn't scare you, your own name did. That sounds true, I must say. I'm writing it down.",
+    "feeling": 7,
+    "belief": 9,
+    "reactTake": {
+     "key": "pdb63216f3369ef3a10c243f",
+     "text": "टाळ्यांना घाबरला नाहीत, स्वतःच्या नावाला घाबरलात. हे खरं वाटतंय, बरं का. लिहून घेतो.",
+     "lang": "mr-IN",
+     "voice": "nilesh_mr_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.12,
+     "ms": 1465,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-3": {
+   "key": "pbdb056e96989b6aa87c39de",
+   "text": "ऐका, पण वळून बघू नका. पंचाच्या डब्यात भाकरीखाली match चा चेंडू हाय. अन् त्यो आता चावणार!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 8.32,
+   "ms": 1907,
+   "lufs": -18.3,
+   "check": {
+    "heard": "ऐका पण वळून बघू नका पंचाच्या डब्यात भाकरीखाली मॅचचा चेंडू हाय आणि तो आता चावणार",
+    "missed": [
+     9,
+     12,
+     13
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ಗುರು, umpire match ball ನ ಅವ್ನ lunch box ಒಳಗೆ ಮುಚ್ಚಿಟ್ಟವ್ನೆ, ನಿನ್ನಿಂದ ಎರಡೇ ಹೆಜ್ಜೆ ದೂರ ಅವ್ನೆ! ಮುಂದಿನ ಸಾಲಿಗೆ ಮೆಲ್ಲಗೆ ಹೇಳು.",
+    "askEn": "Guru, the umpire has hidden the match ball in his lunch box, and he's just two steps from you! Tell the front row, softly.",
+    "askTake": {
+     "key": "pff2bb5080e917077c993db8",
+     "text": "ಗುರು, umpire match ball ನ ಅವ್ನ lunch box ಒಳಗೆ ಮುಚ್ಚಿಟ್ಟವ್ನೆ, ನಿನ್ನಿಂದ ಎರಡೇ ಹೆಜ್ಜೆ ದೂರ ಅವ್ನೆ! ಮುಂದಿನ ಸಾಲಿಗೆ ಮೆಲ್ಲಗೆ ಹೇಳು.",
+     "lang": "kn-IN",
+     "voice": "chetan_kn_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 10,
+     "ms": 3679,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ऐका, पण वळून बघू नका. पंचाच्या डब्यात भाकरीखाली match चा चेंडू हाय. अन् त्यो आता चावणार!",
+    "en": "Listen, but don't look round. The match ball is under the bhakri in the umpire's lunch box. And he's about to bite it!",
+    "reaction": "Pitch ಬರೀ 4 semitones ಗುರು. ಅಂಪೈರ್ ಭಾಕ್ರಿ ಅಗಿಯೋ ಸೌಂಡೇ ಇದಕ್ಕಿಂತ ಜಾಸ್ತಿ ಐತೆ.",
+    "reactionEn": "The pitch moved only 4 semitones, guru. The umpire chewing his bhakri has more going on than that.",
+    "feeling": 5,
+    "belief": 4,
+    "reactTake": {
+     "key": "p9a738eb1c4d4c0966d4bc2a",
+     "text": "Pitch ಬರೀ 4 semitones ಗುರು. ಅಂಪೈರ್ ಭಾಕ್ರಿ ಅಗಿಯೋ ಸೌಂಡೇ ಇದಕ್ಕಿಂತ ಜಾಸ್ತಿ ಐತೆ.",
+     "lang": "kn-IN",
+     "voice": "chetan_kn_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 6.48,
+     "ms": 1462,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-4": {
+   "key": "pf76dc0c6c8627c09bb540c8",
+   "text": "अन् कोंबडीनं मिडल स्टंपच्या जागी अंडं घातलं रं! नॉट आऊट! पव्हेलियनमधी आमलेटची तयारी सुरू!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 7.36,
+   "ms": 1676,
+   "lufs": -18,
+   "check": {
+    "heard": "अन कोंबडीनं मिडल स्टंपच्या जागी अंडं घातलं रं नॉट आऊट पवेलियनमध्ये आमलेटची तयारी सुरू",
+    "missed": [
+     10
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "હાલો મોટા, વિકેટની જગ્યાએ મરઘીએ ઈંડું મૂકી દીધું સે ને આખી ભીડ ગાંડી થઈ ગઈ સે! પહેલી લાઈનને કે!",
+    "askEn": "Come on, mota, a hen has laid an egg right where the wicket should be, and the whole crowd's gone mad! Tell the front row!",
+    "askTake": {
+     "key": "pa1df18f1b1200d79e889dd2",
+     "text": "હાલો મોટા, વિકેટની જગ્યાએ મરઘીએ ઈંડું મૂકી દીધું સે ને આખી ભીડ ગાંડી થઈ ગઈ સે! પહેલી લાઈનને કે!",
+     "lang": "gu-IN",
+     "voice": "pooja_gu_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 11.04,
+     "ms": 1831,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अन् कोंबडीनं मिडल स्टंपच्या जागी अंडं घातलं रं! नॉट आऊट! पव्हेलियनमधी आमलेटची तयारी सुरू!",
+    "en": "And the hen has laid an egg where middle stump should be! Not out! They're getting the omelette ready in the pavilion!",
+    "reaction": "એલા મોટા, હું મારી ગાય વેચીને ઈ કૂકડીને કેપ્ટન બનાવીશ! આમલેટમાં મરચાં વધારે નાખજે!",
+    "reactionEn": "Hey mota, I'll sell my cow and make that hen captain! And put extra chillies in the omelette!",
+    "feeling": 8,
+    "belief": 8,
+    "reactTake": {
+     "key": "pd23b51aabbbb685f5cfa2ee",
+     "text": "એલા મોટા, હું મારી ગાય વેચીને ઈ કૂકડીને કેપ્ટન બનાવીશ! આમલેટમાં મરચાં વધારે નાખજે!",
+     "lang": "gu-IN",
+     "voice": "pooja_gu_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.92,
+     "ms": 1894,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "panel-1": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "A goat has eaten the boundary rope, so now every ball is a six. Tell the front row.",
+    "Ramakant's bullock cart has rolled over your wooden mic, the one the village made for you. Talk to the mic.",
+    "The school principal has painted your commentary box bright pink without asking you. Shout at the principal.",
+    "There's a tiger sitting behind the sightscreen, and the last batsman is walking towards it. Whisper to the batsman.",
+    "The scoreboard is changing its own numbers, and nobody has been up there since last season. Shout at the scoreboard."
+   ],
+   "closing": "ஆட்டுக்கு விருது குடுத்தது அருமை காக்கா! ஆனா புலியை விக்கெட் கீப்பரோட ஒப்பிட்டீங்களே, பாவம்யா அந்தப் புலி!",
+   "closingEn": "Giving the goat an award was lovely, kaka! But comparing the tiger to a wicketkeeper? Poor tiger!",
+   "closeTake": {
+    "key": "pdc716f28f6ff28a0fd265d2",
+    "text": "ஆட்டுக்கு விருது குடுத்தது அருமை காக்கா! ஆனா புலியை விக்கெட் கீப்பரோட ஒப்பிட்டீங்களே, பாவம்யா அந்தப் புலி!",
+    "lang": "ta-IN",
+    "voice": "gokul_ta_narration",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 8.4,
+    "ms": 2540,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-1-0": {
+   "key": "pd39304d78678799cdf88e46",
+   "text": "ऐका मंडळी! शेळीनं बाउंडरीच खाल्ली! आता बॉल कुठंबी जाऊ दे, सिक्सरच! शेळीला मॅन ऑफ द मॅच द्या रं!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 9.28,
+   "ms": 2010,
+   "lufs": -18,
+   "check": {
+    "heard": "ऐका मंडळी शेळीनं बाउंड्रीच खाल्ली आता बॉल कुठं बी जाऊ दे सिक्सरच शेळीला मॅन ऑफ द मॅच द्या रं",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ஏய் மாப்ள, ஒரு ஆடு boundary கயித்தைத் தின்னுருச்சுய்யா! இனிமே எல்லாப் பந்தும் சிக்ஸர் தான். முன் வரிசைக்குச் சொல்லு.",
+    "askEn": "Hey mapla, a goat has eaten the boundary rope! From now on every ball's a six. Tell the front row.",
+    "askTake": {
+     "key": "p280044514bafaef62f340bc",
+     "text": "ஏய் மாப்ள, ஒரு ஆடு boundary கயித்தைத் தின்னுருச்சுய்யா! இனிமே எல்லாப் பந்தும் சிக்ஸர் தான். முன் வரிசைக்குச் சொல்லு.",
+     "lang": "ta-IN",
+     "voice": "gokul_ta_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 7.76,
+     "ms": 1332,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ऐका मंडळी! शेळीनं बाउंडरीच खाल्ली! आता बॉल कुठंबी जाऊ दे, सिक्सरच! शेळीला मॅन ऑफ द मॅच द्या रं!",
+    "en": "Listen, everybody! The goat has eaten the boundary! Let the ball go anywhere now, it's a six! Give that goat the man of the match!",
+    "reaction": "ஆட்டுக்கு மேன் ஆஃப் த மேட்ச் குடுத்த பாரு மாப்ள, அதுக்குத் தான் முழு மார்க்! கிராமத்து மண் வாசம்.",
+    "reactionEn": "You gave the man of the match to a goat, mapla, and that's what the full marks are for! It smells of village earth.",
+    "feeling": 8,
+    "belief": 10,
+    "reactTake": {
+     "key": "p803f19b46f9bf2bea2ca793",
+     "text": "ஆட்டுக்கு மேன் ஆஃப் த மேட்ச் குடுத்த பாரு மாப்ள, அதுக்குத் தான் முழு மார்க்! கிராமத்து மண் வாசம்.",
+     "lang": "ta-IN",
+     "voice": "gokul_ta_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.24,
+     "ms": 1850,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-1": {
+   "key": "p58c068cea1062b5c48d379e",
+   "text": "गावानं तुला माझ्यासाठी बनवलं हुतं. आता तूच गप झालास, मग मी कुणाच्या जोरावर बोलू रं?",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 7.04,
+   "ms": 2130,
+   "lufs": -18,
+   "check": {
+    "heard": "गावानं तुला माझ्यासाठी बनवलं होतं आता तूच गप झालास मग मी कुणाच्या जोरावर बोलू रं",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "আহা রে, গ্রামের লোকের বানিয়ে দেওয়া তোমার কাঠের মাইকটার উপর দিয়ে রমাকান্তর গরুর গাড়ি চলে গেল! মাইকটার সঙ্গে একবার কথা বলো।",
+    "askEn": "Ah, Ramakant's bullock cart has rolled over your wooden mic, the one the village made for you! Talk to the mic once.",
+    "askTake": {
+     "key": "p33efd772db78f2fbccdfcf0",
+     "text": "আহা রে, গ্রামের লোকের বানিয়ে দেওয়া তোমার কাঠের মাইকটার উপর দিয়ে রমাকান্তর গরুর গাড়ি চলে গেল! মাইকটার সঙ্গে একবার কথা বলো।",
+     "lang": "bn-IN",
+     "voice": "bimal_bn_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 9.28,
+     "ms": 1883,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "गावानं तुला माझ्यासाठी बनवलं हुतं. आता तूच गप झालास, मग मी कुणाच्या जोरावर बोलू रं?",
+    "en": "The village made you for me. Now you've gone quiet, so who gives me the strength to speak?",
+    "reaction": "মাইকটা মরল এক সেকেন্ডে, আর তুমি মারলে আমাকে! আমার নশো মৃত্যুর পাশে এটাও লিখে রাখলাম।",
+    "reactionEn": "The mic died in a second, and then you killed me! I've written this one down next to my nine hundred deaths.",
+    "feeling": 9,
+    "belief": 7,
+    "reactTake": {
+     "key": "padeaa4d1f462c5d20819baf",
+     "text": "মাইকটা মরল এক সেকেন্ডে, আর তুমি মারলে আমাকে! আমার নশো মৃত্যুর পাশে এটাও লিখে রাখলাম।",
+     "lang": "bn-IN",
+     "voice": "bimal_bn_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 6.48,
+     "ms": 1763,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-2": {
+   "key": "p18e8812ed2757b4dd9d5210",
+   "text": "अवं गुरुजी, हा कॉमेंट्री बॉक्स हाय, लग्नाचा मंडप न्हाई! आता गुलाबी खोलीतनं विकेट पडली कसं सांगू?",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 6.32,
+   "ms": 1640,
+   "lufs": -18,
+   "check": {
+    "heard": "अहो गुरुजी हा कॉमेडी बॉक्स हाय लग्नाचा मंडप नाही आता गुलाबी खोलीतनं विकेट पडली कसं सांगू",
+    "missed": [
+     0,
+     3,
+     8
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "अरै काका, principal नै थारा commentary box गुलाबी रंग दिया, अर थारे तै बूझ्या भी ना! सुणा दे उसनै!",
+    "askEn": "Arre kaka, the principal has painted your commentary box pink, and didn't even ask you! Give him an earful!",
+    "askTake": {
+     "key": "p997e91b8866c0714891afc8",
+     "text": "अरै काका, principal नै थारा commentary box गुलाबी रंग दिया, अर थारे तै बूझ्या भी ना! सुणा दे उसनै!",
+     "lang": "hi-IN",
+     "voice": "simran_hi_social_energetic",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 8,
+     "ms": 1449,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अवं गुरुजी, हा कॉमेंट्री बॉक्स हाय, लग्नाचा मंडप न्हाई! आता गुलाबी खोलीतनं विकेट पडली कसं सांगू?",
+    "en": "Guruji, this is a commentary box, not a wedding tent! How do I announce a wicket from a pink room?",
+    "reaction": "काका, मंडप आळी बात में तो मलाई सै! पर गुलाबी कमरे तै विकेट क्यूँ ना बोल सकदे? उरै पाणी सै।",
+    "reactionEn": "Kaka, there's cream in that wedding tent line! But why can't you call a wicket from a pink room? That's where the water is.",
+    "feeling": 6,
+    "belief": 5,
+    "reactTake": {
+     "key": "p8a1d69fd850fd3690ee40db",
+     "text": "काका, मंडप आळी बात में तो मलाई सै! पर गुलाबी कमरे तै विकेट क्यूँ ना बोल सकदे? उरै पाणी सै।",
+     "lang": "hi-IN",
+     "voice": "simran_hi_social_energetic",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 7.04,
+     "ms": 2494,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-3": {
+   "key": "p061f39caf100eead6e090ea",
+   "text": "पोरा, थांब. हळूच मागं फीर. बॅट खाली ठेव, पळू नगंस. त्यो वाघ हाय, विकेटकीपर न्हाई!",
    "lang": "mr-IN",
    "voice": "mukul_mr_stories",
    "model": "latest",
    "delivery": "whisper",
    "seconds": 9.04,
-   "ms": 1680,
-   "lufs": -18,
+   "ms": 2556,
+   "lufs": -19.5,
    "check": {
-    "heard": "बाल्कनीत बसलेल्या आबा तो भूत माझ्या स्कोरबुकवर आकडे लिहितोय वास येतोय जळलेल्या शेंगांचा",
-    "missed": [],
-    "words": "right",
-    "by": "Saaras"
+    "heard": "पोरा थांब हळूच मागं फिर बॅट खाली ठेव पळू नगस तो वाघ हाय विकेटकीपर नाही",
+    "missed": [
+     10,
+     14
+    ],
+    "words": "unsure",
+    "by": "Prism"
    },
    "turn": {
     "run": 1,
-    "question": "You have just spotted a ghost writing notes on your scorebook two steps away from you. Mumble toward the balcony guest.",
-    "reply": "बाल्कनीत बसलेल्या आबा, तो भूत माझ्या स्कोरबुकवर आकडे लिहितोय, वास येतोय जळलेल्या शेंगांचा!.",
-    "en": "Balcony guest sitting there, that ghost is writing numbers on my scorebook, it smells like burnt peanuts!",
-    "reaction": "Your 1.4 words per second pace sounds like a rusty wicket, but that 22 dB swing actually sells the burnt peanuts fear.",
+    "ask": "ਓਏ ਯਾਰ, sightscreen ਦੇ ਪਿੱਛੇ ਸ਼ੇਰ ਬੈਠਾ ਏ, ਤੇ ਆਖ਼ਰੀ ਬੱਲੇਬਾਜ਼ ਉੱਧਰ ਨੂੰ ਹੀ ਤੁਰਿਆ ਜਾਂਦਾ! ਹੌਲੀ ਜਿਹੀ ਰੋਕ ਉਹਨੂੰ।",
+    "askEn": "Oye yaar, there's a tiger sitting behind the sightscreen, and the last batsman is walking straight towards it! Stop him, softly.",
+    "askTake": {
+     "key": "pc461204c4d18febef6fb99b",
+     "text": "ਓਏ ਯਾਰ, sightscreen ਦੇ ਪਿੱਛੇ ਸ਼ੇਰ ਬੈਠਾ ਏ, ਤੇ ਆਖ਼ਰੀ ਬੱਲੇਬਾਜ਼ ਉੱਧਰ ਨੂੰ ਹੀ ਤੁਰਿਆ ਜਾਂਦਾ! ਹੌਲੀ ਜਿਹੀ ਰੋਕ ਉਹਨੂੰ।",
+     "lang": "pa-IN",
+     "voice": "harpreet_pa_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.4,
+     "ms": 2045,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "पोरा, थांब. हळूच मागं फीर. बॅट खाली ठेव, पळू नगंस. त्यो वाघ हाय, विकेटकीपर न्हाई!",
+    "en": "Boy, stop. Turn back slowly. Put the bat down and don't run. That's a tiger, not the wicketkeeper!",
+    "reaction": "ਓਏ ਯਾਰ, 21 dB ਦਾ ਝੂਲਾ! ਇਹ ਉਹ ਵਿਆਹ ਐ ਜਿੱਥੇ ਸ਼ੇਰ ਬਰਾਤੀ ਬਣ ਕੇ ਆ ਗਿਆ!",
+    "reactionEn": "Oye yaar, a 21 dB swing! That's a wedding where the tiger has turned up as a guest!",
     "feeling": 8,
-    "belief": 7
+    "belief": 7,
+    "reactTake": {
+     "key": "p472816ebed74d077ea4daa4",
+     "text": "ਓਏ ਯਾਰ, 21 decibel ਦਾ ਝੂਲਾ! ਇਹ ਉਹ ਵਿਆਹ ਐ ਜਿੱਥੇ ਸ਼ੇਰ ਬਰਾਤੀ ਬਣ ਕੇ ਆ ਗਿਆ!",
+     "lang": "pa-IN",
+     "voice": "harpreet_pa_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 5.84,
+     "ms": 1453,
+     "lufs": -18,
+     "check": null
+    }
    }
   },
-  "judge-4": {
-   "key": "p135093339780420b8e407c0",
-   "text": "अरे पैलवान, हिकडं बघ! रबरी कोंबड्यानं माठ्यात एकदम रांगडा योर्कर टाकल्यान, गड्या! नाद खुळा!",
+  "judge-1-4": {
+   "key": "p9a1138f28536d57a5d39d8d",
+   "text": "वर कोण हाय रं? शिडी तर माझ्या हातात हाय! अन् ह्या आकड्यात माझं वय कसं आलं!",
    "lang": "mr-IN",
    "voice": "mukul_mr_stories",
    "model": "latest",
-   "delivery": "happy",
-   "seconds": 9.52,
-   "ms": 1666,
-   "lufs": -18,
-   "check": {
-    "heard": "अरे पैलवान इकडं बघ रबरी कोंबड्यानं माठ्यात एकदम रांगडा योरकर टाकल्यान गड्या नाद खुळा",
-    "missed": [
-     2
-    ],
-    "words": "unsure",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "Your rubber chicken has just laid a perfect yorker on the matka. Roar at the back wall.",
-    "reply": "अरे पैलवान, हिकडं बघ! रबरी कोंबड्यानं माठ्यात एकदम रांगडा योर्कर टाकल्यान, गड्या! नाद खुळा!",
-    "en": "Hey wrestler, look here! The rubber chicken has bowled a perfectly vicious yorker straight into the matka, buddy! The sound is absolutely mind-blowing!",
-    "reaction": "I will donate my ancestral gold bangles if your matka actually sings bhajans tomorrow.",
-    "feeling": 9,
-    "belief": 8
-   }
-  }
- },
- "dadi-champa": {
-  "panel": {
-   "key": "panel",
-   "run": 1,
-   "questions": [
-    "Your grandnephew broke the tarnished silver lathi you won in 1952. Look at that fool, Ratan.",
-    "The stray black cat you fed for twelve years vanished after the monsoon. Tell that to your mother, Moni.",
-    "The rusted iron ceiling fan above you is spinning backward on its own. Turn around slowly, Bhola.",
-    "You spotted the glowing red bindi in the dark behind the door. Lean close and speak to Bela.",
-    "Your prize-winning dried mango slice floated up and kissed the ceiling. Laugh out loud, Jethu."
-   ],
-   "closing": "Champa, your hacking laugh over that floating dried mango was perfect, yet that breathless fear of the oil-stained fan feels slightly off-key, darling."
-  },
-  "judge-0": {
-   "key": "p2e288fc079d8fa836552616",
-   "text": "আরে রতন, তোর হাতের ওই ঘামে ভরা আঙুল দিয়ে আমার 1952-এর রুপোটা ভাঙলি! ধুর!",
-   "lang": "bn-IN",
-   "voice": "roopa_bn_conversational",
-   "model": "latest",
-   "delivery": "angry",
-   "seconds": 7.36,
-   "ms": 1586,
-   "lufs": -18,
-   "check": {
-    "heard": "আরে রতন তোর হাতের ওই ঘামে ভরা আঙুল দিয়ে আমার উনিশশো বাহান্ন এর রুপোটা ভাঙলি ধুর",
-    "missed": [],
-    "words": "right",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "Your grandnephew broke the tarnished silver lathi you won in 1952. Look at that fool, Ratan.",
-    "reply": "আরে রতন, তোর হাতের ওই ঘামে ভরা আঙুল দিয়ে আমার 1952-এর রুপোটা ভাঙলি! ধুর!",
-    "en": "Hey Ratan, you ruined my 1952 silver lathi with those sweaty fingers of yours! Ugh!",
-    "reaction": "Only a true dadi would call that sweat-soaked ruin ghina, giving the gold star.",
-    "feeling": 9,
-    "belief": 9
-   }
-  },
-  "judge-1": {
-   "key": "pcdbf11892ca32547913ac1c",
-   "text": "আরে মণি রে, তোর ওই শুকনো মাছের কাঁটার গন্ধটাই তো মোর গায়ে লেগে রইল!",
-   "lang": "bn-IN",
-   "voice": "roopa_bn_conversational",
-   "model": "latest",
-   "delivery": "sad",
-   "seconds": 6,
-   "ms": 1007,
-   "lufs": -18,
-   "check": {
-    "heard": "আরে মনি রে তোর ওই শুকনো মাছের কাঁটার গন্ধটাই তো মোর গায়ে লেগে রইলো",
-    "missed": [],
-    "words": "right",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "The stray black cat you fed for twelve years vanished after the monsoon. Tell that to your mother, Moni.",
-    "reply": "আরে মণি রে, তোর ওই শুকনো মাছের কাঁটার গন্ধটাই তো মোর গায়ে লেগে রইল!",
-    "en": "Hey Moni, that smell of your dried fish bones is still stuck to me!",
-    "reaction": "Arre, this reeks of fish and regret, it clutches my heart like wet ash!",
-    "feeling": 8,
-    "belief": 7
-   }
-  },
-  "judge-2": {
-   "key": "pf91c4380f62f450805d94c8",
-   "text": "আরে ভোলার কপালে কী পাপ রে বাপ! পিছন ফিরতেই লোহার পাখার তেল-দোস্ত গন্ধ... ছ্যাঁক করে এক লহমায় আমাকে ঝুলিয়ে দেবে!",
-   "lang": "bn-IN",
-   "voice": "roopa_bn_conversational",
-   "model": "latest",
    "delivery": "fear",
-   "seconds": 10.48,
-   "ms": 1692,
+   "seconds": 5.2,
+   "ms": 1185,
    "lufs": -18,
    "check": {
-    "heard": "আরে ভোলার কপালে কি পাপ রে বাপ পিছন ফিরতেই লোহার পাখার তেলদোস্ত গন্ধ ছ্যাঁক করে এক লহমায় আমাকে ঝুলিয়ে দেবে",
-    "missed": [
-     3
-    ],
-    "words": "unsure",
-    "by": "Prism"
-   },
-   "turn": {
-    "run": 1,
-    "question": "The rusted iron ceiling fan above you is spinning backward on its own. Turn around slowly, Bhola.",
-    "reply": "আরে ভোলার কপালে কী পাপ রে বাপ! পিছন ফিরতেই লোহার পাখার তেল-দোস্ত গন্ধ... ছ্যাঁক করে এক লহমায় আমাকে ঝুলিয়ে দেবে!",
-    "en": "Oh, what sin is on Bhola's forehead! As soon as I turn around, the oil-stained smell of the iron fan... it'll snatch me up in one breath and hang me!",
-    "reaction": "Oil stains on a rusted fan make no sense, bhau, unless you personally cleaned it yesterday.",
-    "feeling": 3,
-    "belief": 2
-   }
-  },
-  "judge-3": {
-   "key": "pcff2079fad575f4c55b2677",
-   "text": "আরে রে বেলা! তোর ওই জ্বলন্ত লাল টিপটা দেখলে তো আমার হাতের কাঁপুনি পায়ে এসে পড়ল, ধুর!",
-   "lang": "bn-IN",
-   "voice": "roopa_bn_conversational",
-   "model": "latest",
-   "delivery": "whisper",
-   "seconds": 8.4,
-   "ms": 1814,
-   "lufs": -19,
-   "check": {
-    "heard": "আরে রে বেলা তোর ওই জ্বলন্ত লাল টিপটা দেখলে তো আমার হাতের কাঁপুনি পায়ে এসে পড়ল ধুর",
+    "heard": "वर कोण हाय रं शिडी तर माझ्या हातात हाय अन ह्या आकड्यात माझं वय कसं आलं",
     "missed": [],
     "words": "right",
     "by": "Saaras"
    },
    "turn": {
     "run": 1,
-    "question": "You spotted the glowing red bindi in the dark behind the door. Lean close and speak to Bela.",
-    "reply": "আরে রে বেলা! তোর ওই জ্বলন্ত লাল টিপটা দেখলে তো আমার হাতের কাঁপুনি পায়ে এসে পড়ল, ধুর!",
-    "en": "Oh Bela! Seeing that burning red bindi made my hand shake and crawl right down to my feet, pfft!",
-    "reaction": "Your 2 words a second pace wasted that 19 dB swing, Bela.",
-    "feeling": 3,
-    "belief": 5
+    "ask": "ఏవయ్యా, scoreboard మీద నంబర్లు వాటంతట అవే మారిపోతున్నాయి! పోయిన season నుంచి పైకి ఎవరూ ఎక్కలేదు కదా! గట్టిగా అడుగు దాన్ని!",
+    "askEn": "Yevayya, the numbers on the scoreboard are changing by themselves! Nobody's been up there since last season! Ask it, loudly!",
+    "askTake": {
+     "key": "p624fb65fd727b17cdcb7ed0",
+     "text": "ఏవయ్యా, scoreboard మీద నంబర్లు వాటంతట అవే మారిపోతున్నాయి! పోయిన season నుంచి పైకి ఎవరూ ఎక్కలేదు కదా! గట్టిగా అడుగు దాన్ని!",
+     "lang": "te-IN",
+     "voice": "kavitha_te_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 14.08,
+     "ms": 2460,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "वर कोण हाय रं? शिडी तर माझ्या हातात हाय! अन् ह्या आकड्यात माझं वय कसं आलं!",
+    "en": "Who's up there? The ladder's here in my hands! And how did my age get on that board!",
+    "reaction": "దయ్యం కూడా నీ వయసే లెక్కపెడుతోందా! ఇంద, ఇరవై మిరపకాయల పళ్ళెం, నిచ్చెన దిగి తిను!",
+    "reactionEn": "Even the ghost is counting your age! Here, a plate of twenty chillies, get down off that ladder and eat!",
+    "feeling": 8,
+    "belief": 9,
+    "reactTake": {
+     "key": "p4d953a0c1c5a070ce6acfc6",
+     "text": "దయ్యం కూడా నీ వయసే లెక్కపెడుతోందా! ఇంద, ఇరవై మిరపకాయల పళ్ళెం, నిచ్చెన దిగి తిను!",
+     "lang": "te-IN",
+     "voice": "kavitha_te_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.84,
+     "ms": 5439,
+     "lufs": -18,
+     "check": null
+    }
    }
   },
-  "judge-4": {
-   "key": "pc1ddb02cbf9cdfe593c4c98",
-   "text": "আরে সর্বনাশ! তোর আম শুকানি ছাদ ছুঁল রে দাদা! হা হা হা!",
-   "lang": "bn-IN",
-   "voice": "roopa_bn_conversational",
+  "panel-2": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "The missing bails are in the batsman's own pocket, and he's two steps away. Whisper to the scorer.",
+    "The boys used your new Kolhapuri chappals as a wicket, and bowled them to pieces. Shout at the boys.",
+    "The banyan tree you sat under for every final has been cut down, and only the stump is left. Talk to the tree.",
+    "Your own voice is coming out of the loudspeaker, but your mouth is shut. Shout at the loudspeaker.",
+    "Your neighbour's buffalo has hit the winning run with its tail. Tell the whole village."
+   ],
+   "closing": "बरगद आळी बात म्हारै काळजै में बैठगी काका। पण खुद री आवाज सूँ लड़ाई? ओ तो रेत सूँ बाथेड़ो करणो है।",
+   "closingEn": "That banyan has settled in my heart, kaka. But picking a fight with your own voice? That's like wrestling the sand.",
+   "closeTake": {
+    "key": "pabd4850c83b2f7b2832df26",
+    "text": "बरगद आळी बात म्हारै काळजै में बैठगी काका। पण खुद री आवाज सूँ लड़ाई? ओ तो रेत सूँ बाथेड़ो करणो है।",
+    "lang": "hi-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 8.72,
+    "ms": 1596,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-2-0": {
+   "key": "pcbdc677e3b49478f9a5b535",
+   "text": "गप ऐक, वर बघू नगंस. बेल्स त्याच्या खिशात हायत. म्हणूनच तर दोन तास झाले आऊट होईना!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
    "model": "latest",
-   "delivery": "happy",
-   "seconds": 6.56,
-   "ms": 1112,
+   "delivery": "whisper",
+   "seconds": 8,
+   "ms": 1828,
    "lufs": -18,
    "check": {
-    "heard": "আরে সর্বনাশ তোর আম শুকানি ছাদ ছুলে রে দাদা হা হা হা",
+    "heard": "गप्प ऐक वर बघू नगस बेल्स त्याच्या खिशात हयात म्हणूनच तर दोन तास झाले आऊट होईना",
+    "missed": [
+     0,
+     8
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "सुणो सा, गुम्योड़ी गिल्लियाँ बल्लेबाज री खुद री जेब में है, अर वो दो पग दूर ई खड़्यो है। scorer नै धीरै सूँ बता द्यो।",
+    "askEn": "Listen, sa. The missing bails are in the batsman's own pocket, and he's only two steps away. Tell the scorer, softly.",
+    "askTake": {
+     "key": "p684c13de534fd0b394c05a5",
+     "text": "सुणो सा, गुम्योड़ी गिल्लियाँ बल्लेबाज री खुद री जेब में है, अर वो दो पग दूर ई खड़्यो है। scorer नै धीरै सूँ बता द्यो।",
+     "lang": "hi-IN",
+     "voice": "roopa_hi_companion",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 7.6,
+     "ms": 1511,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "गप ऐक, वर बघू नगंस. बेल्स त्याच्या खिशात हायत. म्हणूनच तर दोन तास झाले आऊट होईना!",
+    "en": "Listen quietly, don't look up. The bails are in his pocket. That's why he's not been out for two hours!",
+    "reaction": "काका, “गप ऐक” म्हनै दे द्यो। बदळै में चाँदी रो कड़ो ले ल्यो, इत्ती मीठी चुप्पी रेत में कोनी मिलै।",
+    "reactionEn": "Kaka, give me that “listen quietly”. Take a silver bangle for it, you don't find a hush that sweet in the sand.",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "p9c1bdb1b4f812580a659977",
+     "text": "काका, “गप ऐक” म्हनै दे द्यो। बदळै में चाँदी रो कड़ो ले ल्यो, इत्ती मीठी चुप्पी रेत में कोनी मिलै।",
+     "lang": "hi-IN",
+     "voice": "roopa_hi_companion",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.76,
+     "ms": 1769,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-1": {
+   "key": "p105e4d08b788cdf792609c6",
+   "text": "अरं कार्ट्यांनो, त्या चपला हायत, स्टंप न्हाईत! आठशे रुपयाची क्लीन बोल्ड! आता मी अनवाणी फिरू काय?",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 8.64,
+   "ms": 1435,
+   "lufs": -18,
+   "check": {
+    "heard": "अरे कार्ट्यांनो त्या चपला हायत स्टम्प नाहीत आठशे रुपयाची क्लीन बोल्ड आता मी अनवाणी फिरू काय",
     "missed": [
      6
     ],
@@ -586,12 +2424,1059 @@
    },
    "turn": {
     "run": 1,
-    "question": "Your prize-winning dried mango slice floated up and kissed the ceiling. Laugh out loud, Jethu.",
-    "reply": "আরে সর্বনাশ! তোর আম শুকানি ছাদ ছুঁল রে দাদা! হা হা হা!",
-    "en": "Oh my god! Your dried mango slice touched the ceiling, brother! Ha ha ha!",
-    "reaction": "I will sell our crumbling house and buy you a whole orchard of dried mangoes.",
+    "ask": "काय रं गड्या, पोरांनी तुझ्या नव्या कोल्हापुरी चपलांची विकेट केली, अन् बॉल मारून तुकडं केलं! वरड त्यांच्यावर!",
+    "askEn": "What's this, gadya? The boys made a wicket out of your new Kolhapuri chappals, and bowled them to bits! Shout at them!",
+    "askTake": {
+     "key": "pe75b4540a98de68190f55ad",
+     "text": "काय रं गड्या, पोरांनी तुझ्या नव्या कोल्हापुरी चपलांची विकेट केली, अन् बॉल मारून तुकडं केलं! वरड त्यांच्यावर!",
+     "lang": "mr-IN",
+     "voice": "ishita_mr_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.24,
+     "ms": 1587,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "अरं कार्ट्यांनो, त्या चपला हायत, स्टंप न्हाईत! आठशे रुपयाची क्लीन बोल्ड! आता मी अनवाणी फिरू काय?",
+    "en": "You rascals, those are chappals, not stumps! Eight hundred rupees, clean bowled! Do I go about barefoot now?",
+    "reaction": "“क्लीन बोल्ड” म्हणालास अन् अख्ख्या गर्दीनं स्वतःच्या चपला हवेत उडवल्या असत्या गड्या!",
+    "reactionEn": "You said “clean bowled”, and the whole crowd would've thrown its own chappals in the air, gadya!",
     "feeling": 9,
-    "belief": 8
+    "belief": 7,
+    "reactTake": {
+     "key": "pb2d36a2a2b80e9766bc03b5",
+     "text": "“क्लीन बोल्ड” म्हणालास अन् अख्ख्या गर्दीनं स्वतःच्या चपला हवेत उडवल्या असत्या गड्या!",
+     "lang": "mr-IN",
+     "voice": "ishita_mr_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 6,
+     "ms": 1179,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-2": {
+   "key": "p984448366a13a3fd735b68e",
+   "text": "चाळीस फायनल तुझ्या सावलीत बघितल्या रं. आज ऊन लागतंय, अन् वर बघितलं तर नुसतं आभाळ.",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 6.88,
+   "ms": 1745,
+   "lufs": -18,
+   "check": {
+    "heard": "चाळीस फायनल तुझ्या सावलीत बघितल्या रं आज ऊन लागतंय आणि वर बघितलं तर नुसतं आभाळ",
+    "missed": [
+     9
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ए काका, जवना बरगद के नीचे बइठ के तू हर फाइनल देखलऽ, ऊ कट गइल बा। खाली ठूँठ बचल बा। ओकरा से बतियावऽ।",
+    "askEn": "Kaka, the banyan you sat under for every final has been cut down. Only the stump is left. Talk to it.",
+    "askTake": {
+     "key": "pd00e71104e65d321b538e04",
+     "text": "ए काका, जवना बरगद के नीचे बइठ के तू हर फाइनल देखलऽ, ऊ कट गइल बा। खाली ठूँठ बचल बा। ओकरा से बतियावऽ।",
+     "lang": "hi-IN",
+     "voice": "ratan_hi_sports",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.64,
+     "ms": 1455,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "चाळीस फायनल तुझ्या सावलीत बघितल्या रं. आज ऊन लागतंय, अन् वर बघितलं तर नुसतं आभाळ.",
+    "en": "Forty finals I watched in your shade. Today the sun is on me, and when I look up there's only sky.",
+    "reaction": "ए काका, चालीस फाइनल के छाँव! हमार ऑटो में छत बा, आवऽ बइठऽ, भाड़ा ना लागी।",
+    "reactionEn": "Kaka, forty finals of shade! My auto has a roof, come and sit, there's no fare.",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "peb9c6458682cfa54d96a5b7",
+     "text": "ए काका, चालीस फाइनल के छाँव! हमार ऑटो में छत बा, आवऽ बइठऽ, भाड़ा ना लागी।",
+     "lang": "hi-IN",
+     "voice": "ratan_hi_sports",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.24,
+     "ms": 2317,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-3": {
+   "key": "pb39aec8734ae39cebfac3dc",
+   "text": "ए, गप बस! माझं त्वांड बंद हाय, मग ह्यो कोण बोलतुय? अन् उद्याच्या मॅचचा निकाल ह्याला कसा ठावं!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 6.88,
+   "ms": 1661,
+   "lufs": -18,
+   "check": {
+    "heard": "ए गप बस माझं त्वाणं बंद आहे मग ह्यो कोण बोलतोय आणि उद्याच्या मॅचचा निकाल ह्याला कसा ठावं",
+    "missed": [
+     6,
+     11
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ఏందిరా మామ, loudspeaker ల నీ గొంతే వస్తున్నది, కానీ నీ నోరు మూసే ఉన్నది! గట్టిగ అడుగు దాన్ని!",
+    "askEn": "What's this, mama? Your own voice is coming out of the loudspeaker, but your mouth is shut! Ask it, loudly!",
+    "askTake": {
+     "key": "p805ef5090c918c525c81666",
+     "text": "ఏందిరా మామ, loudspeaker ల నీ గొంతే వస్తున్నది, కానీ నీ నోరు మూసే ఉన్నది! గట్టిగ అడుగు దాన్ని!",
+     "lang": "te-IN",
+     "voice": "tarun_te_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 6.8,
+     "ms": 1902,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ए, गप बस! माझं त्वांड बंद हाय, मग ह्यो कोण बोलतुय? अन् उद्याच्या मॅचचा निकाल ह्याला कसा ठावं!",
+    "en": "Hey, be quiet! My mouth is shut, so who's this talking? And how does he know tomorrow's result!",
+    "reaction": "16 dB swing ఉన్నది, గానీ రేపటి result చెప్పే speaker ని తిడుతవా మామ? దానికి encore, నీకు చిరిగిన టికెట్!",
+    "reactionEn": "The swing is 16 dB, but you scold a speaker that knows tomorrow's result, mama? An encore for the speaker, a torn ticket for you!",
+    "feeling": 6,
+    "belief": 4,
+    "reactTake": {
+     "key": "pabbde13db781c64fd0bbcbd",
+     "text": "16 decibel swing ఉన్నది, గానీ రేపటి result చెప్పే speaker ని తిడుతవా మామ? దానికి encore, నీకు చిరిగిన టికెట్!",
+     "lang": "te-IN",
+     "voice": "tarun_te_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.88,
+     "ms": 1554,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-4": {
+   "key": "p975056f056cb413e39d9c04",
+   "text": "गावकऱ्यांनो! म्हशीनं शेपटीनं कव्हर ड्राइव्ह मारला! जिंकलो रं! आज दूध न्हाई, आज पेढं वाटा!",
+   "lang": "mr-IN",
+   "voice": "mukul_mr_stories",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 9.04,
+   "ms": 1993,
+   "lufs": -18,
+   "check": {
+    "heard": "गावकऱ्यांनो म्हशीनं शेपटीनं कवर ड्राइव मारला जिंकलो रं आज दूध नाही आज पेढं वाटा",
+    "missed": [
+     3,
+     10
+    ],
+    "words": "unsure",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ನೋಡಪ್ಪಾ, ನಿನ್ನ ಪಕ್ಕದ ಮನೆ ಎಮ್ಮೆ ಬಾಲದಲ್ಲೇ ಗೆಲ್ಲೋ ರನ್ ಹೊಡೀತು ಕಣೋ! ದಯವಿಟ್ಟು ಇಡೀ ಊರಿಗೆ ಹೇಳು.",
+    "askEn": "Look, dear, your neighbour's buffalo has hit the winning run with her tail! Please tell the whole village.",
+    "askTake": {
+     "key": "p9b03cc8616c4440535a1de0",
+     "text": "ನೋಡಪ್ಪಾ, ನಿನ್ನ ಪಕ್ಕದ ಮನೆ ಎಮ್ಮೆ ಬಾಲದಲ್ಲೇ ಗೆಲ್ಲೋ ರನ್ ಹೊಡೀತು ಕಣೋ! ದಯವಿಟ್ಟು ಇಡೀ ಊರಿಗೆ ಹೇಳು.",
+     "lang": "kn-IN",
+     "voice": "suchitra_kn_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.64,
+     "ms": 2908,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "गावकऱ्यांनो! म्हशीनं शेपटीनं कव्हर ड्राइव्ह मारला! जिंकलो रं! आज दूध न्हाई, आज पेढं वाटा!",
+    "en": "Villagers! The buffalo hit a cover drive with her tail! We've won! No milk today, today hand out pedhas!",
+    "reaction": "ಆಹಾ, ಎಂಥಾ ಕವರ್ ಡ್ರೈವ್! ನಾಳೆ ಎಮ್ಮೆಯನ್ನ ಟೀಗೆ ಕರ್ಕೊಂಡ್ ಬನ್ನಿ, ಪೇಡ ನೀವು ತನ್ನಿ, ಬ್ಯಾಟ್ ನಾನು ಕೊಡ್ತೀನಿ.",
+    "reactionEn": "Oh, what a cover drive! Please bring the buffalo to tea tomorrow. You bring the pedhas, I'll give her a bat.",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "p0dd984360e1cb55ebda4066",
+     "text": "ಆಹಾ, ಎಂಥಾ ಕವರ್ ಡ್ರೈವ್! ನಾಳೆ ಎಮ್ಮೆಯನ್ನ ಟೀಗೆ ಕರ್ಕೊಂಡ್ ಬನ್ನಿ, ಪೇಡ ನೀವು ತನ್ನಿ, ಬ್ಯಾಟ್ ನಾನು ಕೊಡ್ತೀನಿ.",
+     "lang": "kn-IN",
+     "voice": "suchitra_kn_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.84,
+     "ms": 2230,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  }
+ },
+ "dadi-champa": {
+  "panel-0": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "Your grandson chased a gecko straight through your prize rose garland, and now it's flat. Shout at your grandson.",
+    "Your parrot Tapu has flown away and left one green feather on the veranda rail. Talk to the feather.",
+    "You were telling a ghost story in an empty room, and somebody behind you corrected the ending. Talk to whoever is there.",
+    "You've hidden the last sandesh under your pillow, and the whole family is two steps away, looking for it. Whisper to your grandson.",
+    "The ghost from your own story has come down the stairs and asked for a cup of tea. Welcome the ghost."
+   ],
+   "closing": "भूत के चाय पिलावे वाला बात एकदम चौचक दादी! बाकिर बत्ती के बुतवलस, ई सवाल के जवाब अभियो बाकी बा।",
+   "closingEn": "Giving the ghost tea was first class, dadi! But who put out the light? You still owe us that answer.",
+   "closeTake": {
+    "key": "pc1d40c498590fa3838f4796",
+    "text": "भूत के चाय पिलावे वाला बात एकदम चौचक दादी! बाकिर बत्ती के बुतवलस, ई सवाल के जवाब अभियो बाकी बा।",
+    "lang": "hi-IN",
+    "voice": "ritu_hi_customer_warm",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 7.28,
+    "ms": 1749,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-0-0": {
+   "key": "pe6ab5a7e936e6e99208e9df",
+   "text": "ওরে হতভাগা! টিকটিকি ধরতে গিয়ে আমার গোলাপের মালাটা রুটি বানিয়ে দিলি? এবার টিকটিকির গলায় পরাবি?",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 6.96,
+   "ms": 2699,
+   "lufs": -18,
+   "check": {
+    "heard": "ওরে হতভাগা টিকটিকি ধরতে গিয়ে আমার গোলাপের মালাটা রুটি বানিয়ে দিলি এবার টিকটিকির গলায় পড়াবি",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ए दादी, तोहार पोता छिपकली के पीछे दउड़ल, आ इनाम वाला गुलाब के माला रउंद देलस! डाँटऽ ओकरा के!",
+    "askEn": "Dadi, your grandson ran after a gecko and trampled your prize rose garland! Scold him!",
+    "askTake": {
+     "key": "p10ec905293476d12e86dc8f",
+     "text": "ए दादी, तोहार पोता छिपकली के पीछे दउड़ल, आ इनाम वाला गुलाब के माला रउंद देलस! डाँटऽ ओकरा के!",
+     "lang": "hi-IN",
+     "voice": "ritu_hi_customer_warm",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 6.56,
+     "ms": 1928,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ওরে হতভাগা! টিকটিকি ধরতে গিয়ে আমার গোলাপের মালাটা রুটি বানিয়ে দিলি? এবার টিকটিকির গলায় পরাবি?",
+    "en": "You wretch! Chasing a gecko, you've turned my rose garland into a roti? Will you hang it round the gecko's neck now?",
+    "reaction": "माला के रोटी बना देलू दादी! एह पर दू गो गोल्ड स्टार, एगो छिपकली खातिर।",
+    "reactionEn": "You made a roti out of a garland, dadi! Two gold stars for that, and one of them is for the gecko.",
+    "feeling": 8,
+    "belief": 10,
+    "reactTake": {
+     "key": "pf13bfecf037ec158f5acb5e",
+     "text": "माला के रोटी बना देलू दादी! एह पर दू गो गोल्ड स्टार, एगो छिपकली खातिर।",
+     "lang": "hi-IN",
+     "voice": "ritu_hi_customer_warm",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 6,
+     "ms": 2839,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-1": {
+   "key": "pf8c40d74a6cf07ae590bd95",
+   "text": "তুই একা পড়ে রইলি? টাপু রোজ ভোরে আমার নাম ধরে ডাকত। আজ বাড়িটা বড় চুপ রে।",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 7.04,
+   "ms": 1607,
+   "lufs": -18,
+   "check": {
+    "heard": "তুই একা পড়ে রইলি টাপু রোজ ভোরে আমার নাম ধরে ডাকতো আজ বাড়িটা বড় চুপ রে",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "अरे अम्मा, तेरा टपू उड़ गया, बरामदे की रेलिंग पे बस एक हरा पंख छोड़ गया। उस पंख से दो बाताँ कर ले।",
+    "askEn": "Amma, your Tapu has flown away, and left just one green feather on the veranda rail. Have a word with that feather.",
+    "askTake": {
+     "key": "p1f8adaefe52682b2bd4e12d",
+     "text": "अरे अम्मा, तेरा टपू उड़ गया, बरामदे की रेलिंग पे बस एक हरा पंख छोड़ गया। उस पंख से दो बाताँ कर ले।",
+     "lang": "hi-IN",
+     "voice": "mukul_hi_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 8.96,
+     "ms": 2499,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "তুই একা পড়ে রইলি? টাপু রোজ ভোরে আমার নাম ধরে ডাকত। আজ বাড়িটা বড় চুপ রে।",
+    "en": "So you're the one left behind? Tapu called my name every dawn. The house is so quiet today.",
+    "reaction": "“घर बहुत चुप है” बोले अम्मा, और मेरी शाल पत्थर जैसी भारी हो गई। अब मेरे कू कौन उठाए?",
+    "reactionEn": "“The house is so quiet,” you said, amma, and my shawl went heavy as a stone. Who'll lift me up now?",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "p42ecd5b087f84023522a651",
+     "text": "“घर बहुत चुप है” बोले अम्मा, और मेरी शाल पत्थर जैसी भारी हो गई। अब मेरे कू कौन उठाए?",
+     "lang": "hi-IN",
+     "voice": "mukul_hi_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 7.36,
+     "ms": 1806,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-2": {
+   "key": "p142985917259b7fdf64ed86",
+   "text": "কে? কে বলল ওকথা? গল্পের শেষটা তো আমি কাউকে বলিনি! আলোটা, আলোটা কে নেভাল?",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 7.28,
+   "ms": 2764,
+   "lufs": -18,
+   "check": {
+    "heard": "কে কে বলল ও কথা গল্পের শেষটা তো আমি কাউকে বলিনি আলোটা আলোটা কে নেভাল",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "बरं का आजी, तुम्ही रिकाम्या खोलीत भुताची गोष्ट सांगत होतात, आणि मागून कुणीतरी शेवट दुरुस्त केला. विचारा, कोण आहे!",
+    "askEn": "Look here, aji. You were telling a ghost story in an empty room, and somebody behind you corrected the ending. Ask who it is!",
+    "askTake": {
+     "key": "p61c2942a763097160d6b1c9",
+     "text": "बरं का आजी, तुम्ही रिकाम्या खोलीत भुताची गोष्ट सांगत होतात, आणि मागून कुणीतरी शेवट दुरुस्त केला. विचारा, कोण आहे!",
+     "lang": "mr-IN",
+     "voice": "nilesh_mr_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.24,
+     "ms": 1853,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "কে? কে বলল ওকথা? গল্পের শেষটা তো আমি কাউকে বলিনি! আলোটা, আলোটা কে নেভাল?",
+    "en": "Who? Who said that? I've never told anyone how that story ends! The light, who put out the light?",
+    "reaction": "भूत राहिलं बाजूला, तुम्हाला लाईटची काळजी! विजेचं बिल दाखवा आजी, मग बघू.",
+    "reactionEn": "Never mind the ghost, you're worried about the light! Show me the electricity bill, aji, then we'll see.",
+    "feeling": 7,
+    "belief": 4,
+    "reactTake": {
+     "key": "p60ce02bceb958f2bdfac210",
+     "text": "भूत राहिलं बाजूला, तुम्हाला लाईटची काळजी! विजेचं बिल दाखवा आजी, मग बघू.",
+     "lang": "mr-IN",
+     "voice": "nilesh_mr_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 5.6,
+     "ms": 2269,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-3": {
+   "key": "p4a93f8e2cc6d5c0ff0e2ae8",
+   "text": "চুপ! সন্দেশটা আমার বালিশের তলায়। মা জিজ্ঞেস করলে বলবি, ভূতে খেয়েছে। অর্ধেকটা তোর।",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 9.44,
+   "ms": 2530,
+   "lufs": -18.4,
+   "check": {
+    "heard": "চুপ সন্দেশটা আমার বালিশের তলায় মা জিজ্ঞেস করলে বলবি ভূতে খেয়েছে অর্ধেকটা তোর",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ಅಜ್ಜಿ, ಕೊನೆ sandesh ನ ನಿಮ್ಮ ದಿಂಬಿನ ಕೆಳಗೆ ಮುಚ್ಚಿಟ್ಟಿದ್ದೀರಾ, ಮನೆಯವ್ರೆಲ್ಲಾ ಎರಡೇ ಹೆಜ್ಜೆ ದೂರದಲ್ಲಿ ಹುಡುಕ್ತಾವ್ರೆ! ಮೊಮ್ಮಗನಿಗೆ ಮೆಲ್ಲಗೆ ಹೇಳಿ.",
+    "askEn": "Ajji, you've hidden the last sandesh under your pillow, and the whole family's looking for it two steps away! Tell your grandson, softly.",
+    "askTake": {
+     "key": "p9e7b4d5a206567e22c9e381",
+     "text": "ಅಜ್ಜಿ, ಕೊನೆ sandesh ನ ನಿಮ್ಮ ದಿಂಬಿನ ಕೆಳಗೆ ಮುಚ್ಚಿಟ್ಟಿದ್ದೀರಾ, ಮನೆಯವ್ರೆಲ್ಲಾ ಎರಡೇ ಹೆಜ್ಜೆ ದೂರದಲ್ಲಿ ಹುಡುಕ್ತಾವ್ರೆ! ಮೊಮ್ಮಗನಿಗೆ ಮೆಲ್ಲಗೆ ಹೇಳಿ.",
+     "lang": "kn-IN",
+     "voice": "chetan_kn_conversation",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.24,
+     "ms": 1861,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "চুপ! সন্দেশটা আমার বালিশের তলায়। মা জিজ্ঞেস করলে বলবি, ভূতে খেয়েছে। অর্ধেকটা তোর।",
+    "en": "Shh! The sandesh is under my pillow. If your mother asks, say the ghost ate it. Half of it's yours.",
+    "reaction": "1.4 words a second, pitch ಏ ಇಲ್ಲ, ಬರೀ ಉಸಿರು. ಅಜ್ಜಿ, ನೀವು sandesh ಅಲ್ಲ, ಮೀಟರನ್ನೇ ಕದ್ದಿದ್ದೀರಾ.",
+    "reactionEn": "1.4 words a second, no pitch at all, only breath. Ajji, forget the sandesh, you've stolen my meter.",
+    "feeling": 8,
+    "belief": 7,
+    "reactTake": {
+     "key": "p70a01d149064cbd3bd45d14",
+     "text": "1.4 words a second, pitch ಏ ಇಲ್ಲ, ಬರೀ ಉಸಿರು. ಅಜ್ಜಿ, ನೀವು sandesh ಅಲ್ಲ, ಮೀಟರನ್ನೇ ಕದ್ದಿದ್ದೀರಾ.",
+     "lang": "kn-IN",
+     "voice": "chetan_kn_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.8,
+     "ms": 2271,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-0-4": {
+   "key": "p22684b4d5fc4cc292835892",
+   "text": "ওমা, এসো এসো! পঞ্চাশ বছর ধরে তোমার গল্প করছি, আজ এলে! চিনি ক'চামচ দেব?",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 8.24,
+   "ms": 2062,
+   "lufs": -18,
+   "check": {
+    "heard": "ও মা এসো এসো পঞ্চাশ বছর ধরে তোমার গল্প করছি আজ এলে চিনি ক চামচ দেবো",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "હાલો માડી, તમારી જ વાર્તાનું ભૂત સીડી ઊતરીને આવ્યું સે, ને ચા માગે સે! એને આવકારો આપો.",
+    "askEn": "Come on, maadi, the ghost from your very own story has come down the stairs, and he's asking for tea! Welcome him.",
+    "askTake": {
+     "key": "peb57b0f13915bee504aa672",
+     "text": "હાલો માડી, તમારી જ વાર્તાનું ભૂત સીડી ઊતરીને આવ્યું સે, ને ચા માગે સે! એને આવકારો આપો.",
+     "lang": "gu-IN",
+     "voice": "pooja_gu_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 11.28,
+     "ms": 2791,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ওমা, এসো এসো! পঞ্চাশ বছর ধরে তোমার গল্প করছি, আজ এলে! চিনি ক'চামচ দেব?",
+    "en": "Oh my, come in, come in! Fifty years I've been telling your story, and today you come! How many sugars?",
+    "reaction": "હાલો માડી, જો ભૂત બે ચમચી ખાંડ લે તો મારી પૌત્રી હારે સગપણ પાકું! ઘરજમાઈ રાખીશ!",
+    "reactionEn": "Come on, maadi, if the ghost takes two sugars, he's engaged to my granddaughter! He can live with us!",
+    "feeling": 9,
+    "belief": 9,
+    "reactTake": {
+     "key": "pe3a5739521114190ef26f7c",
+     "text": "હાલો માડી, જો ભૂત બે ચમચી ખાંડ લે તો મારી પૌત્રી હારે સગપણ પાકું! ઘરજમાઈ રાખીશ!",
+     "lang": "gu-IN",
+     "voice": "pooja_gu_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.92,
+     "ms": 2329,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "panel-1": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "The stray dog ate all your mishti doi, and now it's wagging its tail in perfect rhythm. Tell the neighbour.",
+    "The old harmonium in the front room has played its last note, and there's only dust under the lid. Talk to the harmonium.",
+    "Your nephew has fried hilsa in the pan you keep only for sweets. Shout at your nephew.",
+    "The fish seller has fallen asleep on your steps, and the cat is two steps away from his basket. Whisper to the cat.",
+    "Every night the chandelier drops one crystal, and tonight it put one back. Talk to the chandelier."
+   ],
+   "closing": "ரசகுல்லாவுல முள்ளு தேடுன வரி பிரமாதம் அம்மா! ஆனா பூனைகூடப் பங்கு பேசுனீங்களே, அந்தக் கணக்கு எனக்குப் புரியல.",
+   "closingEn": "Looking for fish bones in a rasgulla was superb, amma! But going shares with a cat, that's one sum I can't follow.",
+   "closeTake": {
+    "key": "p7f387d62b46f2733ff40271",
+    "text": "ரசகுல்லாவுல முள்ளு தேடுன வரி பிரமாதம் அம்மா! ஆனா பூனைகூடப் பங்கு பேசுனீங்களே, அந்தக் கணக்கு எனக்குப் புரியல.",
+    "lang": "ta-IN",
+    "voice": "gokul_ta_narration",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 8.88,
+    "ms": 2756,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-1-0": {
+   "key": "p2423fff1ea764359d8a375e",
+   "text": "ও দিদি, দেখে যাও! আমার দই খেয়ে কুকুরটা লেজ দিয়ে তবলা বাজাচ্ছে! একটাও তাল কাটেনি!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 8.88,
+   "ms": 1392,
+   "lufs": -18,
+   "check": {
+    "heard": "ও দিদি দেখে যাও আমার দই খেয়ে কুকুরটা লেজ দিয়ে তবলা বাজাচ্ছে একটাও তাল কাটেনি",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "என்னம்மா, அந்தத் தெரு நாய் உங்க mishti doi எல்லாத்தையும் தின்னுட்டு, தாளம் தப்பாம வாலை ஆட்டுதுய்யா! பக்கத்து வீட்டுக்குச் சொல்லுங்க.",
+    "askEn": "Amma, that street dog has eaten all your mishti doi, and now it's wagging its tail without missing a beat! Tell the neighbours.",
+    "askTake": {
+     "key": "p427b4b1b4e7af6406afa797",
+     "text": "என்னம்மா, அந்தத் தெரு நாய் உங்க mishti doi எல்லாத்தையும் தின்னுட்டு, தாளம் தப்பாம வாலை ஆட்டுதுய்யா! பக்கத்து வீட்டுக்குச் சொல்லுங்க.",
+     "lang": "ta-IN",
+     "voice": "gokul_ta_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.32,
+     "ms": 2749,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ও দিদি, দেখে যাও! আমার দই খেয়ে কুকুরটা লেজ দিয়ে তবলা বাজাচ্ছে! একটাও তাল কাটেনি!",
+    "en": "Didi, come and see! The dog ate my doi and now it's playing tabla with its tail! It hasn't missed a beat!",
+    "reaction": "“தபலா” வுக்கு முழு மார்க் அம்மா! அந்த வார்த்தையில கல்கத்தாத் தெருவும் தயிரும் சேந்து மணக்குது.",
+    "reactionEn": "Full marks for “tabla”, amma! That word smells of a Calcutta street and curd, both together.",
+    "feeling": 7,
+    "belief": 9,
+    "reactTake": {
+     "key": "p0836da66afa8812a1a16f02",
+     "text": "“தபலா” வுக்கு முழு மார்க் அம்மா! அந்த வார்த்தையில கல்கத்தாத் தெருவும் தயிரும் சேந்து மணக்குது.",
+     "lang": "ta-IN",
+     "voice": "gokul_ta_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 8.24,
+     "ms": 1333,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-1": {
+   "key": "p5d929042c09b588162d8bbc",
+   "text": "বিয়ের পর প্রথম গানটা তোর সঙ্গেই গেয়েছিলাম। আজ তুই থামলি। আমার গলাটা এবার কে ধরবে রে?",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 8.72,
+   "ms": 1296,
+   "lufs": -18,
+   "check": {
+    "heard": "বিয়ের পর প্রথম গানটা তোর সঙ্গেই গেয়েছিলাম আজ তুই থামলি আমার গলাটা এবার কে ধরবে রে",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "আহা রে, সামনের ঘরের পুরনো হারমোনিয়ামটা তার শেষ সুর বাজিয়ে দিল। ঢাকনার তলায় এখন শুধু ধুলো। ওর সঙ্গে একবার কথা বলো।",
+    "askEn": "Ah, the old harmonium in the front room has played its last note. There's only dust under the lid now. Talk to it once.",
+    "askTake": {
+     "key": "p92be60ad704d60ef92c18a6",
+     "text": "আহা রে, সামনের ঘরের পুরনো হারমোনিয়ামটা তার শেষ সুর বাজিয়ে দিল। ঢাকনার তলায় এখন শুধু ধুলো। ওর সঙ্গে একবার কথা বলো।",
+     "lang": "bn-IN",
+     "voice": "bimal_bn_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 9.36,
+     "ms": 2977,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "বিয়ের পর প্রথম গানটা তোর সঙ্গেই গেয়েছিলাম। আজ তুই থামলি। আমার গলাটা এবার কে ধরবে রে?",
+    "en": "The first song I sang after my wedding, I sang with you. Today you've stopped. Who'll carry my voice now?",
+    "reaction": "আহা, বিয়ের পরের প্রথম গান! এর কাছে আমার নশো মৃত্যু তো নেহাত সর্দি-কাশি।",
+    "reactionEn": "Ah, the first song after the wedding! Next to that, my nine hundred deaths are just a cough and a cold.",
+    "feeling": 9,
+    "belief": 10,
+    "reactTake": {
+     "key": "p381d8b24bb0840e927db3a4",
+     "text": "আহা, বিয়ের পরের প্রথম গান! এর কাছে আমার নশো মৃত্যু তো নেহাত সর্দি-কাশি।",
+     "lang": "bn-IN",
+     "voice": "bimal_bn_suspense",
+     "model": "latest",
+     "delivery": "sad",
+     "seconds": 5.84,
+     "ms": 1783,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-2": {
+   "key": "peb7188e811cc8b749959e00",
+   "text": "ওরে বাঁদর! ওই কড়াইতে রসগোল্লা হয়, আর তুই ইলিশ ভাজলি? এবার রসগোল্লার কাঁটা বাছবে কে?",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 7.76,
+   "ms": 1266,
+   "lufs": -18,
+   "check": {
+    "heard": "ওরে বাঁদর ওই কড়াইতে রসগোল্লা হয় আর তুই ইলিশ ভাজলি এবার রসগোল্লার কাঁটা বাজবে কে",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "अरै दादी, थारे भतीजे नै मिठाई आळी कड़ाही में मछली तल दी! सुणा दे उसनै!",
+    "askEn": "Arre dadi, your nephew has fried fish in the pan you keep for sweets! Give him an earful!",
+    "askTake": {
+     "key": "pa667035b0d3b6a9b53e38e2",
+     "text": "अरै दादी, थारे भतीजे नै मिठाई आळी कड़ाही में मछली तल दी! सुणा दे उसनै!",
+     "lang": "hi-IN",
+     "voice": "simran_hi_social_energetic",
+     "model": "latest",
+     "delivery": "angry",
+     "seconds": 5.2,
+     "ms": 1882,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "ওরে বাঁদর! ওই কড়াইতে রসগোল্লা হয়, আর তুই ইলিশ ভাজলি? এবার রসগোল্লার কাঁটা বাছবে কে?",
+    "en": "You monkey! That pan is for rasgullas, and you fried hilsa in it? Now who'll pick the bones out of the rasgullas?",
+    "reaction": "रसगुल्ले के काँटे! दादी, यो तो एकदम खालिस दूध सै, मलाई ऊपर तै तैरण लाग री सै!",
+    "reactionEn": "Bones in a rasgulla! Dadi, that's absolutely pure milk, the cream is floating on top!",
+    "feeling": 9,
+    "belief": 10,
+    "reactTake": {
+     "key": "p5f54b4b71ef92fd7fc6700b",
+     "text": "रसगुल्ले के काँटे! दादी, यो तो एकदम खालिस दूध सै, मलाई ऊपर तै तैरण लाग री सै!",
+     "lang": "hi-IN",
+     "voice": "simran_hi_social_energetic",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.44,
+     "ms": 1265,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-3": {
+   "key": "p9cdd0e63dcd69c94211a7b1",
+   "text": "শোন মিনি, আস্তে পা ফেল। পেটির টুকরোটা আমার, ল্যাজাটা তোর। জেগে গেলে আমি তোকে চিনি না!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 8.8,
+   "ms": 1726,
+   "lufs": -18,
+   "check": {
+    "heard": "শোন মিনি আস্তে পা ফেল পেটির টুকরোটা আমার ল্যাজাটা তোর জেগে গেলে আমি তোকে চিনি না",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ਓਏ ਬੇਬੇ, ਮੱਛੀ ਵਾਲਾ ਤੁਹਾਡੀਆਂ ਪੌੜੀਆਂ 'ਤੇ ਸੁੱਤਾ ਪਿਆ, ਤੇ ਬਿੱਲੀ ਉਹਦੀ ਟੋਕਰੀ ਤੋਂ ਦੋ ਕਦਮ ਦੂਰ ਐ! ਬਿੱਲੀ ਨੂੰ ਹੌਲੀ ਜਿਹੀ ਕੁਝ ਕਹੋ।",
+    "askEn": "Oye bebe, the fish seller is asleep on your steps, and the cat is two steps from his basket! Say something to the cat, softly.",
+    "askTake": {
+     "key": "p1025d39692ee37c2edf51a7",
+     "text": "ਓਏ ਬੇਬੇ, ਮੱਛੀ ਵਾਲਾ ਤੁਹਾਡੀਆਂ ਪੌੜੀਆਂ 'ਤੇ ਸੁੱਤਾ ਪਿਆ, ਤੇ ਬਿੱਲੀ ਉਹਦੀ ਟੋਕਰੀ ਤੋਂ ਦੋ ਕਦਮ ਦੂਰ ਐ! ਬਿੱਲੀ ਨੂੰ ਹੌਲੀ ਜਿਹੀ ਕੁਝ ਕਹੋ।",
+     "lang": "pa-IN",
+     "voice": "harpreet_pa_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.36,
+     "ms": 2748,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "শোন মিনি, আস্তে পা ফেল। পেটির টুকরোটা আমার, ল্যাজাটা তোর। জেগে গেলে আমি তোকে চিনি না!",
+    "en": "Listen, Mini, tread softly. The belly piece is mine, the tail's yours. If he wakes up, I don't know you!",
+    "reaction": "ਓਏ ਬੇਬੇ, 20 dB ਦਾ ਝੂਲਾ! ਇਹ ਤਾਂ ਬਿੱਲੀਆਂ ਦਾ ਵਿਆਹ ਐ, ਤੇ ਬਰਾਤ ਮੱਛੀ ਲੈ ਕੇ ਭੱਜ ਗਈ!",
+    "reactionEn": "Oye bebe, a 20 dB swing! It's a wedding of cats, and the baraat has run off with the fish!",
+    "feeling": 8,
+    "belief": 7,
+    "reactTake": {
+     "key": "pf7da4b368d929eaee8029f1",
+     "text": "ਓਏ ਬੇਬੇ, 20 decibel ਦਾ ਝੂਲਾ! ਇਹ ਤਾਂ ਬਿੱਲੀਆਂ ਦਾ ਵਿਆਹ ਐ, ਤੇ ਬਰਾਤ ਮੱਛੀ ਲੈ ਕੇ ਭੱਜ ਗਈ!",
+     "lang": "pa-IN",
+     "voice": "harpreet_pa_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 6.72,
+     "ms": 2295,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-1-4": {
+   "key": "pd4c12c6b6af9e4c2c726112",
+   "text": "এই ঝাড়বাতি, কাচটা তো আমি কাল নিজে গঙ্গায় ফেলে এলাম! ওটা ভিজে কেন? কে তুলে আনল?",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 7.2,
+   "ms": 1247,
+   "lufs": -18,
+   "check": {
+    "heard": "এই ঝাড়বাতি কাজটা তো আমি কাল নিজে গঙ্গায় ফেলে এলাম ওটা ভিজে কেন কে তুলে আনলো",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ఏమ్మా, ఆ చాండిలియర్ రోజూ రాత్రి ఒక క్రిస్టల్ పడేస్తుంది కదా, ఈ రాత్రి ఒకటి తిరిగి పెట్టేసిందమ్మా! మాట్లాడు దాంతో!",
+    "askEn": "Listen, amma, that chandelier drops a crystal every night, doesn't it? Tonight it put one back! Talk to it!",
+    "askTake": {
+     "key": "pae3a44d575bde0c5510ef00",
+     "text": "ఏమ్మా, ఆ చాండిలియర్ రోజూ రాత్రి ఒక క్రిస్టల్ పడేస్తుంది కదా, ఈ రాత్రి ఒకటి తిరిగి పెట్టేసిందమ్మా! మాట్లాడు దాంతో!",
+     "lang": "te-IN",
+     "voice": "kavitha_te_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.68,
+     "ms": 2051,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "এই ঝাড়বাতি, কাচটা তো আমি কাল নিজে গঙ্গায় ফেলে এলাম! ওটা ভিজে কেন? কে তুলে আনল?",
+    "en": "Chandelier, I threw that crystal in the Ganga myself yesterday! Why is it wet? Who brought it back?",
+    "reaction": "గంగలో వేసింది తిరిగొచ్చిందా! దానికి వంద మిరపకాయల పచ్చడి, నీకు మాత్రం రెండే, గట్టిగా అరవలేదు కదమ్మా!",
+    "reactionEn": "What you threw in the Ganga came back! A chutney of a hundred chillies for that, and only two for you, because you didn't scream, amma!",
+    "feeling": 6,
+    "belief": 7,
+    "reactTake": {
+     "key": "p7e8d053448bf35b4f211fd4",
+     "text": "గంగలో వేసింది తిరిగొచ్చిందా! దానికి వంద మిరపకాయల పచ్చడి, నీకు మాత్రం రెండే, గట్టిగా అరవలేదు కదమ్మా!",
+     "lang": "te-IN",
+     "voice": "kavitha_te_conversation",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 14.72,
+     "ms": 4749,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "panel-2": {
+   "key": "panel",
+   "run": 1,
+   "moments": [
+    "The landlord is at the door, and you're hiding behind the curtain with his umbrella. Whisper to your granddaughter.",
+    "Your cousin Binod has dusted his scooter with your best Dhakai saree. Shout at Binod.",
+    "The last tram on your street has stopped for good, and you still have tomorrow's ticket in your hand. Talk to the ticket.",
+    "The clock on your wall has been dead for years, and tonight it struck thirteen. Shout at the clock.",
+    "A pumpkin has floated off the kitchen shelf and is dancing slowly in the air. Cheer for the pumpkin."
+   ],
+   "closing": "काल री टिकट आळी बात घणी ऊँडी ही दादीसा। पण छतरी पाछी दे द्यो, मकान मालिक हाल बारै ई ऊभो है!",
+   "closingEn": "That ticket for tomorrow went deep, dadi-sa. But give the umbrella back, the landlord is still standing outside!",
+   "closeTake": {
+    "key": "pd39b548714e408d57f6dc1f",
+    "text": "काल री टिकट आळी बात घणी ऊँडी ही दादीसा। पण छतरी पाछी दे द्यो, मकान मालिक हाल बारै ई ऊभो है!",
+    "lang": "hi-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 8.88,
+    "ms": 3883,
+    "lufs": -18,
+    "check": null
+   }
+  },
+  "judge-2-0": {
+   "key": "pc7882d6ba3ca835bc2ee31a",
+   "text": "চুপ কর মা। বলবি, ঠাকুমা বাড়ি নেই। ছাতার কথা তুললে বলবি, আজ তো রোদ!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "whisper",
+   "seconds": 8.16,
+   "ms": 1938,
+   "lufs": -20.8,
+   "check": {
+    "heard": "চুপ কর মা বলবি ঠাকুমা বাড়ি নেই ছাতার কথা তুললে বলবি আজ তো রোদ",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "सुणो दादीसा, मकान मालिक दरवाजे पर खड़्यो है, अर थे उण री छतरी ले'र पड़दे रे लारै लुक्योड़ा हो। पोती नै धीरै सूँ बता द्यो।",
+    "askEn": "Listen, dadi-sa. The landlord is at the door, and you're hiding behind the curtain with his umbrella. Tell your granddaughter, softly.",
+    "askTake": {
+     "key": "pbb0967d4b9c560c428a1cbd",
+     "text": "सुणो दादीसा, मकान मालिक दरवाजे पर खड़्यो है, अर थे उण री छतरी ले'र पड़दे रे लारै लुक्योड़ा हो। पोती नै धीरै सूँ बता द्यो।",
+     "lang": "hi-IN",
+     "voice": "roopa_hi_companion",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.56,
+     "ms": 3296,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "চুপ কর মা। বলবি, ঠাকুমা বাড়ি নেই। ছাতার কথা তুললে বলবি, আজ তো রোদ!",
+    "en": "Quiet, child. Tell him grandma isn't home. If he brings up the umbrella, say it's sunny today!",
+    "reaction": "“आज तो धूप है” म्हे सोनै रै कड़ै में खरीदूँ दादीसा! इत्तो भोळो झूठ मरुधर में कोनी।",
+    "reactionEn": "“It's sunny today”, I'll buy that for a gold bangle, dadi-sa! There isn't a lie that innocent in the whole desert.",
+    "feeling": 7,
+    "belief": 8,
+    "reactTake": {
+     "key": "p90dfd231484198e870d53b7",
+     "text": "“आज तो धूप है” म्हे सोनै रै कड़ै में खरीदूँ दादीसा! इत्तो भोळो झूठ मरुधर में कोनी।",
+     "lang": "hi-IN",
+     "voice": "roopa_hi_companion",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 5.84,
+     "ms": 2226,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-1": {
+   "key": "p06456b37d9e21c7d7f22f81",
+   "text": "বিনোদ! ওটা আমার ঢাকাই শাড়ি, তোর ঝাড়ন নয়! এবার স্কুটারটাকে ঘোমটা পরিয়ে বিয়ে দেব!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "angry",
+   "seconds": 6.64,
+   "ms": 1730,
+   "lufs": -18,
+   "check": {
+    "heard": "বিনোদ ওটা আমার ঢাকাই শাড়ি তোর ঝাড়ন নয় এবার স্কুটারটাকে ঘোমটা পরিয়ে বিয়ে দেবো",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "काय गं आजी, त्या बिनोदनं तुझ्या ढाकाई साडीनं स्कूटर पुसली की! वरड त्याच्यावर!",
+    "askEn": "What's this, aji? That Binod has wiped his scooter with your Dhakai saree! Shout at him!",
+    "askTake": {
+     "key": "pe55e68f553f9362eed774ef",
+     "text": "काय गं आजी, त्या बिनोदनं तुझ्या ढाकाई साडीनं स्कूटर पुसली की! वरड त्याच्यावर!",
+     "lang": "mr-IN",
+     "voice": "ishita_mr_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 7.12,
+     "ms": 2926,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "বিনোদ! ওটা আমার ঢাকাই শাড়ি, তোর ঝাড়ন নয়! এবার স্কুটারটাকে ঘোমটা পরিয়ে বিয়ে দেব!",
+    "en": "Binod! That's my Dhakai saree, not your duster! Now I'll put a veil on that scooter and marry it off!",
+    "reaction": "स्कूटरला घुंगट! अख्खं गाव फेटं उडवत वरातीत नाचलं असतं आजी!",
+    "reactionEn": "A veil on a scooter! The whole village would've thrown its turbans up and danced in the procession, aji!",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "pd85be67ef0e5f88f699e3a1",
+     "text": "स्कूटरला घुंगट! अख्खं गाव फेटं उडवत वरातीत नाचलं असतं आजी!",
+     "lang": "mr-IN",
+     "voice": "ishita_mr_conversational",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 6.16,
+     "ms": 1372,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-2": {
+   "key": "p250d7e48a82cc72046620e8",
+   "text": "কালকের টিকিট তুই, আর কালই রইল না। ওই ঘণ্টিটা আর বাজবে না রে। তবু তোকে ফেলব না।",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "sad",
+   "seconds": 8.08,
+   "ms": 1536,
+   "lufs": -18,
+   "check": {
+    "heard": "কালকের টিকিট তুই আর কালই রইলো না ওই ঘুনটিটা আর বাজবে না রে তবু তোকে ফেলবো না",
+    "missed": [],
+    "words": "right",
+    "by": "Prism"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ए दादी, तोहरा गली के आखिरी ट्राम हमेसा खातिर बंद हो गइल, आ काल्ह के टिकट अभियो तोहरा हाथ में बा। टिकट से बतियावऽ।",
+    "askEn": "Dadi, the last tram on your street has stopped for good, and tomorrow's ticket is still in your hand. Talk to the ticket.",
+    "askTake": {
+     "key": "p84f765d26d215d2378cba3c",
+     "text": "ए दादी, तोहरा गली के आखिरी ट्राम हमेसा खातिर बंद हो गइल, आ काल्ह के टिकट अभियो तोहरा हाथ में बा। टिकट से बतियावऽ।",
+     "lang": "hi-IN",
+     "voice": "ratan_hi_sports",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.72,
+     "ms": 2164,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "কালকের টিকিট তুই, আর কালই রইল না। ওই ঘণ্টিটা আর বাজবে না রে। তবু তোকে ফেলব না।",
+    "en": "You're tomorrow's ticket, and tomorrow is gone. That bell won't ring again. But I won't throw you away.",
+    "reaction": "ए दादी, एगो बुढ़िया सवारी भी पुरान टिकट देखवले रहली। हम भाड़ा ना लेनी, आज भी ना लेब।",
+    "reactionEn": "Dadi, an old lady in my auto once showed me an old ticket too. I didn't take her fare, and I won't take yours.",
+    "feeling": 8,
+    "belief": 7,
+    "reactTake": {
+     "key": "p0619d5053d1ea0252a91f7c",
+     "text": "ए दादी, एगो बुढ़िया सवारी भी पुरान टिकट देखवले रहली। हम भाड़ा ना लेनी, आज भी ना लेब।",
+     "lang": "hi-IN",
+     "voice": "ratan_hi_sports",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 9.36,
+     "ms": 2859,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-3": {
+   "key": "p4e0b865fd821c98d83df1a2",
+   "text": "থাম! বারোটার পরে আর ঘণ্টা হয় না! তেরো নম্বরটা কার জন্যে বাজালি? বাড়িতে তো আমি একা!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "fear",
+   "seconds": 7.84,
+   "ms": 2445,
+   "lufs": -18,
+   "check": {
+    "heard": "থাম বারোটার পরে আর ঘণ্টা হয় না তেরো নম্বরটা কার জন্যে বাজালি বাড়িতে তো আমি একা",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ఏందమ్మా, ఏండ్ల సంది బందున్న గోడ గడియారం ఈ రాత్రి పదమూడు గంటలు కొట్టింది! గట్టిగ అడుగు దాన్ని!",
+    "askEn": "What's this, amma? The wall clock that's been dead for years struck thirteen tonight! Ask it, loudly!",
+    "askTake": {
+     "key": "p1bce4dd27ff615bc82af738",
+     "text": "ఏందమ్మా, ఏండ్ల సంది బందున్న గోడ గడియారం ఈ రాత్రి పదమూడు గంటలు కొట్టింది! గట్టిగ అడుగు దాన్ని!",
+     "lang": "te-IN",
+     "voice": "tarun_te_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 7.76,
+     "ms": 2160,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "থাম! বারোটার পরে আর ঘণ্টা হয় না! তেরো নম্বরটা কার জন্যে বাজালি? বাড়িতে তো আমি একা!",
+    "en": "Stop! There's no bell after twelve! Who did you strike the thirteenth for? I'm alone in this house!",
+    "reaction": "Pitch 9 semitones ఎగిరింది, అయినా గడియారమే మంచిగ నటించింది అమ్మా! దానికి interval bang, నీకు చిరిగిన టికెట్.",
+    "reactionEn": "The pitch jumped 9 semitones, and still the clock acted better, amma! An interval bang for the clock, a torn ticket for you.",
+    "feeling": 3,
+    "belief": 7,
+    "reactTake": {
+     "key": "pe56fce322d552d018f8b58e",
+     "text": "Pitch 9 semitones ఎగిరింది, అయినా గడియారమే మంచిగ నటించింది అమ్మా! దానికి interval bang, నీకు చిరిగిన టికెట్.",
+     "lang": "te-IN",
+     "voice": "tarun_te_narration",
+     "model": "latest",
+     "delivery": "plain",
+     "seconds": 8.32,
+     "ms": 2787,
+     "lufs": -18,
+     "check": null
+    }
+   }
+  },
+  "judge-2-4": {
+   "key": "pfa067f4d4f1056ea2f5ff73",
+   "text": "বাহ রে কুমড়ো, বাহ! কোমরটা আরেকটু দোলা! এমন নাচলে তোকে ঘণ্টে নয়, থিয়েটারে দেব!",
+   "lang": "bn-IN",
+   "voice": "roopa_bn_conversational",
+   "model": "latest",
+   "delivery": "happy",
+   "seconds": 11.04,
+   "ms": 1918,
+   "lufs": -18,
+   "check": {
+    "heard": "বাহ রে কুমড়ো বাহ কোমরটা আরেকটু দোলা এমন নাচলে তোকে ঘণ্টে নয় থিয়েটারে দেবো",
+    "missed": [],
+    "words": "right",
+    "by": "Saaras"
+   },
+   "turn": {
+    "run": 1,
+    "ask": "ನೋಡಮ್ಮಾ, ನಿಮ್ಮ ಅಡುಗೆಮನೆ ಶೆಲ್ಫಿಂದ ಕುಂಬಳಕಾಯಿ ಹಾರಿ, ಗಾಳೀಲಿ ನಿಧಾನಕ್ಕೆ ಕುಣೀತಾ ಇದೆ! ದಯವಿಟ್ಟು ಅದಕ್ಕೆ ಚಪ್ಪಾಳೆ ತಟ್ಟಿ.",
+    "askEn": "Look, amma, a pumpkin has floated off your kitchen shelf and is dancing slowly in the air! Please clap for it.",
+    "askTake": {
+     "key": "p1a5b8948ff393405b7ce21c",
+     "text": "ನೋಡಮ್ಮಾ, ನಿಮ್ಮ ಅಡುಗೆಮನೆ ಶೆಲ್ಫಿಂದ ಕುಂಬಳಕಾಯಿ ಹಾರಿ, ಗಾಳೀಲಿ ನಿಧಾನಕ್ಕೆ ಕುಣೀತಾ ಇದೆ! ದಯವಿಟ್ಟು ಅದಕ್ಕೆ ಚಪ್ಪಾಳೆ ತಟ್ಟಿ.",
+     "lang": "kn-IN",
+     "voice": "suchitra_kn_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 11.12,
+     "ms": 2195,
+     "lufs": -18,
+     "check": null
+    },
+    "reply": "বাহ রে কুমড়ো, বাহ! কোমরটা আরেকটু দোলা! এমন নাচলে তোকে ঘণ্টে নয়, থিয়েটারে দেব!",
+    "en": "Bravo, pumpkin, bravo! Swing those hips a bit more! Dance like that and it's not the curry for you, it's the theatre!",
+    "reaction": "ಕುಂಬಳಕಾಯಿಗೆ ಥಿಯೇಟರ್ ಆಸೆ ಇದೆ ಅಂದ್ರೆ ನಮ್ಮ ಮನೆಗೆ ಕಳ್ಸಿ, ನಾನು ಭರತನಾಟ್ಯ ಕಲಿಸ್ತೀನಿ. ಗೆಜ್ಜೆ ನೀವೇ ತನ್ನಿ.",
+    "reactionEn": "If the pumpkin dreams of the theatre, please send it to me, I'll teach it Bharatanatyam. Bring your own ankle bells.",
+    "feeling": 9,
+    "belief": 8,
+    "reactTake": {
+     "key": "p47a5c7a2b4929a24adf077d",
+     "text": "ಕುಂಬಳಕಾಯಿಗೆ ಥಿಯೇಟರ್ ಆಸೆ ಇದೆ ಅಂದ್ರೆ ನಮ್ಮ ಮನೆಗೆ ಕಳ್ಸಿ, ನಾನು ಭರತನಾಟ್ಯ ಕಲಿಸ್ತೀನಿ. ಗೆಜ್ಜೆ ನೀವೇ ತನ್ನಿ.",
+     "lang": "kn-IN",
+     "voice": "suchitra_kn_narration",
+     "model": "latest",
+     "delivery": "happy",
+     "seconds": 10.16,
+     "ms": 2997,
+     "lufs": -18,
+     "check": null
+    }
    }
   }
  }

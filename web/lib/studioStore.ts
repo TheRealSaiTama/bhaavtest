@@ -5,15 +5,16 @@ import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Portrait } from "./look";
-import { readPanel, type Panel } from "./judges";
+import { readPanels, type Panel } from "./judges";
 import { CAPS, type Bot, type Refusal, type Take } from "./studio";
 
 /** What we keep about a bot. Clips are kept beside it, so two that finish together can't overwrite each other. */
 export type SavedBot = Omit<Bot, "takes" | "portrait">;
-export interface Owned { bot: Bot; owner: string; hidden: boolean; panel: Panel | null }
+export interface Owned { bot: Bot; owner: string; hidden: boolean; /** One run for each bench of judges. */ panels: (Panel | null)[] }
 /** Pictures and judge turns sit beside the clips, each in its own row, so things that finish at the same moment never overwrite each other. */
 export interface Row { key: string }
-export interface Spend { visitor: string; address: string; bot: string; kind: "build" | "rewrite" | "speech" | "text"; chars: number; dayBuilds: number; /** Leaves enough for the blind test, so nobody can use up a voice and then find it can't be published. */ spare?: number }
+export interface Spend { visitor: string; address: string; bot: string; kind: "build" | "rewrite" | "speech" | "text"; chars: number; dayBuilds: number; /** Leaves enough for the blind test, so nobody can use up a voice and then find it can't be published. */ spare?: number; /** The judges have an allowance of their own, so they never eat into a character's stories. */ purse?: "judges" | undefined }
+const allowance = (s: Spend) => (s.purse === "judges" ? { bot: `${s.bot}/judges`, most: CAPS.judgeChars, day: CAPS.dayChars - CAPS.castingFirst } : { bot: s.bot, most: CAPS.botChars - (s.spare ?? 0), day: CAPS.dayChars });
 /** A picture is booked as one character of text, which is also how they're counted. */
 export const PICTURE = { kind: "text", chars: 1 } as const;
 
@@ -44,10 +45,11 @@ function sorted(rows: { slot: string; take: unknown }[]) {
   const takes: Record<string, Take> = {}, portrait: Record<string, string> = {}, panel: Record<string, unknown> = {};
   for (const { slot, take } of rows) {
     if (slot.startsWith("face-")) portrait[slot.slice(5)] = (take as Row).key;
-    else if (slot === "panel" || slot.startsWith("judge-")) panel[slot] = take;
+    else if (/^(?:panel|judge)-/.test(slot)) panel[slot] = take;
+    else if (/^(?:panel|(?:ask|react|close)-)/.test(slot)) continue; // the judges' own voices, which their turns already carry
     else takes[slot] = take as Take;
   }
-  return { takes, face: portrait.rest && portrait.talk ? { portrait: portrait as unknown as Portrait } : {}, panel: readPanel(panel) };
+  return { takes, face: portrait.rest && portrait.talk ? { portrait: portrait as unknown as Portrait } : {}, panels: readPanels(panel) };
 }
 
 export const newId = () => [...randomBytes(10)].map((n) => "abcdefghjkmnpqrstuvwxyz23456789"[n % 31]).join("");
@@ -67,8 +69,8 @@ function supabase(url: string, key: string): StudioStore {
       ]);
       const r = ok(row);
       if (!r) return null;
-      const { takes, face, panel } = sorted((ok(clips) ?? []) as { slot: string; take: unknown }[]);
-      return { owner: r.owner, hidden: r.hidden, panel, bot: { ...(r.data as SavedBot), published: r.published, takes, ...face } };
+      const { takes, face, panels } = sorted((ok(clips) ?? []) as { slot: string; take: unknown }[]);
+      return { owner: r.owner, hidden: r.hidden, panels, bot: { ...(r.data as SavedBot), published: r.published, takes, ...face } };
     },
     async save(bot) { ok(await db.from("bots").update({ data: bot, published: bot.published }).eq("id", bot.id)); },
     async recent(n) {
@@ -98,9 +100,9 @@ function supabase(url: string, key: string): StudioStore {
       return data ? Buffer.from(await data.arrayBuffer()) : null;
     },
     async spend(s) {
-      const r = ok(await db.rpc("studio_spend", { p_visitor: s.visitor, p_address: s.address, p_bot: s.bot, p_kind: s.kind, p_chars: s.chars,
+      const a = allowance(s), r = ok(await db.rpc("studio_spend", { p_visitor: s.visitor, p_address: s.address, p_bot: a.bot, p_kind: s.kind, p_chars: s.chars,
         p_visitor_builds: CAPS.visitorBuilds, p_address_builds: CAPS.addressBuilds, p_day_builds: s.dayBuilds, p_all_builds: CAPS.allBuilds,
-        p_bot_chars: CAPS.botChars - (s.spare ?? 0), p_day_chars: CAPS.dayChars, p_all_chars: CAPS.allChars })) as { id?: number; why?: Refusal };
+        p_bot_chars: a.most, p_day_chars: a.day, p_all_chars: CAPS.allChars })) as { id?: number; why?: Refusal };
       return r.why ? { why: r.why } : { id: String(r.id) };
     },
     async refund(id) { ok(await db.from("studio_usage").delete().eq("id", Number(id))); },
@@ -127,8 +129,8 @@ function localFiles(): StudioStore {
   return {
     create: (owner, bot) => change((d) => { d.bots[bot.id] = { owner, hidden: false, at: Date.now(), bot }; }),
     async get(id) { const d = await read(), r = d.bots[id]; if (!r) return null;
-      const { takes, face, panel } = sorted(Object.entries(d.clips[id] ?? {}).map(([slot, take]) => ({ slot, take })));
-      return { owner: r.owner, hidden: r.hidden, panel, bot: { ...r.bot, takes, ...face } }; },
+      const { takes, face, panels } = sorted(Object.entries(d.clips[id] ?? {}).map(([slot, take]) => ({ slot, take })));
+      return { owner: r.owner, hidden: r.hidden, panels, bot: { ...r.bot, takes, ...face } }; },
     save: (bot) => change((d) => { if (d.bots[bot.id]) d.bots[bot.id]!.bot = bot; }),
     async recent(n) { return Object.values((await read()).bots).filter((b) => b.bot.published && !b.hidden).sort((a, b) => b.at - a.at).slice(0, n).map(({ bot: b }) => ({ id: b.id, name: b.name, idea: b.idea, track: b.track, style: b.style })); },
     attach: (bot, slot, take) => change((d) => { (d.clips[bot] ??= {})[slot] = take; }),
@@ -146,7 +148,7 @@ function localFiles(): StudioStore {
       const why = refuse(d.usage, s, Date.now());
       if (why) return { why };
       const id = newId();
-      d.usage.push({ ...s, id, at: Date.now() });
+      d.usage.push({ ...s, bot: allowance(s).bot, id, at: Date.now() });
       return { id };
     }),
     refund: (id) => change((d) => { d.usage = d.usage.filter((u) => u.id !== id); }),
@@ -163,9 +165,9 @@ function refuse(usage: (Spend & { at: number })[], s: Spend, now: number): Refus
     if (builds(usage) >= CAPS.allBuilds) return "total";
     if (builds(today) >= s.dayBuilds) return "day";
     if (builds(today.filter((u) => u.visitor === s.visitor)) >= CAPS.visitorBuilds || builds(today.filter((u) => u.address === s.address)) >= CAPS.addressBuilds) return "visitor";
-  } else if (chars(usage.filter((u) => u.bot === s.bot)) + s.chars > CAPS.botChars - (s.spare ?? 0)) return "bot";
+  } else if (chars(usage.filter((u) => u.bot === allowance(s).bot)) + s.chars > allowance(s).most) return "bot";
   if (chars(usage) + s.chars > CAPS.allChars) return "total";
-  if (chars(today) + s.chars > CAPS.dayChars) return "day";
+  if (chars(today) + s.chars > allowance(s).day) return "day";
   return null;
 }
 

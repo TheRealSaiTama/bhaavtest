@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { approves, finished, JUDGES, ruling, type Judge, type Panel, type Turn } from "@/lib/judges";
+import { BENCHES, SEATS, type Judge } from "@/lib/bench";
+import { approves, finished, ruling, type Panel, type Turn } from "@/lib/judges";
 import { readLook } from "@/lib/look";
-import { prime, unlock } from "@/lib/player";
+import { load, prime, unlock } from "@/lib/player";
 import { BELIEF } from "@/lib/score";
 import { language, woman, type Bot, type Take } from "@/lib/studio";
 import { bhaav, type Bhaav } from "@/lib/types";
-import { useDeck } from "@/lib/useDeck";
+import { useCue } from "@/lib/useCue";
 import { Face } from "./Face";
 import { PlayIcon, StopIcon } from "./Icon";
 import { Kinetic } from "./Kinetic";
@@ -16,121 +17,127 @@ import { Said } from "./Said";
 import { Rolling } from "./Stage";
 import { Voice3D } from "./Voice3D";
 
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches, narrow = () => matchMedia("(max-width: 820px)").matches;
 type Step = "idle" | "sitting" | "asking" | "thinking" | "answering" | "marking" | "done";
+interface Ask { ask: string; askEn: string; askTake: Take | null }
 interface Reply { reply: string; en: string; take: Take | null }
-interface Job { voice: Promise<Reply>; turn: Promise<Turn> }
+interface Job { ask: Promise<Ask>; reply: Promise<Reply>; turn: Promise<Turn> }
+interface Close { closing: string; closingEn: string; take: Take | null; audio?: string }
 interface People { published: boolean; listeners: number; feeling: { right: number; of: number }; belief: { of: number; mean: number } }
+type Cue = ReturnType<typeof useCue>;
 
 async function post<T>(path: string, body: object): Promise<T> {
   const r = await fetch(`/api/judges/${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(40_000) }).catch(() => null);
   const data = await r?.json().catch(() => null) as (T & { error?: string }) | null;
-  if (!r?.ok || !data) throw new Error(data?.error ?? "The connection dropped. Press start to carry on.");
+  if (!r?.ok || !data) throw new Error(data?.error ?? "The connection dropped. Press the button to carry on.");
   return data;
 }
-/** One live turn. The voice comes first, and the judge's marks while it's playing. */
-function ask(bot: string, judge: number): Job {
-  let voice!: (r: Reply) => void, turn!: (t: Turn) => void, lost!: (e: Error) => void, mute!: (e: Error) => void;
-  const job: Job = { voice: new Promise((ok, no) => { voice = ok; mute = no; }), turn: new Promise((ok, no) => { turn = ok; lost = no; }) };
-  job.voice.catch(() => {}); job.turn.catch(() => {});
+/** One live turn. Each part can be used the moment it arrives, while the next is still being made. */
+function call(bot: string, bench: number, judge: number): Job {
+  const later = <T,>() => { let ok!: (v: T) => void, no!: (e: Error) => void; const p = new Promise<T>((a, b) => { ok = a; no = b; }); p.catch(() => {}); return { p, ok, no }; };
+  const ask = later<Ask>(), reply = later<Reply>(), turn = later<Turn>();
   void (async () => {
     try {
-      const r = await fetch("/api/judges/turn", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bot, judge }), signal: AbortSignal.timeout(45_000) });
-      if (!r.ok || !r.body) throw new Error(((await r.json().catch(() => null)) as { error?: string } | null)?.error ?? "Sarvam is busy right now. Press start to carry on.");
+      const r = await fetch("/api/judges/turn", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bot, bench, judge }), signal: AbortSignal.timeout(58_000) });
+      if (!r.ok || !r.body) throw new Error(((await r.json().catch(() => null)) as { error?: string } | null)?.error ?? "Sarvam is busy right now. Press the button to carry on.");
       const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
       let text = "";
       const read = (line: string) => {
         if (!line.trim()) return;
-        const m = JSON.parse(line) as Partial<Reply> & { audio?: string; turn?: Turn };
-        if (m.take && m.audio) prime(m.take.key, m.audio);
-        if (m.reply && m.take) voice({ reply: m.reply, en: m.en ?? "", take: m.take });
-        if (m.turn) { voice(m.turn); turn(m.turn); }
+        const m = JSON.parse(line) as { part: string; audio?: string; take?: Take | null; turn?: Turn; error?: string } & Partial<Ask & Reply>;
+        const take = m.part === "turn" ? m.turn?.reactTake : m.take;
+        if (take && m.audio) prime(take.key, m.audio);
+        if (m.part === "ask") ask.ok({ ask: m.ask!, askEn: m.askEn!, askTake: m.take ?? null });
+        else if (m.part === "reply") reply.ok({ reply: m.reply!, en: m.en ?? "", take: m.take ?? null });
+        else if (m.turn) { ask.ok(m.turn); reply.ok(m.turn); turn.ok(m.turn); }
+        else if (m.error) throw new Error(m.error);
       };
       for (;;) { const { value, done } = await reader.read(); text += value ?? ""; const lines = text.split("\n"); text = done ? "" : lines.pop()!; lines.forEach(read); if (done) break; }
-      throw new Error("That judge lost their notes. Press start to carry on."); // only matters if the turn never came
-    } catch (e) { const err = e instanceof Error && e.name === "Error" ? e : new Error("The connection dropped. Press start to carry on."); mute(err); lost(err); }
+      throw new Error("That judge lost their notes. Press the button to carry on."); // only matters if the turn never came
+    } catch (e) { const err = e instanceof Error && e.name === "Error" ? e : new Error("The connection dropped. Press the button to carry on."); ask.no(err); reply.no(err); turn.no(err); }
   })();
-  return job;
+  return { ask: ask.p, reply: reply.p, turn: turn.p };
 }
+const blank = (): (Turn | null)[] => Array.from({ length: SEATS }, () => null);
 
-/** Five judges against one voice. A saved run plays back without calling anyone. */
-export function JudgeLab({ bot, panel: saved, live, back, people }: { bot: Bot; panel: Panel | null; live: boolean; back: { href: string; name: string }; people: People }) {
-  const [panel, setPanel] = useState(saved), [step, setStep] = useState<Step>("idle"), [at, setAt] = useState(-1), [shown, setShown] = useState<(Turn | null)[]>(() => JUDGES.map(() => null));
-  const [question, setQuestion] = useState(""), [reply, setReply] = useState<Reply | null>(null), [trouble, setTrouble] = useState("");
-  const l = language(bot.track)!, look = useMemo(() => bot.look ?? readLook(null, bot.name, woman(bot.voice)), [bot]), run = useRef(0), rows = useRef<(HTMLLIElement | null)[]>([]);
-  const deck = useDeck(useMemo(() => (reply?.take ? [reply.take.key] : []), [reply])), clip = deck.clips?.[0];
-
-  // The reply starts by itself when it has loaded, and the judge waits until it's over.
-  const show = useRef<{ state: "" | "wait" | "on"; end: () => void }>({ state: "", end: () => {} });
-  useEffect(() => {
-    const s = show.current;
-    if (s.state === "wait" && deck.clips) { s.state = "on"; deck.play(0); } else if (s.state === "wait" && deck.failed) { s.state = ""; s.end(); } else if (s.state === "on" && !deck.playing) { s.state = ""; s.end(); }
-  }, [deck]);
+/** Three benches of five against one voice, all of them out loud. A saved run plays back without calling anyone. */
+export function JudgeLab({ bot, panels: saved, live, edited, first, back, people }: { bot: Bot; panels: (Panel | null)[]; live: boolean; edited: boolean; first: number; back: { href: string; name: string }; people: People }) {
+  const [panels, setPanels] = useState(saved), [bench, setBench] = useState(first), panel = panels[bench] ?? null, judges = BENCHES[bench]!.judges;
+  const [step, setStep] = useState<Step>("idle"), [at, setAt] = useState(-1), [shown, setShown] = useState(blank), [trouble, setTrouble] = useState("");
+  const [ask, setAsk] = useState<Ask | null>(null), [reply, setReply] = useState<Reply | null>(null), star = useCue(), judge = useCue();
+  const l = language(bot.track)!, look = useMemo(() => bot.look ?? readLook(null, bot.name, woman(bot.voice)), [bot]), run = useRef(0), rows = useRef<(HTMLLIElement | null)[]>([]), jobs = useRef(new Map<string, Job>());
+  const { deck, clip } = star;
   useEffect(() => () => { run.current++; }, []);
 
-  const jobs = useRef(new Map<number, Job>());
-  const turnOf = useCallback((p: Panel, i: number): Job => {
+  const jobOf = useCallback((p: Panel, b: number, i: number): Job => {
     const t = p.turns[i];
-    if (t) return { voice: Promise.resolve(t), turn: Promise.resolve(t) };
-    let job = jobs.current.get(i);
-    if (!job) { job = ask(bot.id, i); jobs.current.set(i, job); }
+    if (t) { for (const c of [t.askTake, t.take, t.reactTake]) if (c) void load(c.key).catch(() => {}); return { ask: Promise.resolve(t), reply: Promise.resolve(t), turn: Promise.resolve(t) }; }
+    const key = `${b}-${i}`;
+    let job = jobs.current.get(key);
+    if (!job) { job = call(bot.id, b, i); jobs.current.set(key, job); }
     return job;
   }, [bot.id]);
+  function clear() { star.clear(); judge.clear(); setAsk(null); setReply(null); }
 
-  async function start(fresh: boolean) {
+  async function start(b: number, fresh: boolean) {
     unlock();
-    const me = ++run.current, gone = () => run.current !== me, wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
-    deck.stop(); setTrouble(""); setReply(null); setQuestion("");
-    let p = panel, from = 0;
+    const me = ++run.current, gone = () => run.current !== me, wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms)), read = (t: string) => wait(900 + t.length * 38), seats = BENCHES[b]!.judges;
+    clear(); setTrouble(""); setBench(b);
+    let p = panels[b] ?? null;
+    const save = (next: Panel) => setPanels((all) => all.map((x, n) => (n === b ? next : x)));
     try {
       if (live && (fresh || !p)) {
-        setShown(JUDGES.map(() => null)); setAt(-1); setStep("sitting"); jobs.current.clear();
-        const { run: n, questions } = await post<{ run: number; questions: string[] }>("start", { bot: bot.id });
-        p = { run: n, questions, turns: JUDGES.map(() => null), closing: "" };
+        setShown(blank()); setAt(-1); setStep("sitting"); jobs.current.clear();
+        const { run: n, moments } = await post<{ run: number; moments: string[] }>("start", { bot: bot.id, bench: b });
+        p = { run: n, moments, turns: blank(), closing: "", closingEn: "", closeTake: null };
         if (gone()) return;
-        setPanel(p);
+        save(p);
       }
       if (!p) return;
-      const marks: (Turn | null)[] = !fresh && !finished(p) ? [...p.turns] : JUDGES.map(() => null); // carry on from where it broke
-      from = Math.max(0, marks.indexOf(null));
-      setShown(marks);
+      const marks = finished(p) ? blank() : [...p.turns]; // carry on from where it broke
+      setShown([...marks]);
       const keep: Panel = { ...p, turns: [...p.turns] };
-      for (let i = from; i < JUDGES.length; i++) {
-        const q = p.questions[i]!, job = turnOf(keep, i);
-        setAt(i); setReply(null); setStep("asking");
-        if (matchMedia("(max-width: 820px)").matches) rows.current[i]?.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
-        for (let n = 0; n <= q.length && !calm(); n += 2) { setQuestion(q.slice(0, n)); await wait(24); if (gone()) return; }
-        setQuestion(q);
-        await wait(Math.max(700, q.length * 14));
+      for (let i = Math.max(0, marks.indexOf(null)); i < seats.length; i++) {
+        const job = jobOf(keep, b, i);
+        judge.clear(); setAsk(null); setReply(null); setAt(i); setStep("asking");
+        if (narrow()) rows.current[i]?.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+        const q = await job.ask;
+        if (gone()) return;
+        setAsk(q);
+        if (q.askTake) { await judge.say(q.askTake); await wait(260); } else await read(q.ask);
         if (gone()) return;
         setStep("thinking");
-        const said = await job.voice;
+        const said = await job.reply;
         if (gone()) return;
-        if (i + 1 < JUDGES.length) void job.turn.then(() => { if (!gone()) turnOf(keep, i + 1); }).catch(() => {}); // the next judge's turn is made while this one plays
-        const over = new Promise<void>((end) => { show.current = { state: "wait", end }; });
+        if (i + 1 < seats.length) void job.turn.then(() => { if (!gone()) jobOf(keep, b, i + 1); }).catch(() => {}); // the next turn is made while this one plays
         setReply(said); setStep("answering");
-        if (said.take) await over; else await wait(1500);
+        if (said.take) await star.say(said.take); else await read(said.reply);
         if (gone()) return;
         const turn = await job.turn;
         if (gone()) return;
         keep.turns[i] = turn; marks[i] = turn;
-        setPanel({ ...keep, turns: [...keep.turns] }); setShown([...marks]); setStep("marking");
-        await wait(1500 + turn.reaction.length * 32);
+        save({ ...keep, turns: [...keep.turns] }); setShown([...marks]); setStep("marking");
+        if (turn.reactTake) { await judge.say(turn.reactTake); await wait(650); } else await read(turn.reaction);
         if (gone()) return;
       }
       if (live && !keep.closing) {
-        const { closing } = await Promise.race([post<{ closing: string }>("close", { bot: bot.id }).catch(() => ({ closing: "" })), wait(5000).then(() => ({ closing: "" }))]);
+        const late: Close = { closing: "", closingEn: "", take: null }, c = await Promise.race([post<Close>("close", { bot: bot.id, bench: b }), wait(9000).then(() => late)]);
         if (gone()) return;
-        keep.closing = closing; setPanel({ ...keep });
+        if (c.take && c.audio) prime(c.take.key, c.audio);
+        Object.assign(keep, { closing: c.closing, closingEn: c.closingEn, closeTake: c.take }); save({ ...keep });
       }
-      setReply(null); setAt(-1); setStep("done");
-    } catch (e) { if (!gone()) { jobs.current.clear(); setTrouble(e instanceof Error ? e.message : "Something went wrong. Press start to carry on."); setStep("idle"); } }
+      setAsk(null); setReply(null); setAt(-1); setStep("done");
+      if (keep.closeTake) await judge.say(keep.closeTake);
+    } catch (e) { if (!gone()) { jobs.current.clear(); clear(); setTrouble(e instanceof Error ? e.message : "Something went wrong. Press the button to carry on."); setStep("idle"); } }
   }
-  function halt() { run.current++; show.current.state = ""; deck.stop(); setStep("idle"); setAt(-1); setReply(null); }
+  function halt() { run.current++; clear(); setStep("idle"); setAt(-1); }
+  function choose(b: number) { halt(); setTrouble(""); setBench(b); setShown(blank()); }
 
-  const feeling = (step === "answering" || step === "marking" || step === "thinking" ? JUDGES[at]?.wants : null) ?? (step === "done" ? (ruling(shown.filter((t): t is Turn => Boolean(t))).yes >= 3 ? "happy" : "sad") : "plain") as Bhaav;
-  const busy = step !== "idle" && step !== "done", all = shown.every(Boolean) ? (shown as Turn[]) : null, r = all && ruling(all), ready = live || panel;
-  const label = !panel || !panel.turns.some(Boolean) ? "Start the interrogation" : finished(panel) ? (step === "done" ? "Watch it again" : "Start the interrogation") : "Carry on";
+  const turns = shown.filter((t): t is Turn => Boolean(t)), r = turns.length === SEATS ? ruling(turns) : null, busy = step !== "idle" && step !== "done", ready = live || panel;
+  const feeling: Bhaav = step === "answering" || step === "marking" || step === "thinking" ? judges[at]?.wants ?? "plain" : step === "done" && r ? (r.yes >= 3 ? "happy" : "sad") : "plain";
+  const label = finished(panel) ? (step === "done" ? "Watch it again" : "Start the interrogation") : panel?.turns.some(Boolean) ? "Carry on" : "Start the interrogation";
+  const next = step === "done" ? [1, 2].map((n) => (bench + n) % BENCHES.length).find((b) => live || panels[b]) : undefined;
+  const past = panels.flatMap((p, b) => (finished(p) && (b !== bench || step === "done") ? [{ b, ...ruling(p.turns) }] : []));
 
   return (
     <article className="lab" style={{ "--ink": bhaav(feeling).ink, "--on": bhaav(feeling).text } as React.CSSProperties} data-step={step}>
@@ -139,31 +146,38 @@ export function JudgeLab({ bot, panel: saved, live, back, people }: { bot: Bot; 
         <div className="lab-voice"><Voice3D clip={clip} feeling={feeling} ground="#eef0ed" deck={deck} /></div>
         <div className="lab-face"><Face look={look} portrait={bot.portrait} feeling={feeling} mode={deck.playing ? "sound" : "still"} label={`${bot.name}'s face`} /></div>
         <div className="lab-said" aria-live="polite">
-          {reply ? <><Said text={reply.reply} lang={l.code} clip={clip} deck={deck} />{reply.en && <p className="subtitle">{reply.en}</p>}</>
+          {reply && busy ? <><Said text={reply.reply} lang={l.code} clip={clip} deck={deck} />{reply.en && <p className="subtitle">{reply.en}</p>}</>
             : step === "thinking" ? <Rolling>{bot.name} is thinking on their feet</Rolling>
             : step === "sitting" ? <Rolling>The judges are reading the file</Rolling>
-            : busy ? <p className="lab-hint">Listening to {JUDGES[at]?.name}</p>
-            : !ready ? <p className="lab-hint">This voice hasn&apos;t faced the judges yet. Only the person who cast them can call the panel.</p>
-            : step === "done" ? null : <p className="lab-hint">Five judges, one situation each. {bot.name} has to answer out loud and stay in character.</p>}
+            : busy ? <p className="lab-hint">Listening to {judges[at]?.name}, in {judges[at]?.speaks}</p>
+            : !ready ? <p className="lab-hint">This voice hasn&apos;t faced these five yet. Only the person who cast them can call the bench.</p>
+            : step === "done" ? null : <p className="lab-hint">Five judges from five states, each in their own language. {bot.name} answers out loud and has to stay in character.</p>}
           {trouble && <p className="notice" role="alert">{trouble}</p>}
-          {!busy && ready && <div className="row"><button className="lab-start" onClick={() => void start(false)}><PlayIcon />{label}</button>{live && finished(panel) && <button className="plain-button" onClick={() => void start(true)}>Bring new questions</button>}</div>}
-          {busy && <button className="plain-button lab-stop" onClick={halt}><StopIcon /> Stop</button>}
+          {!busy && <div className="row">
+            {next !== undefined && <button className="lab-start" onClick={() => void start(next, false)}><PlayIcon />Face the next bench</button>}
+            {ready && <button className={next === undefined ? "lab-start" : "plain-button"} onClick={() => void start(bench, false)}>{next === undefined && <PlayIcon />}{label}</button>}
+            {live && finished(panel) && <button className="plain-button" onClick={() => void start(bench, true)}>Bring new questions</button>}</div>}
+          {busy && <div className="lab-stop"><button className="plain-button" onClick={() => { judge.skip(); star.skip(); }} disabled={!deck.playing && !judge.deck.playing}>Skip ahead</button><button className="plain-button" onClick={halt}><StopIcon /> Stop</button></div>}
         </div>
       </section>
 
       <section className="bench-side" aria-label="The judges">
-        <ol className="panel-rows">
-          {JUDGES.map((j, i) => <Seat key={j.id} j={j} ref={(n) => { rows.current[i] = n; }} on={at === i} step={step} question={at === i ? question : ""} turn={shown[i] ?? null} bot={bot.name} />)}
+        <div className="benches" role="group" aria-label="Pick a bench">
+          {BENCHES.map((x, b) => <button key={x.name} aria-pressed={b === bench} disabled={busy} onClick={() => choose(b)}><strong>{x.name}</strong><span>{finished(panels[b]) ? "Ready to watch" : live ? "New questions" : "Not called yet"}</span></button>)}
+        </div>
+        <ol className="panel-rows" key={bench}>
+          {judges.map((j, i) => <Seat key={j.id} j={j} ref={(n) => { rows.current[i] = n; }} on={at === i} step={step} ask={at === i ? ask : null} turn={shown[i] ?? null} bot={bot.name} cue={judge} closing={step === "done" && i === 0 && judge.deck.playing} />)}
         </ol>
-        {r && step === "done" && <div ref={(n) => { if (n && matchMedia("(max-width: 820px)").matches) n.scrollIntoView({ block: "end", behavior: calm() ? "auto" : "smooth" }); }} className="ruled" role="status"><p className="ruled-word">{r.word}</p><p className="ruled-votes">{r.yes} of 5 judges said yes</p>{panel?.closing && <p>{panel.closing}</p>}</div>}
+        {r && step === "done" && <div ref={(n) => { if (n && narrow()) n.scrollIntoView({ block: "end", behavior: calm() ? "auto" : "smooth" }); }} className="ruled" role="status"><p className="ruled-word">{r.word}</p><p className="ruled-votes">{r.yes} of 5 judges said yes</p>{panel?.closing && <p><b lang={language(judges[0]!.lang)!.code}>{panel.closing}</b> {panel.closingEn}</p>}</div>}
       </section>
 
       <section className="sides" aria-label="The panel and the public">
         <div className="side ai">
-          <h2>The AI panel</h2>
-          {r ? <><p className="side-number"><strong>{r.total}</strong> of 100</p>
-            <dl><div><dt>Feeling</dt><dd>{r.feeling.toFixed(1)} of 10</dd></div><div><dt>Believable</dt><dd>{r.belief.toFixed(1)} of 10</dd></div><div><dt>Would cast them</dt><dd>{r.yes} of 5 judges</dd></div></dl></> : <p className="side-none">No verdict yet. Press start and let them argue.</p>}
-          <p>All five are Sarvam 105B. They read the words, what Saaras transcribed and what we measured. They can&apos;t hear, so their marks never touch the human score.</p>
+          <h2>The AI judges</h2>
+          {past.length ? <><p className="side-number"><strong>{past.reduce((s, x) => s + x.yes, 0)}</strong> of {past.length * SEATS} said yes</p>
+            <dl>{past.map((x) => <div key={x.b}><dt>{BENCHES[x.b]!.name}</dt><dd>{x.word}, {x.total} of 100</dd></div>)}</dl></> : <p className="side-none">No verdict yet. Press start and let them argue.</p>}
+          <p>All fifteen are Sarvam 105B, and Sarvam&apos;s latest TTS model speaks for them. They read the words, what Saaras transcribed and what we measured. They can&apos;t hear, so their marks never touch the human score.</p>
+          {edited && <p>We rewrote the lines of this ready-made show by hand. The marks are the ones 105B gave each answer. Cast your own voice and nothing is edited.</p>}
         </div>
         <div className="side human">
           <h2>Real people</h2>
@@ -178,16 +192,19 @@ export function JudgeLab({ bot, panel: saved, live, back, people }: { bot: Bot; 
   );
 }
 
-function Seat({ j, on, step, question, turn, bot, ref }: { j: Judge; on: boolean; step: Step; question: string; turn: Turn | null; bot: string; ref: (n: HTMLLIElement | null) => void }) {
-  const [chatter, setChatter] = useState(false), marking = on && step === "marking", asking = on && step === "asking";
-  useEffect(() => { if (!marking) return; setChatter(true); const t = setTimeout(() => setChatter(false), 1700); return () => { clearTimeout(t); setChatter(false); }; }, [marking]);
+function Seat({ j, on, step, ask, turn, bot, cue, closing, ref }: { j: Judge; on: boolean; step: Step; ask: Ask | null; turn: Turn | null; bot: string; cue: Cue; closing: boolean; ref: (n: HTMLLIElement | null) => void }) {
+  const marking = on && step === "marking", code = language(j.lang)!.code, speaking = cue.deck.playing && ((on && (step === "asking" || marking)) || closing);
   const face: Bhaav = turn && (marking || step === "done" || !on) ? (approves(turn) ? "happy" : "confused") : "plain";
+  // While they talk, the words light up with the voice. A line that belongs to another clip is just shown.
+  const line = (text: string, take: Take | null) => (take && cue.take?.key === take.key ? <Said text={text} lang={code} clip={cue.clip} deck={cue.deck} /> : <p className="said" lang={code}>{text}</p>);
   return (
     <li ref={ref} className="seat" data-on={on || undefined} data-done={turn ? true : undefined} style={{ "--ink": j.ink, "--on": j.on } as React.CSSProperties}>
-      <div className="seat-face"><Face look={j.look} portrait={j.portrait} feeling={face} mode={asking || chatter ? "talk" : "still"} label={j.name} rings={false} /></div>
+      <div className="seat-face"><Face look={j.look} portrait={j.portrait} feeling={face} mode={speaking ? "sound" : "still"} label={j.name} rings={false} /></div>
       <div className="seat-body">
-        <p className="seat-name"><strong>{j.name}</strong> <span>{j.lens}</span></p>
-        {on && !marking ? <p className="bubble">{question || "\u00a0"}</p> : turn ? <p className={marking ? "bubble verdict-bubble" : "seat-note"}>{turn.reaction}</p> : <p className="seat-note">{j.bio}</p>}
+        <p className="seat-name"><strong>{j.name}</strong> <span>{j.lens}, from {j.town}</span></p>
+        {on && !marking ? <div className="bubble">{ask ? <>{line(ask.ask, ask.askTake)}<p>{ask.askEn}</p></> : <p>&nbsp;</p>}</div>
+          : turn && marking ? <div className="bubble verdict-bubble">{line(turn.reaction, turn.reactTake)}<p>{turn.reactionEn}</p></div>
+          : turn ? <p className="seat-note">{turn.reactionEn}</p> : <p className="seat-note">{j.bio} Speaks {j.speaks}.</p>}
       </div>
       {turn && <dl className="seat-marks" aria-label={`${j.name}'s marks for ${bot}`}><Mark10 name="Feeling" n={turn.feeling} /><Mark10 name="Believed" n={turn.belief} /></dl>}
     </li>

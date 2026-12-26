@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import panelData from "@/data/panels.json";
 import presetData from "@/data/presets.json";
 import { namesPrivateModel } from "./guard";
-import { readPanel, type Panel } from "./judges";
+import { readPanels, type Panel } from "./judges";
 import { listener, seen } from "./listener";
 import { level, readWav, writeWav } from "./loudness";
 import { checkWords, connected, SarvamFailed, speak, unsafe } from "./sarvam";
@@ -29,24 +29,29 @@ export async function answer(work: () => Promise<object | Response>): Promise<Re
     const out = await work();
     return out instanceof Response ? out : Response.json(out);
   } catch (e) {
-    if (e instanceof Bad) return Response.json({ error: e.message }, { status: 400 });
-    if (e instanceof Refused) return Response.json({ error: REFUSALS[e.why], why: e.why }, { status: 429 });
-    if (e instanceof SarvamFailed && e.kind === "closed") return Response.json({ error: REFUSALS.closed, why: "closed" }, { status: 503 });
-    if (e instanceof SarvamFailed) return Response.json({ error: "Sarvam is busy right now. Try again in a few seconds." }, { status: 503 });
-    console.error(e);
-    return Response.json({ error: "Something went wrong on our side. Try again." }, { status: 500 });
+    const { status, ...body } = explain(e);
+    return Response.json(body, { status });
   }
+}
+/** What a visitor may know about something that went wrong. */
+export function explain(e: unknown): { error: string; why?: string; status: number } {
+  if (e instanceof Bad) return { error: e.message, status: 400 };
+  if (e instanceof Refused) return { error: REFUSALS[e.why], why: e.why, status: 429 };
+  if (e instanceof SarvamFailed && e.kind === "closed") return { error: REFUSALS.closed, why: "closed", status: 503 };
+  if (e instanceof SarvamFailed) return { error: "Sarvam is busy right now. Try again in a few seconds.", status: 503 };
+  console.error(e);
+  return { error: "Something went wrong on our side. Try again.", status: 500 };
 }
 
 /** What the three blind clips cost. Everything except publishing leaves this much untouched. */
 const BLIND = 170;
 /** Runs paid work only after its cost is booked, and gives the cost back if it fails. */
-export async function paid<T>(bot: string, kind: Spend["kind"], chars: number, work: () => Promise<T>, spare = BLIND): Promise<T> {
+export async function paid<T>(bot: string, kind: Spend["kind"], chars: number, work: () => Promise<T>, spare = BLIND, purse?: Spend["purse"]): Promise<T> {
   if (!open()) throw new Refused("closed");
   const head = await headers(), from = (head.get("x-forwarded-for") ?? "local").split(",")[0]!.trim();
   // Scrambled with today's date and a server secret, so it can count but can't be traced back.
   const address = createHash("sha256").update(`${new Date().toISOString().slice(0, 10)}|${process.env.SUPABASE_SERVICE_KEY ?? ""}|${from}`).digest("hex").slice(0, 24);
-  const booked = await studioStore!.spend({ visitor: await listener(), address, bot, kind, chars, dayBuilds: dayBuilds(), spare });
+  const booked = await studioStore!.spend({ visitor: await listener(), address, bot, kind, chars, dayBuilds: dayBuilds(), spare, purse });
   if ("why" in booked) throw new Refused(booked.why);
   try { return await work(); } catch (e) { await studioStore!.refund(booked.id).catch(() => {}); throw e; }
 }
@@ -58,11 +63,11 @@ export async function mineWhole(id: unknown): Promise<Owned> {
   return found;
 }
 /** A page only its owner can see until it's published. Everyone else gets nothing. */
-export async function visible(id: string): Promise<{ bot: Bot; panel: Panel | null; own: boolean } | null> {
+export async function visible(id: string): Promise<{ bot: Bot; panels: (Panel | null)[]; own: boolean } | null> {
   const f = await find(id);
   if (!f) return null;
   const own = Boolean(f.owner) && f.owner === await seen();
-  return f.bot.published || own ? { bot: f.bot, panel: f.panel, own } : null;
+  return f.bot.published || own ? { bot: f.bot, panels: f.panels, own } : null;
 }
 
 /** Text a visitor wrote, checked before it's spoken or shown to anyone. */
@@ -73,7 +78,7 @@ export async function allow(text: string) {
 
 export interface Ask { text: string; track: Track; voice: string; model: StudioModel; delivery: string }
 /** `heard` gets the voice the moment it exists. Saving it and checking the words can happen while people listen. */
-export async function make(bot: string, slot: string, a: Ask, check: boolean, heard?: (take: Take, wav: Buffer) => void, spare?: number): Promise<Take> {
+export async function make(bot: string, slot: string, a: Ask, check: boolean, heard?: (take: Take, wav: Buffer) => void, spare?: number, purse?: Spend["purse"]): Promise<Take> {
   const l = language(a.track)!, voice: Voice = l.voices.find((v) => v.id === a.voice) ?? l.voices[0]!, speaker = a.model === "v3" ? voice.v3 : voice.id;
   const delivery = a.model === "latest" ? a.delivery : "plain";
   const key = createHash("sha256").update([a.model, speaker, l.code, delivery, a.text].join("|")).digest("hex").slice(0, 24);
@@ -89,7 +94,7 @@ export async function make(bot: string, slot: string, a: Ask, check: boolean, he
       const began = performance.now(), raw = await speak(a.text, { lang: l.code, voice: speaker, model: a.model, delivery }), ms = Math.round(performance.now() - began);
       const { audio, rate } = readWav(raw), even = level(audio, rate);
       return [writeWav(even.audio, rate), { key, text: a.text, lang: l.code, voice: voice.id, model: a.model, delivery, seconds: Math.round((audio.length / rate) * 100) / 100, ms, lufs: even.lufs, check: null }] as [Buffer, Take];
-    }, spare);
+    }, spare, purse);
   }
   heard?.(take, wav);
   const [verdict] = await Promise.all([check ? checkWords(wav, a.text, l).catch(() => null) : null, old ? null : studioStore!.putAudio(key, wav)]);
@@ -101,7 +106,7 @@ export async function make(bot: string, slot: string, a: Ask, check: boolean, he
 /** A ready-made voice or a saved one. Hidden bots don't exist as far as anyone can tell. */
 export async function find(id: string): Promise<Owned | null> {
   const ready = presets.find((p) => p.id === id);
-  if (ready) return { bot: ready, owner: "", hidden: false, panel: readPanel(panels[id] ?? {}) };
+  if (ready) return { bot: ready, owner: "", hidden: false, panels: readPanels(panels[id] ?? {}) };
   if (!/^[a-z0-9]{10}$/.test(id)) return null;
   const found = await studioStore?.get(id);
   return found && !found.hidden ? found : null;

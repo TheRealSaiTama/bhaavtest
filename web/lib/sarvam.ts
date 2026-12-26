@@ -34,8 +34,8 @@ async function call(path: string, body: object | FormData, seconds: number): Pro
   }
 }
 
-export async function chat(system: string, user: string, schema: object): Promise<unknown> {
-  const r = await call("/v2/chat/completions", { model: "sarvam-105b-conversations", max_tokens: 1800, temperature: 0.8,
+export async function chat(system: string, user: string, schema: object, temperature = 0.8): Promise<unknown> {
+  const r = await call("/v2/chat/completions", { model: "sarvam-105b-conversations", max_tokens: 1800, temperature,
     messages: [{ role: "system", content: system }, { role: "user", content: user }],
     response_format: { type: "json_schema", json_schema: { name: "bot", schema, strict: true } } }, 14);
   const text = (r.choices as { message?: { content?: string } }[] | undefined)?.[0]?.message?.content ?? "";

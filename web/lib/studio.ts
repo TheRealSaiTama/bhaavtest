@@ -95,7 +95,11 @@ export const DELIVERIES = BHAAV.map((b) => b.id as string);
 export const LIMITS = { idea: 160, prompt: 700, line: 110, story: 170, name: 40 };
 
 // Per day unless it says otherwise. Characters are what Sarvam charges for.
-export const CAPS = { visitorBuilds: 3, addressBuilds: 12, allBuilds: 100, botChars: 1600, dayChars: 20_000, allChars: 50_000 };
+export const CAPS = { visitorBuilds: 3, addressBuilds: 12, allBuilds: 100, botChars: 1600, dayChars: 20_000, allChars: 50_000,
+  /** Everything said in front of the judges for one voice: about three full runs. */
+  judgeChars: 3600,
+  /** The last part of each day's characters is kept for new castings. */
+  castingFirst: 5000 };
 export type Refusal = "visitor" | "day" | "total" | "bot" | "closed";
 export const REFUSALS: Record<Refusal, string> = {
   visitor: "You've built 3 voices today, which is the limit. Your saved voices still play, and so do the four ready-made ones.",

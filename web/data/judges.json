@@ -38,5 +38,85 @@
    "rest": "/f/googly-rest-84ceaaca.webp",
    "talk": "/f/googly-talk-2d8196e4.webp"
   }
+ },
+ "sollmani": {
+  "portrait": {
+   "confused": "/f/sollmani-confused-90a5b629.webp",
+   "happy": "/f/sollmani-happy-8edc80d7.webp",
+   "rest": "/f/sollmani-rest-5968910d.webp",
+   "talk": "/f/sollmani-talk-1f030b44.webp"
+  }
+ },
+ "nibaran": {
+  "portrait": {
+   "confused": "/f/nibaran-confused-fd3e4207.webp",
+   "happy": "/f/nibaran-happy-d591053d.webp",
+   "rest": "/f/nibaran-rest-8ba16cc8.webp",
+   "talk": "/f/nibaran-talk-23632c98.webp"
+  }
+ },
+ "bimla": {
+  "portrait": {
+   "confused": "/f/bimla-confused-7c2cfa56.webp",
+   "happy": "/f/bimla-happy-b2e2373f.webp",
+   "rest": "/f/bimla-rest-1e699251.webp",
+   "talk": "/f/bimla-talk-0dbb26b2.webp"
+  }
+ },
+ "balkar": {
+  "portrait": {
+   "confused": "/f/balkar-confused-20bc328b.webp",
+   "happy": "/f/balkar-happy-3d744468.webp",
+   "rest": "/f/balkar-rest-4488d2ac.webp",
+   "talk": "/f/balkar-talk-517353cf.webp"
+  }
+ },
+ "mirchi": {
+  "portrait": {
+   "confused": "/f/mirchi-confused-9f11e065.webp",
+   "happy": "/f/mirchi-happy-c9161777.webp",
+   "rest": "/f/mirchi-rest-d710f4c9.webp",
+   "talk": "/f/mirchi-talk-d710c6e6.webp"
+  }
+ },
+ "kesar": {
+  "portrait": {
+   "confused": "/f/kesar-confused-26713c56.webp",
+   "happy": "/f/kesar-happy-245c1c89.webp",
+   "rest": "/f/kesar-rest-2d304d23.webp",
+   "talk": "/f/kesar-talk-dc8432f1.webp"
+  }
+ },
+ "surekha": {
+  "portrait": {
+   "confused": "/f/surekha-confused-a28a6c92.webp",
+   "happy": "/f/surekha-happy-1ea31d0b.webp",
+   "rest": "/f/surekha-rest-46581778.webp",
+   "talk": "/f/surekha-talk-36920dca.webp"
+  }
+ },
+ "lallan": {
+  "portrait": {
+   "confused": "/f/lallan-confused-8b9b01a4.webp",
+   "happy": "/f/lallan-happy-f15b5098.webp",
+   "rest": "/f/lallan-rest-1ba475d7.webp",
+   "talk": "/f/lallan-talk-99a17668.webp"
+  }
+ },
+ "srinu": {
+  "portrait": {
+   "confused": "/f/srinu-confused-7feca0bd.webp",
+   "happy": "/f/srinu-happy-1f82ace3.webp",
+   "rest": "/f/srinu-rest-7123e733.webp",
+   "talk": "/f/srinu-talk-5e732485.webp"
+  }
+ },
+ "ajji": {
+  "portrait": {
+   "confused": "/f/ajji-confused-7b363115.webp",
+   "happy": "/f/ajji-happy-7c13d56c.webp",
+   "rest": "/f/ajji-rest-91173819.webp",
+   "talk": "/f/ajji-talk-5303a576.webp"
+  }
  }
 }

@@ -89,7 +89,8 @@ const STREET: Record<Track, string> = {
 };
 
 export const dialectOf = (idea: string, track: Track) => DIALECTS.find((d) => d.track.includes(track) && d.match.test(idea)) ?? null;
-export function talk(idea: string, track: Track): string {
-  const d = dialectOf(idea, track);
-  return d ? `${d.name}. In this dialect ${d.how}.\nIt sounds like this, and you must never reuse these words as a line: ${d.like}` : `${STREET[track]}.`;
+/** `short` leaves out the list of favourite words. For a single line that list does harm: every Haryanvi reply had ghee in it. */
+export function talk(idea: string, track: Track, short = false): string {
+  const d = dialectOf(idea, track), how = d && (short ? d.how.replace(/\.? ?Words?: [^.]*/, "").replace(/ दुपारी [^.]*\. Rules for everything\./, "") : d.how);
+  return d ? `${d.name}. In this dialect ${how}.\nIt sounds like this, and you must never reuse these words as a line: ${d.like}` : `${STREET[track]}.`;
 }
