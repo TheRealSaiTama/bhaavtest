@@ -3,8 +3,11 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Feelings } from "@/components/Feelings";
 import { Machine } from "@/components/Machine";
+import { StudioDoor } from "@/components/StudioDoor";
 import { bank } from "@/lib/bank";
 import { store } from "@/lib/store";
+import { language } from "@/lib/studio";
+import { open, presets } from "@/lib/studioServer";
 import { USUAL } from "@/lib/types";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -24,7 +27,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
   return (
     <>
-      <Machine key={tracks.join()} questions={round} available={bank.tracks()} speaks={tracks} source="arena" sample={one?.sample} />
+      <Machine key={tracks.join()} questions={round} available={bank.tracks()} speaks={tracks} source="arena" sample={one?.sample} aside={<StudioDoor presets={presets.map(({ id, tag, name, style, track }) => ({ id, name, style, tag: tag ?? "", speaks: language(track)!.name }))} open={open()} />} />
 
       {one && (
         <section className="seven">

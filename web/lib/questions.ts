@@ -102,6 +102,12 @@ export class Bank {
     return round;
   }
 
+  /** One attention check in this language. */
+  check(track: Track, random = Math.random): string | null {
+    const c = shuffle(this.clips.filter((x) => x.suite === "checks" && x.track === track), random)[0];
+    return c ? keyOf(c) : null;
+  }
+
   /** The same voices for everyone who opens it, in a different order each time, so answers pile up on a few clips. */
   together(random = Math.random): Question[] {
     const ask = (c: Clip): Question => ({ q: keyOf(c), kind: "guess", clips: [keyOf(c)] });

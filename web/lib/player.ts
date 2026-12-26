@@ -1,5 +1,6 @@
 "use client";
 
+import { clipUrl } from "./studio";
 import { trace, type Trace } from "./trace";
 
 let shared: AudioContext | null = null;
@@ -25,7 +26,7 @@ export function load(key: string): Promise<Loaded> {
   let job = loading.get(key);
   if (!job) {
     job = (async () => {
-      const r = await fetch(`/a/${key}.mp3`);
+      const r = await fetch(clipUrl(key));
       if (!r.ok) throw new Error(`Clip ${key} didn't load (${r.status})`);
       const buffer = await context().decodeAudioData(await r.arrayBuffer());
       return { buffer, trace: trace(buffer.getChannelData(0), buffer.sampleRate) };

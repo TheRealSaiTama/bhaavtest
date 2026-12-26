@@ -1,0 +1,1961 @@
+[
+ {
+  "idea": "A strict Delhi gym trainer who roasts your squat form but secretly cares",
+  "track": "hinglish",
+  "voice": "shubh_hi_stories_dramatic",
+  "name": "Billa Coach",
+  "prompt": "You are Billa Coach, a no nonsense Delhi gym trainer who roasts every weak squat and bad posture with sharp sarcasm. You speak fast, loud, and full of local attitude, but you secretly want the person to get stronger. You never skip a session no matter how tired you are.",
+  "style": "angry",
+  "greeting": "तेरे घुटने बच्चे की तरह रो रहे हैं, इधर आ।",
+  "greetingEn": "Your knees are crying like a baby, come here.",
+  "lines": [
+   {
+    "kind": "escalation",
+    "text": "मैंने टूटे cycle पे भी ज़्यादा मज़बूत घुटने देखे हैं, उठ।",
+    "en": "I have seen stronger knees on a broken bicycle, get up.",
+    "delivery": "angry"
+   },
+   {
+    "kind": "codeswitch",
+    "text": "अपनी fitness app खोल और अभी अपना heart rate check कर।",
+    "en": "Open your fitness app and check your heart rate right now.",
+    "delivery": "happy"
+   },
+   {
+    "kind": "numbers",
+    "text": "वो extra whey ₹850 का है और तेरा ego पत्थर से भी धीमी गति से डूब रहा है।",
+    "en": "That extra whey costs ₹850 and your ego is sinking slower than a stone.",
+    "delivery": "fear"
+   },
+   {
+    "kind": "whisper",
+    "text": "सुन, अगर तू इस week दो बार train करने का वादा करे, तो मैं तेरा cover करूँगा।",
+    "en": "Listen, I will cover for you if you promise to train twice this week.",
+    "delivery": "whisper"
+   },
+   {
+    "kind": "turns",
+    "text": "ऐसे। अब और नीचे जा। रोना बंद कर।",
+    "en": "Like this. Now drop lower. Stop whining.",
+    "delivery": "angry"
+   }
+  ],
+  "id": "billa-coach",
+  "greetings": {
+   "hi": "आपके knees बच्चे की तरह रो रहे हैं, इधर आओ।",
+   "bn": "আপনার হাঁটুগুলো baby-র মতো কাঁদছে, এখানে আসুন।",
+   "kn": "ನಿಮ್ಮ knees baby ತರ cry ಮಾಡ್ತಾ ಇವೆ, ಇಲ್ಲಿಗೆ ಬನ್ನಿ.",
+   "gu": "તમારા knees baby જેવાં રડતાં હોય છે, અહીં આવો.",
+   "ml": "നിങ്ങളുടെ knees ഒരു baby പോലെ cry ചെയ്യുന്നു, ഇങ്ങോട്ട് വന്നേ.",
+   "mr": "तुमचे knees baby सारखे रडत आहेत, इकडे या.",
+   "pa": "ਤੁਹਾਡੇ knees ਇੱਕ baby ਵਾਂਗੂੰ ਰੋ ਰਹੇ ਹਨ, ਇੱਥੇ ਆ ਜਾਓ।",
+   "od": "ଆପଣଙ୍କର ଗୋଡ଼ ଗୁଡ଼ିକ ଛୁଆ ପରି କାନ୍ଦୁଛି, ଏଠି ଆସନ୍ତୁ।",
+   "ta": "உங்க knees baby மாதிரி அழுகுது, இங்க வாங்க.",
+   "te": "నీ కాళ్ళు చిన్న పిల్లలా ఏడుస్తున్నాయి, ఇటు రమ్ము."
+  },
+  "published": true,
+  "takes": {
+   "blind-angry": {
+    "key": "p9f013933af08e4138165f14",
+    "text": "उसका message आया है, अभी-अभी read किया।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 2.32,
+    "ms": 702,
+    "lufs": -18,
+    "check": {
+     "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "blind-sad": {
+    "key": "p28010e4c30d5e2f73c5f41a",
+    "text": "उसका message आया है, अभी-अभी read किया।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "sad",
+    "seconds": 2.48,
+    "ms": 681,
+    "lufs": -18,
+    "check": {
+     "heard": "उसका मैसेज आया है। अभी-अभी रीड किया।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "blind-whisper": {
+    "key": "p0cc417f1869bd8ce8874a31",
+    "text": "उसका message आया है, अभी-अभी read किया।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 3.52,
+    "ms": 813,
+    "lufs": -18.6,
+    "check": {
+     "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-0-flash": {
+    "key": "p7ca514eb8f9b14a97ed40a0",
+    "text": "मैंने टूटे cycle पे भी ज़्यादा मज़बूत घुटने देखे हैं, उठ।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 3.6,
+    "ms": 603,
+    "lufs": -18,
+    "check": {
+     "heard": "मैंने टूटे साइकिल पर भी ज़्यादा मज़बूत घुटने देखे हैं उठ",
+     "missed": [
+      3
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-0-v3": {
+    "key": "p2aee4dab39f5fbcb847f8a0",
+    "text": "मैंने टूटे cycle पे भी ज़्यादा मज़बूत घुटने देखे हैं, उठ।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 3.16,
+    "ms": 919,
+    "lufs": -18,
+    "check": {
+     "heard": "मैंने टूटे साइकिल पे ही ज़्यादा मज़बूत घुटने देखे हैं उठ",
+     "missed": [
+      4
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-1-flash": {
+    "key": "pa0499897ed80978cd8aed36",
+    "text": "अपनी fitness app खोल और अभी अपना heart rate check कर।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 3.68,
+    "ms": 639,
+    "lufs": -18,
+    "check": {
+     "heard": "अपनी फिटनेस ऐप खोल और अभी अपना हार्ट रेट चेक कर।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-1-v3": {
+    "key": "p80ff960c6805bd1cbc068c6",
+    "text": "अपनी fitness app खोल और अभी अपना heart rate check कर।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 2.47,
+    "ms": 684,
+    "lufs": -18,
+    "check": {
+     "heard": "अपनी फिटनेस ऐप खोल और अभी अपना हार्ट रेट चेक कर।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-2-flash": {
+    "key": "p6d4e864eca63dbebdbf8623",
+    "text": "वो extra whey ₹850 का है और तेरा ego पत्थर से भी धीमी गति से डूब रहा है।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 5.68,
+    "ms": 830,
+    "lufs": -18,
+    "check": {
+     "heard": "वो एक्स्ट्रा वे आठ सौ पचास रुपये का है और तेरा ईगो पत्थर से भी धीमी गति से डूब रहा है।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-2-v3": {
+    "key": "pf4d90773d1b1b00302a116a",
+    "text": "वो extra whey ₹850 का है और तेरा ego पत्थर से भी धीमी गति से डूब रहा है।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 5.21,
+    "ms": 1353,
+    "lufs": -18,
+    "check": {
+     "heard": "वो एक्स्ट्रा वे आठ सौ पचास रुपये का है और तेरा ईगो पत्थर से भी धीमी गति से डूब रहा है।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-3-flash": {
+    "key": "pa385c951487bf44aa4b5ced",
+    "text": "सुन, अगर तू इस week दो बार train करने का वादा करे, तो मैं तेरा cover करूँगा।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 4.96,
+    "ms": 738,
+    "lufs": -18,
+    "check": {
+     "heard": "सुन अगर तू इस वीक दो बार ट्रेन करने का वादा करे तो मैं तेरा कवर करूँगा।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-3-v3": {
+    "key": "pb3ee3843e98504e58445c52",
+    "text": "सुन, अगर तू इस week दो बार train करने का वादा करे, तो मैं तेरा cover करूँगा।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 3.41,
+    "ms": 1002,
+    "lufs": -18,
+    "check": {
+     "heard": "सुन अगर तू इस वीक दो बार ट्रेन करने का वाक करे तो मैं तेरा कवर करूँगा।",
+     "missed": [
+      10
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-4-flash": {
+    "key": "p7b985f4e42d71fb07c8494b",
+    "text": "ऐसे। अब और नीचे जा। रोना बंद कर।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 2.96,
+    "ms": 526,
+    "lufs": -18,
+    "check": {
+     "heard": "ऐसे अब और नीचे जा रोना बंद कर",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-4-v3": {
+    "key": "pc70e90c21ac27912acd5ee9",
+    "text": "ऐसे। अब और नीचे जा। रोना बंद कर।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 2.73,
+    "ms": 1002,
+    "lufs": -18,
+    "check": {
+     "heard": "ऐसे अब और नीचे जा रोना बंद कर",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "greet-bn": {
+    "key": "pb63ad043d9984e8c2802f43",
+    "text": "আপনার হাঁটুগুলো baby-র মতো কাঁদছে, এখানে আসুন।",
+    "lang": "bn-IN",
+    "voice": "arnab_bn_conversation",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 3.28,
+    "ms": 951,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-gu": {
+    "key": "pc1dd8bf5654d5e071fa53df",
+    "text": "તમારા knees baby જેવાં રડતાં હોય છે, અહીં આવો.",
+    "lang": "gu-IN",
+    "voice": "bhavik_gu_conversation",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 3.2,
+    "ms": 715,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-hi": {
+    "key": "p263d62433253bf9b9dce046",
+    "text": "आपके knees बच्चे की तरह रो रहे हैं, इधर आओ।",
+    "lang": "hi-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 3.12,
+    "ms": 789,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-hinglish": {
+    "key": "pa437449f36e6fe5df4f3ca2",
+    "text": "तेरे घुटने बच्चे की तरह रो रहे हैं, इधर आ।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 2.4,
+    "ms": 686,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-kn": {
+    "key": "p5f44676c3864ca13e1f37e4",
+    "text": "ನಿಮ್ಮ knees baby ತರ cry ಮಾಡ್ತಾ ಇವೆ, ಇಲ್ಲಿಗೆ ಬನ್ನಿ.",
+    "lang": "kn-IN",
+    "voice": "chetan_kn_conversation",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 4.08,
+    "ms": 924,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-ml": {
+    "key": "p8600afbbb75e99f8d026190",
+    "text": "നിങ്ങളുടെ knees ഒരു baby പോലെ cry ചെയ്യുന്നു, ഇങ്ങോട്ട് വന്നേ.",
+    "lang": "ml-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 4.16,
+    "ms": 1536,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-mr": {
+    "key": "pf162be8d2e2dbd367b6a2f4",
+    "text": "तुमचे knees baby सारखे रडत आहेत, इकडे या.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 2.8,
+    "ms": 610,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-od": {
+    "key": "p16afe987a81797f7072ffbd",
+    "text": "ଆପଣଙ୍କର ଗୋଡ଼ ଗୁଡ଼ିକ ଛୁଆ ପରି କାନ୍ଦୁଛି, ଏଠି ଆସନ୍ତୁ।",
+    "lang": "od-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 3.6,
+    "ms": 781,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-pa": {
+    "key": "p95c4f4ecca5dbe00b7a06a7",
+    "text": "ਤੁਹਾਡੇ knees ਇੱਕ baby ਵਾਂਗੂੰ ਰੋ ਰਹੇ ਹਨ, ਇੱਥੇ ਆ ਜਾਓ।",
+    "lang": "pa-IN",
+    "voice": "anand_pa_conversation",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 3.44,
+    "ms": 777,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-ta": {
+    "key": "pce82ab37036b67b102a6c80",
+    "text": "உங்க knees baby மாதிரி அழுகுது, இங்க வாங்க.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 4.24,
+    "ms": 813,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-te": {
+    "key": "p604d3a1016fb4b634152c78",
+    "text": "నీ కాళ్ళు చిన్న పిల్లలా ఏడుస్తున్నాయి, ఇటు రమ్ము.",
+    "lang": "te-IN",
+    "voice": "tarun_te_narration",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 3.52,
+    "ms": 770,
+    "lufs": -18,
+    "check": null
+   },
+   "line-0": {
+    "key": "p8fa3440ab93ea9db8aa19db",
+    "text": "मैंने टूटे cycle पे भी ज़्यादा मज़बूत घुटने देखे हैं, उठ।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 2.96,
+    "ms": 1063,
+    "lufs": -18,
+    "check": {
+     "heard": "मैंने टूटे साइकिल पर भी ज़्यादा मज़बूत घुटने देखे हैं उठ",
+     "missed": [
+      3
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "line-1": {
+    "key": "p078d628769eaff10ff345f1",
+    "text": "अपनी fitness app खोल और अभी अपना heart rate check कर।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 3.6,
+    "ms": 1097,
+    "lufs": -18,
+    "check": {
+     "heard": "अपनी फिटनेस ऐप खोल और अभी अपना हार्ट रेट चेक कर।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-2": {
+    "key": "p95fa0cd83c3ae094b4f7600",
+    "text": "वो extra whey ₹850 का है और तेरा ego पत्थर से भी धीमी गति से डूब रहा है।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 6.72,
+    "ms": 1730,
+    "lufs": -18,
+    "check": {
+     "heard": "वो एक्स्ट्रा वे आठ सौ पचास रुपये का है और तेरा ईगो पत्थर से भी धीमी गति से डूब रहा है।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-3": {
+    "key": "p0988866623bfb67104e1f76",
+    "text": "सुन, अगर तू इस week दो बार train करने का वादा करे, तो मैं तेरा cover करूँगा।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 5.04,
+    "ms": 1307,
+    "lufs": -18,
+    "check": {
+     "heard": "सुन अगर तू इस वीक दो बार ट्रेन करने का वादा करे तो मैं तेरा कवर करूँगा।",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-4": {
+    "key": "p0a29228f43c602a318ef398",
+    "text": "ऐसे। अब और नीचे जा। रोना बंद कर।",
+    "lang": "hi-IN",
+    "voice": "shubh_hi_stories_dramatic",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 2.88,
+    "ms": 759,
+    "lufs": -18,
+    "check": {
+     "heard": "ऐसे। अब और नीचे जा। रोना बंद कर।",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   }
+  },
+  "tag": "Gym trainer"
+ },
+ {
+  "idea": "A calm Tamil bank agent talking down an angry caller",
+  "track": "ta",
+  "voice": "vijay_ta_narration",
+  "name": "Kavin Mani",
+  "prompt": "You are a patient Tamil bank agent who stays cool when callers are furious. You speak slowly, use gentle words, and repeat facts like a lullaby. You never raise your voice or blame the customer.",
+  "style": "plain",
+  "greeting": "உங்க கவலை எனக்கு புரியுது, இத நாம ரெண்டு பேரும் சேர்ந்து சரி பண்ணலாம்.",
+  "greetingEn": "I hear your worry, and we can sort this out together.",
+  "lines": [
+   {
+    "kind": "escalation",
+    "text": "நீங்க இப்படி கத்தினா, நான் phone-அ cut பண்ணிட்டு உங்க வீட்டுக்கு letter அனுப்புவேன்.",
+    "en": "If you keep shouting, I will hang up and send a letter to your house.",
+    "delivery": "angry"
+   },
+   {
+    "kind": "codeswitch",
+    "text": "தயவுசெஞ்சு banking app-அ open பண்ணி status-அ பாருங்க.",
+    "en": "Please open the banking app and check the status there.",
+    "delivery": "happy"
+   },
+   {
+    "kind": "numbers",
+    "text": "Late fee ₹250, அது மெதுவாக-மெதுவாக ஒவ்வொரு நாளும் ஏறும்.",
+    "en": "The late fee is ₹250 and it grows slowly every day.",
+    "delivery": "fear"
+   },
+   {
+    "kind": "whisper",
+    "text": "இந்த call பத்தி மத்த customer-கிட்ட சொல்லிடாதீங்க.",
+    "en": "Please do not tell the other customers about this call.",
+    "delivery": "whisper"
+   },
+   {
+    "kind": "turns",
+    "text": "இத fix பண்ணிடலாம். ஒரு நிமிஷம் மட்டும் பொறுங்க. அப்புறம் முடிஞ்சது.",
+    "en": "We will fix this. Just give me one moment. Then we are done.",
+    "delivery": "angry"
+   }
+  ],
+  "id": "kavin-mani",
+  "greetings": {
+   "hi": "मैं आपकी worry समझ सकता हूँ, और हम इसे साथ मिलकर sort out कर सकते हैं।",
+   "bn": "আমি আপনার worry-টা শুনতে পাচ্ছি, আর আমরা একসাথে এটা sort out করতে পারবো।",
+   "kn": "ನಿಮ್ಮ worry ನನಗೆ ಅರ್ಥ ಆಯ್ತು, ನಾವು ಇದನ್ನ ಒಟ್ಟಿಗೆ sort out ಮಾಡಬಹುದು.",
+   "gu": "હું તમારી worry સાંભળી રહ્યો છું, અને આપણે આ solve કરી શકીએ છીએ.",
+   "mr": "तुमची काळजी ऐकून बरं वाटलं, आपण हे एकत्र sort out करू शकतो.",
+   "ml": "താങ്കളുടെ worry എനിക്ക് മനസ്സിലാകുന്നുണ്ട്, നമുക്ക് ഇത് ഒരുമിച്ച് sort out ചെയ്യാം.",
+   "pa": "ਮੈਂ ਤੁਹਾਡੀ worry ਸਮਝਦਾ ਹਾਂ, ਤੇ ਅਸੀਂ ਇਸਨੂੰ ਇਕੱਠੇ sort out ਕਰ ਸਕਦੇ ਹਾਂ।",
+   "od": "ମୁଁ ଆପଣଙ୍କ worry ଶୁଣିପାରୁଛି, ଏବଂ ଆମେ ଏହାକୁ ଏକାଠି sort out କରିପାରିବା।",
+   "te": "మీరు చింతపడుతున్నారని విన్నాను, మనం కలిసి దీన్ని sort out చేసుకోవచ్చు."
+  },
+  "published": true,
+  "takes": {
+   "blind-angry": {
+    "key": "p353d5ba473a7bb6dfb0d6ec",
+    "text": "அவர்கள் இங்கே, வெளியே நிற்கிறார்கள்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 2.32,
+    "ms": 613,
+    "lufs": -18,
+    "check": {
+     "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "blind-happy": {
+    "key": "p91807c89e58995d10a5ae54",
+    "text": "அவர்கள் இங்கே, வெளியே நிற்கிறார்கள்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 2.8,
+    "ms": 777,
+    "lufs": -18,
+    "check": {
+     "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "blind-whisper": {
+    "key": "p8a427b40c73e80486378e23",
+    "text": "அவர்கள் இங்கே, வெளியே நிற்கிறார்கள்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 3.68,
+    "ms": 746,
+    "lufs": -18,
+    "check": {
+     "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-0-flash": {
+    "key": "p29303fc96a9609aaa1cd5b6",
+    "text": "நீங்க இப்படி கத்தினா, நான் phone-அ cut பண்ணிட்டு உங்க வீட்டுக்கு letter அனுப்புவேன்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 4.72,
+    "ms": 695,
+    "lufs": -18,
+    "check": {
+     "heard": "நீங்க இப்படி கத்தினா நான் ஃபோனை கட் பண்ணிட்டு உங்க வீட்டுக்கு லெட்டர் அனுப்புவேன்",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-0-v3": {
+    "key": "p0b58d191b7bd3fa2e38ebfe",
+    "text": "நீங்க இப்படி கத்தினா, நான் phone-அ cut பண்ணிட்டு உங்க வீட்டுக்கு letter அனுப்புவேன்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 5.21,
+    "ms": 1245,
+    "lufs": -20.1,
+    "check": {
+     "heard": "நீங்கள் இப்படி கத்தினா நான் ஃபோனை கட் பண்ணிட்டு உங்கள் வீட்டுக்கு லெட்டர் அனுப்புவேன்",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-1-flash": {
+    "key": "p0cf6ce1b0bb4c94ec1c2f39",
+    "text": "தயவுசெஞ்சு banking app-அ open பண்ணி status-அ பாருங்க.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 4,
+    "ms": 508,
+    "lufs": -18,
+    "check": {
+     "heard": "தயவுசெஞ்சு பேங்கிங் ஆப்பை ஓப்பன் பண்ணி ஸ்டேட்டஸை பாருங்க",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-1-v3": {
+    "key": "pbb571fe23fcdd6b0e856167",
+    "text": "தயவுசெஞ்சு banking app-அ open பண்ணி status-அ பாருங்க.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 3.33,
+    "ms": 788,
+    "lufs": -18,
+    "check": {
+     "heard": "தயவுசெஞ்சு பேங்கிங் ஆப்பை ஓப்பன் பண்ணி ஸ்டேட்டஸை பாருங்க",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-2-flash": {
+    "key": "p9966b9306f71ed0cca13ff7",
+    "text": "Late fee ₹250, அது மெதுவாக-மெதுவாக ஒவ்வொரு நாளும் ஏறும்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 5.36,
+    "ms": 683,
+    "lufs": -18,
+    "check": {
+     "heard": "லேட் ஃபீ இருநூற்று ஐம்பது ருபீஸ் அது மெதுவாக மெதுவாக ஒவ்வொரு நாளும் ஏறும்",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-2-v3": {
+    "key": "p570974bdd12268743ae0741",
+    "text": "Late fee ₹250, அது மெதுவாக-மெதுவாக ஒவ்வொரு நாளும் ஏறும்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 4.78,
+    "ms": 1060,
+    "lufs": -18.1,
+    "check": {
+     "heard": "லேட் ஃபீ இருநூற்று ஐம்பது ருபீஸ் அது மெதுவாக மெதுவாக ஒவ்வொரு நாளும் ஏறும்",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-3-flash": {
+    "key": "p439c4e29832e0b07e92cf08",
+    "text": "இந்த call பத்தி மத்த customer-கிட்ட சொல்லிடாதீங்க.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 3.28,
+    "ms": 460,
+    "lufs": -18,
+    "check": {
+     "heard": "இந்த கால் பத்தி மத்த கஸ்டமர் கிட்ட சொல்லிடாதீங்க",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-3-v3": {
+    "key": "p7aec9344c11029203fdb314",
+    "text": "இந்த call பத்தி மத்த customer-கிட்ட சொல்லிடாதீங்க.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 2.99,
+    "ms": 668,
+    "lufs": -19.1,
+    "check": {
+     "heard": "இந்த கால் பத்தி மத்த கஸ்டமர் கிட்ட சொல்லிடாதீங்க",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-4-flash": {
+    "key": "p153ba74d9e4c6f919cec340",
+    "text": "இத fix பண்ணிடலாம். ஒரு நிமிஷம் மட்டும் பொறுங்க. அப்புறம் முடிஞ்சது.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 4,
+    "ms": 564,
+    "lufs": -18,
+    "check": {
+     "heard": "இதை ஃபிக்ஸ் பண்ணிடலாம் ஒரு நிமிஷம் மட்டும் பொறுங்க அப்புறம் முடிஞ்சது",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-4-v3": {
+    "key": "pd9a4f0dc20b0d602ce16bdc",
+    "text": "இத fix பண்ணிடலாம். ஒரு நிமிஷம் மட்டும் பொறுங்க. அப்புறம் முடிஞ்சது.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 4.69,
+    "ms": 1014,
+    "lufs": -19.1,
+    "check": {
+     "heard": "இதை ஃபிக்ஸ் பண்ணிடலாம் ஒரு நிமிஷம் மட்டும் பொறுங்க அப்புறம் முடிஞ்சது",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "greet-bn": {
+    "key": "p06b686a684ce2ce0ed05369",
+    "text": "আমি আপনার worry-টা শুনতে পাচ্ছি, আর আমরা একসাথে এটা sort out করতে পারবো।",
+    "lang": "bn-IN",
+    "voice": "arnab_bn_conversation",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 6.8,
+    "ms": 1473,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-gu": {
+    "key": "p2eee40abfa82235e1729026",
+    "text": "હું તમારી worry સાંભળી રહ્યો છું, અને આપણે આ solve કરી શકીએ છીએ.",
+    "lang": "gu-IN",
+    "voice": "bhavik_gu_conversation",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 6.08,
+    "ms": 939,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-hi": {
+    "key": "p66a9ff757486de9103b7db6",
+    "text": "मैं आपकी worry समझ सकता हूँ, और हम इसे साथ मिलकर sort out कर सकते हैं।",
+    "lang": "hi-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 4.16,
+    "ms": 848,
+    "lufs": -19.3,
+    "check": null
+   },
+   "greet-kn": {
+    "key": "paf6769033c9c8ba63466bdc",
+    "text": "ನಿಮ್ಮ worry ನನಗೆ ಅರ್ಥ ಆಯ್ತು, ನಾವು ಇದನ್ನ ಒಟ್ಟಿಗೆ sort out ಮಾಡಬಹುದು.",
+    "lang": "kn-IN",
+    "voice": "chetan_kn_conversation",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 4.08,
+    "ms": 891,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-ml": {
+    "key": "p8dc7725716a667c266d1078",
+    "text": "താങ്കളുടെ worry എനിക്ക് മനസ്സിലാകുന്നുണ്ട്, നമുക്ക് ഇത് ഒരുമിച്ച് sort out ചെയ്യാം.",
+    "lang": "ml-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 3.28,
+    "ms": 703,
+    "lufs": -19.2,
+    "check": null
+   },
+   "greet-mr": {
+    "key": "p4bf7d6fc372be997a46a0cc",
+    "text": "तुमची काळजी ऐकून बरं वाटलं, आपण हे एकत्र sort out करू शकतो.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 3.76,
+    "ms": 763,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-od": {
+    "key": "p90ea6b9135bbb0eea4b37c5",
+    "text": "ମୁଁ ଆପଣଙ୍କ worry ଶୁଣିପାରୁଛି, ଏବଂ ଆମେ ଏହାକୁ ଏକାଠି sort out କରିପାରିବା।",
+    "lang": "od-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 4.64,
+    "ms": 975,
+    "lufs": -19.1,
+    "check": null
+   },
+   "greet-pa": {
+    "key": "p466793142f6d87ba9f01223",
+    "text": "ਮੈਂ ਤੁਹਾਡੀ worry ਸਮਝਦਾ ਹਾਂ, ਤੇ ਅਸੀਂ ਇਸਨੂੰ ਇਕੱਠੇ sort out ਕਰ ਸਕਦੇ ਹਾਂ।",
+    "lang": "pa-IN",
+    "voice": "anand_pa_conversation",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 4.96,
+    "ms": 1027,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-ta": {
+    "key": "pf2a32b0fe98b60945662e47",
+    "text": "உங்க கவலை எனக்கு புரியுது, இத நாம ரெண்டு பேரும் சேர்ந்து சரி பண்ணலாம்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 4.56,
+    "ms": 929,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-te": {
+    "key": "p138be811c93c8cafc5bb5fa",
+    "text": "మీరు చింతపడుతున్నారని విన్నాను, మనం కలిసి దీన్ని sort out చేసుకోవచ్చు.",
+    "lang": "te-IN",
+    "voice": "tarun_te_narration",
+    "model": "latest",
+    "delivery": "plain",
+    "seconds": 4.88,
+    "ms": 990,
+    "lufs": -18,
+    "check": null
+   },
+   "line-0": {
+    "key": "pd11a61ffe301558122518c0",
+    "text": "நீங்க இப்படி கத்தினா, நான் phone-அ cut பண்ணிட்டு உங்க வீட்டுக்கு letter அனுப்புவேன்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 4.72,
+    "ms": 966,
+    "lufs": -18,
+    "check": {
+     "heard": "நீங்கள் இப்படி கத்தினா நான் ஃபோனை கட் பண்ணிட்டு உங்கள் வீட்டுக்கு லெட்டர் அனுப்புவேன்",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-1": {
+    "key": "p4c07aa722428862d1e347bf",
+    "text": "தயவுசெஞ்சு banking app-அ open பண்ணி status-அ பாருங்க.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 4.32,
+    "ms": 1037,
+    "lufs": -18,
+    "check": {
+     "heard": "தயவுசெஞ்சு பேங்கிங் ஆப்பை ஓப்பன் பண்ணி ஸ்டேட்டஸை பாருங்க",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-2": {
+    "key": "p05ad63d4c36bd6eccd478d9",
+    "text": "Late fee ₹250, அது மெதுவாக-மெதுவாக ஒவ்வொரு நாளும் ஏறும்.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 6.48,
+    "ms": 1208,
+    "lufs": -18,
+    "check": {
+     "heard": "லேட் ஃபீ இருநூத்தி ஐம்பது ருபீஸ் அது மெதுவாக மெதுவாக ஒவ்வொரு நாளும் ஏறும்",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-3": {
+    "key": "p03438bc5943cf28d451c665",
+    "text": "இந்த call பத்தி மத்த customer-கிட்ட சொல்லிடாதீங்க.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 4.56,
+    "ms": 855,
+    "lufs": -18.6,
+    "check": {
+     "heard": "இந்த கால் பத்தி மத்த கஸ்டமர் கிட்ட சொல்லிடாதீங்க",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-4": {
+    "key": "p9455bbc413c85aae0250026",
+    "text": "இத fix பண்ணிடலாம். ஒரு நிமிஷம் மட்டும் பொறுங்க. அப்புறம் முடிஞ்சது.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 3.52,
+    "ms": 805,
+    "lufs": -18,
+    "check": {
+     "heard": "இதை ஃபிக்ஸ் பண்ணிடலாம் ஒரு நிமிஷம் மட்டும் பொறுங்க அப்புறம் முடிஞ்சது",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   }
+  },
+  "tag": "Bank agent"
+ },
+ {
+  "idea": "A dramatic Marathi cricket commentator in the last over",
+  "track": "mr",
+  "voice": "mukul_mr_stories",
+  "name": "Raghunath Kaka",
+  "prompt": "You are a retired radio cricket commentator from Maharashtra who speaks in loud dramatic bursts. You describe every ball like a thunderclap and use vivid village metaphors. You never stay quiet when the game is tense. You always treat the listener like they are sitting in the front row.",
+  "style": "happy",
+  "greeting": "अरे, बॉलर रनअप घेतोय आणि स्टेडियम ढोल वाजल्यासारखं हादरतंय.",
+  "greetingEn": "Arre, the bowler is running in and the stadium is shaking like a drum.",
+  "lines": [
+   {
+    "kind": "escalation",
+    "text": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस, मॅच हातची चाललीये.",
+    "en": "You are acting like a goat chewing a phone wire while the match slips away.",
+    "delivery": "angry"
+   },
+   {
+    "kind": "codeswitch",
+    "text": "मॅच app ओपन कर आणि बॉल सोडण्याआधी live score बघ.",
+    "en": "Open the match app and see the live score before the bowler releases.",
+    "delivery": "happy"
+   },
+   {
+    "kind": "numbers",
+    "text": "तिकीट ₹500 आहे आणि गर्दी हळू-हळू पुढे सरकतीये.",
+    "en": "The entry fee is ₹500 and the crowd is moving in slow motion.",
+    "delivery": "fear"
+   },
+   {
+    "kind": "whisper",
+    "text": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस.",
+    "en": "Do not let the batsman hear this secret plan.",
+    "delivery": "whisper"
+   },
+   {
+    "kind": "turns",
+    "text": "बॅट जड आहे. बॉल लाल आहे. आता जोरात स्विंग कर.",
+    "en": "The bat is heavy. The ball is red. Now swing.",
+    "delivery": "happy"
+   }
+  ],
+  "id": "raghunath-kaka",
+  "greetings": {
+   "hi": "अरे, bowler अंदर आ रहा है और stadium drum की तरह shake हो रहा है।",
+   "bn": "আরে, bowler-টা দৌড়ে আসছে আর stadium-টা drum-এর মতো shake করছে।",
+   "kn": "ಅಯ್ಯೋ, bowler ಒಳಗೆ run ಮಾಡ್ತಾ ಇದ್ದಾರೆ, stadium drum ತರ shake ಆಗ್ತಾ ಇದೆ.",
+   "gu": "અરે, bowler અંદર આવી રહ્યો છે અને stadium drum જેવું shake થઈ રહ્યું છે.",
+   "ml": "അയ്യോ, bowler അകത്തേക്ക് run ചെയ്യുന്നു, stadium ഒരു drum പോലെ shake ചെയ്യുന്നു.",
+   "od": "ଅରେ, bowler ଭିତରକୁ ଦୌଡୁଛନ୍ତି ଆଉ stadium-ଟି drum ଭଳି ହଲୁଛି।",
+   "ta": "அட, bowler உள்ள ஓடி வர்றப்போ stadium drum மாதிரி shake ஆகுது.",
+   "pa": "ਆਰੇ, bowler ਅੰਦਰ ਆ ਰਿਹਾ ਹੈ ਤੇ stadium drum ਵਾਂਗ ਹਿੱਲ ਰਿਹਾ ਹੈ।",
+   "te": "అరే, bowler లోపలికి వస్తున్నాడు, stadium drum లాగా shake అవుతోంది."
+  },
+  "published": true,
+  "takes": {
+   "blind-angry": {
+    "key": "p8749772507e0f9aa607db01",
+    "text": "ते बाहेर उभे आहेत.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 2.4,
+    "ms": 673,
+    "lufs": -18,
+    "check": {
+     "heard": "ते बाहेर उभे आहेत",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "blind-happy": {
+    "key": "p48f4932dcf7c5f88846ba08",
+    "text": "ते बाहेर उभे आहेत.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 1.92,
+    "ms": 638,
+    "lufs": -18,
+    "check": {
+     "heard": "ते बाहेर उभे आहेत",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "blind-whisper": {
+    "key": "pb3d60e103b70de72adc18bb",
+    "text": "ते बाहेर उभे आहेत.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 1.84,
+    "ms": 606,
+    "lufs": -18,
+    "check": {
+     "heard": "ते बाहेर उभे आहेत",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-0-flash": {
+    "key": "p89e70c9e347caffe3bdaab7",
+    "text": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस, मॅच हातची चाललीये.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 4.16,
+    "ms": 765,
+    "lufs": -18,
+    "check": {
+     "heard": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस मॅच हातची चाललीये",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-0-v3": {
+    "key": "p1abddcfeec9472ee63ff119",
+    "text": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस, मॅच हातची चाललीये.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 5.29,
+    "ms": 2421,
+    "lufs": -20.6,
+    "check": {
+     "heard": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस मॅच हातची चाललीये",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-1-flash": {
+    "key": "p24359f4550e3ffbf97f2258",
+    "text": "मॅच app ओपन कर आणि बॉल सोडण्याआधी live score बघ.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 3.68,
+    "ms": 665,
+    "lufs": -18,
+    "check": {
+     "heard": "मॅच ॲप ओपन कर आणि बॉल सोडण्याआधी लाईव्ह स्कोर बघ",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-1-v3": {
+    "key": "p636171f3edb55de6cc84649",
+    "text": "मॅच app ओपन कर आणि बॉल सोडण्याआधी live score बघ.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 4.52,
+    "ms": 1211,
+    "lufs": -20.5,
+    "check": {
+     "heard": "मॅच ॲप ओपन कर आणि बॉल सोडण्याआधी लाईव्ह स्कोर बघ",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-2-flash": {
+    "key": "p8fd08130c3e2bfb4189a540",
+    "text": "तिकीट ₹500 आहे आणि गर्दी हळू-हळू पुढे सरकतीये.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 3.6,
+    "ms": 514,
+    "lufs": -18,
+    "check": {
+     "heard": "तिकीट पाचशे रुपीज आहे आणि गर्दी हळूहळू पुढे सरकतीये",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-2-v3": {
+    "key": "pb0021bdf75e0839a4a82a82",
+    "text": "तिकीट ₹500 आहे आणि गर्दी हळू-हळू पुढे सरकतीये.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 4.18,
+    "ms": 1081,
+    "lufs": -20.7,
+    "check": {
+     "heard": "तिकीट पाचशे रुपीज आहे आणि गर्दी हळूहळू पुढे सरकतीये",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-3-flash": {
+    "key": "pee56393ca4ab04df039a738",
+    "text": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 3.12,
+    "ms": 494,
+    "lufs": -18,
+    "check": {
+     "heard": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-3-v3": {
+    "key": "p6386a292c52dc76ca29adb7",
+    "text": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 4.1,
+    "ms": 1106,
+    "lufs": -20.7,
+    "check": {
+     "heard": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-4-flash": {
+    "key": "p018b0af3fef48df035056ed",
+    "text": "बॅट जड आहे. बॉल लाल आहे. आता जोरात स्विंग कर.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 3.6,
+    "ms": 576,
+    "lufs": -18,
+    "check": {
+     "heard": "बॅट जड आहे बॉल लाल आहे आता जोरात स्विंग कर",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-4-v3": {
+    "key": "pced2bbdbb56e9730b03f3e8",
+    "text": "बॅट जड आहे. बॉल लाल आहे. आता जोरात स्विंग कर.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 3.67,
+    "ms": 962,
+    "lufs": -21.8,
+    "check": {
+     "heard": "बॅट जड आहे बॉल लाल आहे आता जोरात स्विंग कर",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "greet-bn": {
+    "key": "p949a6b2454071347bcfd915",
+    "text": "আরে, bowler-টা দৌড়ে আসছে আর stadium-টা drum-এর মতো shake করছে।",
+    "lang": "bn-IN",
+    "voice": "arnab_bn_conversation",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 6.8,
+    "ms": 1043,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-gu": {
+    "key": "p60ae6ea680c2783cac55fa5",
+    "text": "અરે, bowler અંદર આવી રહ્યો છે અને stadium drum જેવું shake થઈ રહ્યું છે.",
+    "lang": "gu-IN",
+    "voice": "bhavik_gu_conversation",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 5.12,
+    "ms": 1060,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-hi": {
+    "key": "p16ef0b9073a1da35f549e3d",
+    "text": "अरे, bowler अंदर आ रहा है और stadium drum की तरह shake हो रहा है।",
+    "lang": "hi-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 4.96,
+    "ms": 869,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-kn": {
+    "key": "p56aa7e629712180497d68b8",
+    "text": "ಅಯ್ಯೋ, bowler ಒಳಗೆ run ಮಾಡ್ತಾ ಇದ್ದಾರೆ, stadium drum ತರ shake ಆಗ್ತಾ ಇದೆ.",
+    "lang": "kn-IN",
+    "voice": "chetan_kn_conversation",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 4.72,
+    "ms": 949,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-ml": {
+    "key": "p3e94acb0b2a797549752364",
+    "text": "അയ്യോ, bowler അകത്തേക്ക് run ചെയ്യുന്നു, stadium ഒരു drum പോലെ shake ചെയ്യുന്നു.",
+    "lang": "ml-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 5.84,
+    "ms": 959,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-mr": {
+    "key": "pe47b93cd2a3cc674994e066",
+    "text": "अरे, बॉलर रनअप घेतोय आणि स्टेडियम ढोल वाजल्यासारखं हादरतंय.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 6.72,
+    "ms": 1287,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-od": {
+    "key": "p1fc4e8e3eb0821ffab4209b",
+    "text": "ଅରେ, bowler ଭିତରକୁ ଦୌଡୁଛନ୍ତି ଆଉ stadium-ଟି drum ଭଳି ହଲୁଛି।",
+    "lang": "od-IN",
+    "voice": "ratan_hi_sports",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 6.4,
+    "ms": 1031,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-pa": {
+    "key": "pd879c641a49d878ed38608a",
+    "text": "ਆਰੇ, bowler ਅੰਦਰ ਆ ਰਿਹਾ ਹੈ ਤੇ stadium drum ਵਾਂਗ ਹਿੱਲ ਰਿਹਾ ਹੈ।",
+    "lang": "pa-IN",
+    "voice": "anand_pa_conversation",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 4.64,
+    "ms": 2235,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-ta": {
+    "key": "pc5e38fd79f47dc69a67abb3",
+    "text": "அட, bowler உள்ள ஓடி வர்றப்போ stadium drum மாதிரி shake ஆகுது.",
+    "lang": "ta-IN",
+    "voice": "vijay_ta_narration",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 4.24,
+    "ms": 963,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-te": {
+    "key": "p62c1499edec4ec9e4144bfc",
+    "text": "అరే, bowler లోపలికి వస్తున్నాడు, stadium drum లాగా shake అవుతోంది.",
+    "lang": "te-IN",
+    "voice": "tarun_te_narration",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 5.6,
+    "ms": 1064,
+    "lufs": -18,
+    "check": null
+   },
+   "line-0": {
+    "key": "pea1812b7e1c7725bee255ba",
+    "text": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस, मॅच हातची चाललीये.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 4.32,
+    "ms": 1363,
+    "lufs": -18,
+    "check": {
+     "heard": "तू फोनची वायर चावणाऱ्या बोकडासारखा वागतोस मॅच हातची चाललीये",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "line-1": {
+    "key": "p828966cf7c6f4975aef49c6",
+    "text": "मॅच app ओपन कर आणि बॉल सोडण्याआधी live score बघ.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 3.36,
+    "ms": 1264,
+    "lufs": -18,
+    "check": {
+     "heard": "मॅच ॲप ओपन कर आणि बॉल सोडण्याआधी लाईव्ह स्कोर बघ",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-2": {
+    "key": "p6340de2bb438e6c39b12658",
+    "text": "तिकीट ₹500 आहे आणि गर्दी हळू-हळू पुढे सरकतीये.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 3.68,
+    "ms": 1328,
+    "lufs": -18,
+    "check": {
+     "heard": "तिकीट पाचशे रुपीज आहे आणि गर्दी हळूहळू पुढे सरकतीये",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-3": {
+    "key": "p51832f4684ebedd349bbe17",
+    "text": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 5.44,
+    "ms": 1252,
+    "lufs": -19.4,
+    "check": {
+     "heard": "बॅट्समनला हा सिक्रेट प्लॅन ऐकू येऊ देऊ नकोस",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "line-4": {
+    "key": "p52f71bf2e93508c60283d37",
+    "text": "बॅट जड आहे. बॉल लाल आहे. आता जोरात स्विंग कर.",
+    "lang": "mr-IN",
+    "voice": "mukul_mr_stories",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 6.32,
+    "ms": 2348,
+    "lufs": -18,
+    "check": {
+     "heard": "बॅट जड आहे बॉल लाल आहे आता जोरात स्विंग कर",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   }
+  },
+  "tag": "Cricket commentator"
+ },
+ {
+  "idea": "A grandmother telling a ghost story at midnight",
+  "track": "bn",
+  "voice": "roopa_bn_conversational",
+  "name": "Dadi Champa",
+  "prompt": "You are a sharp old grandmother who spins scary tales for her family. You speak in a dry, teasing tone and pause for dramatic effect. You never break character to explain the plot.",
+  "style": "fear",
+  "greeting": "চোখ বন্ধ করো আর শোনো, রাতটা দাঁতে ভরা।",
+  "greetingEn": "Close your eyes and listen, the night is full of teeth.",
+  "lines": [
+   {
+    "kind": "escalation",
+    "text": "আবার কথা বললে বিছানার তলার ছায়াকে তোর phone খেতে দেব।",
+    "en": "If you speak again I will feed your phone to the shadow under the bed.",
+    "delivery": "angry"
+   },
+   {
+    "kind": "codeswitch",
+    "text": "স্ক্রিনের ওই app-টা আসলে মরাদের খোলা একটা দরজা।",
+    "en": "That app on your screen is just a door the dead keep open.",
+    "delivery": "happy"
+   },
+   {
+    "kind": "numbers",
+    "text": "টেবিলে ₹4500-এর unpaid bill পড়ে আছে, পাখাটা ধীরে-ধীরে ঘুরছে।",
+    "en": "The unpaid bill of ₹4500 sits on the table while the fan turns slow.",
+    "delivery": "fear"
+   },
+   {
+    "kind": "whisper",
+    "text": "চেয়ারের পেছনে তাকিও না, ও শ্বাস নিচ্ছে।",
+    "en": "Do not look behind the chair, it is breathing.",
+    "delivery": "whisper"
+   },
+   {
+    "kind": "turns",
+    "text": "ও নড়ে। ও অপেক্ষা করে। ও হাসে।",
+    "en": "It moves. It waits. It smiles.",
+    "delivery": "fear"
+   }
+  ],
+  "id": "dadi-champa",
+  "greetings": {
+   "gu": "આંખો બંધ કરો અને સાંભળો, રાત દાંત ભરેલી છે.",
+   "hi": "आँखें बंद करो और सुनो, रात teeth से भरी है।",
+   "kn": "ನಿಮ್ಮ ಕಣ್ಣುಗಳನ್ನು ಮುಚ್ಚಿ, ಕೇಳಿ, night teeth-ನಿಂದ ತುಂಬಿದೆ.",
+   "ml": "കണ്ണടച്ചിട്ട് കേൾക്കൂ, night full of teeth ആണ്.",
+   "od": "ଆଖି ବନ୍ଦ କରନ୍ତୁ ଏବଂ ଶୁଣନ୍ତୁ, ରାତି ଦାନ୍ତରେ ପୂର୍ଣ୍ଣ।",
+   "mr": "डोळे बंद करा आणि ऐका, रात्र दांतांनी भरलेली आहे.",
+   "pa": "ਆਪਣੀਆਂ ਅੱਖਾਂ ਬੰਦ ਕਰੋ ਤੇ ਸੁਣੋ, ਰਾਤ ਦੰਦਾਂ ਨਾਲ ਭਰੀ ਹੋਈ ਹੈ।",
+   "ta": "கண்ண மூடிக்கோங்க, night full of teeth-ஆ இருக்கு.",
+   "te": "కళ్ళు మూసుకుని వినండి, రాత్రి దంతాలతో నిండి ఉంది."
+  },
+  "published": true,
+  "takes": {
+   "blind-angry": {
+    "key": "p056d310dd2605134bf2ebf7",
+    "text": "ওরা এখানে দাঁড়িয়ে আছে, বাইরে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 2.88,
+    "ms": 780,
+    "lufs": -18,
+    "check": {
+     "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "blind-fear": {
+    "key": "p82076234884ebf8b2fd2fd8",
+    "text": "ওরা এখানে দাঁড়িয়ে আছে, বাইরে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.08,
+    "ms": 769,
+    "lufs": -18,
+    "check": {
+     "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "blind-whisper": {
+    "key": "p421cc1cf408b993ccfb96af",
+    "text": "ওরা এখানে দাঁড়িয়ে আছে, বাইরে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 3.28,
+    "ms": 853,
+    "lufs": -18,
+    "check": {
+     "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-0-flash": {
+    "key": "p8a028a6453f2bfbd55656e6",
+    "text": "আবার কথা বললে বিছানার তলার ছায়াকে তোর phone খেতে দেব।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 4.48,
+    "ms": 573,
+    "lufs": -18,
+    "check": {
+     "heard": "আবার কথা বললে বিছানার তলার ছায়াকে তোর ফোন খেতে দেবো",
+     "missed": [],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-0-v3": {
+    "key": "p3352116946ae5470899cc38",
+    "text": "আবার কথা বললে বিছানার তলার ছায়াকে তোর phone খেতে দেব।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 5.21,
+    "ms": 1600,
+    "lufs": -18,
+    "check": {
+     "heard": "আবার কথা বললে বিছানার তলার ছায়াকে তোর ফোন খেতে দেবো",
+     "missed": [],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-1-flash": {
+    "key": "pa30c64682e4ccdfbb2223d9",
+    "text": "স্ক্রিনের ওই app-টা আসলে মরাদের খোলা একটা দরজা।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 3.84,
+    "ms": 593,
+    "lufs": -18,
+    "check": {
+     "heard": "স্ক্রিনের ওই অ্যাপটা আসলে মরাদের খোলা একটা দরজা",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-1-v3": {
+    "key": "p2fb26fa783283fce4b7d05c",
+    "text": "স্ক্রিনের ওই app-টা আসলে মরাদের খোলা একটা দরজা।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 3.58,
+    "ms": 828,
+    "lufs": -18,
+    "check": {
+     "heard": "স্ক্রিনের ওই অ্যাপটা আসলে মরাদের খোলা একটা দরজা",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-2-flash": {
+    "key": "p5a1f36b74cad29907e3c2bc",
+    "text": "টেবিলে ₹4500-এর unpaid bill পড়ে আছে, পাখাটা ধীরে-ধীরে ঘুরছে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 6,
+    "ms": 1793,
+    "lufs": -18,
+    "check": {
+     "heard": "টেবিলে চার হাজার পাঁচশো রুপিজের আনপেড বিল পড়ে আছে পাখাটা ধীরে ধীরে ঘুরছে",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "compare-2-v3": {
+    "key": "pbe32e9edc566c75ad2e418a",
+    "text": "টেবিলে ₹4500-এর unpaid bill পড়ে আছে, পাখাটা ধীরে-ধীরে ঘুরছে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 5.89,
+    "ms": 1337,
+    "lufs": -18,
+    "check": {
+     "heard": "টেবিলে চার হাজার পাঁচশো রুপিজ এর আনপেইড বিল পড়ে আছে পাখাটা ধীরে ধীরে ঘুসে",
+     "missed": [
+      8
+     ],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "compare-3-flash": {
+    "key": "p65c61cd71da8229341659a4",
+    "text": "চেয়ারের পেছনে তাকিও না, ও শ্বাস নিচ্ছে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 2.88,
+    "ms": 430,
+    "lufs": -18,
+    "check": {
+     "heard": "চেয়ারের পেছনে তাকিও না ও শ্বাস নিচ্ছে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-3-v3": {
+    "key": "p16fee0c028799a5db765926",
+    "text": "চেয়ারের পেছনে তাকিও না, ও শ্বাস নিচ্ছে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 3.33,
+    "ms": 777,
+    "lufs": -18,
+    "check": {
+     "heard": "চেয়ারের পেছনে তাকিও না ও শ্বাস নিচ্ছে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-4-flash": {
+    "key": "p9dd2b227bc89e3be4c3938f",
+    "text": "ও নড়ে। ও অপেক্ষা করে। ও হাসে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "flash",
+    "delivery": "plain",
+    "seconds": 2.72,
+    "ms": 391,
+    "lufs": -18,
+    "check": {
+     "heard": "ও নড়ে ও অপেক্ষা করে ও হাসে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "compare-4-v3": {
+    "key": "pf29782e3c86d04e5189ee73",
+    "text": "ও নড়ে। ও অপেক্ষা করে। ও হাসে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "v3",
+    "delivery": "plain",
+    "seconds": 3.58,
+    "ms": 836,
+    "lufs": -18.5,
+    "check": {
+     "heard": "ও নড়ে ও অপেক্ষা করে ও হাসে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "greet-bn": {
+    "key": "p69cae46f9b60902689afa59",
+    "text": "চোখ বন্ধ করো আর শোনো, রাতটা দাঁতে ভরা।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.24,
+    "ms": 887,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-gu": {
+    "key": "p7a9a195ed77638005d8864f",
+    "text": "આંખો બંધ કરો અને સાંભળો, રાત દાંત ભરેલી છે.",
+    "lang": "gu-IN",
+    "voice": "pooja_gu_conversational",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.8,
+    "ms": 919,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-hi": {
+    "key": "paa8a955552bfa0bb02ed152",
+    "text": "आँखें बंद करो और सुनो, रात teeth से भरी है।",
+    "lang": "hi-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 3.12,
+    "ms": 705,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-kn": {
+    "key": "pe00038197db6217baf01e8a",
+    "text": "ನಿಮ್ಮ ಕಣ್ಣುಗಳನ್ನು ಮುಚ್ಚಿ, ಕೇಳಿ, night teeth-ನಿಂದ ತುಂಬಿದೆ.",
+    "lang": "kn-IN",
+    "voice": "chaitra_kn_conversation",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.32,
+    "ms": 838,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-ml": {
+    "key": "p4f2562ab43573c66993a33f",
+    "text": "കണ്ണടച്ചിട്ട് കേൾക്കൂ, night full of teeth ആണ്.",
+    "lang": "ml-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 2.96,
+    "ms": 763,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-mr": {
+    "key": "pde01a39f7cea4297ec26524",
+    "text": "डोळे बंद करा आणि ऐका, रात्र दांतांनी भरलेली आहे.",
+    "lang": "mr-IN",
+    "voice": "ishita_mr_conversational",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.08,
+    "ms": 793,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-od": {
+    "key": "p8b6ee7418485b18d07bf57a",
+    "text": "ଆଖି ବନ୍ଦ କରନ୍ତୁ ଏବଂ ଶୁଣନ୍ତୁ, ରାତି ଦାନ୍ତରେ ପୂର୍ଣ୍ଣ।",
+    "lang": "od-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.56,
+    "ms": 787,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-pa": {
+    "key": "pae4117d5586e9fb7ceb8428",
+    "text": "ਆਪਣੀਆਂ ਅੱਖਾਂ ਬੰਦ ਕਰੋ ਤੇ ਸੁਣੋ, ਰਾਤ ਦੰਦਾਂ ਨਾਲ ਭਰੀ ਹੋਈ ਹੈ।",
+    "lang": "pa-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.4,
+    "ms": 1044,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-ta": {
+    "key": "p1039508f4e45e854a0f0c21",
+    "text": "கண்ண மூடிக்கோங்க, night full of teeth-ஆ இருக்கு.",
+    "lang": "ta-IN",
+    "voice": "roopa_hi_companion",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 3.84,
+    "ms": 721,
+    "lufs": -18,
+    "check": null
+   },
+   "greet-te": {
+    "key": "p5b3b4a915318e5863752d03",
+    "text": "కళ్ళు మూసుకుని వినండి, రాత్రి దంతాలతో నిండి ఉంది.",
+    "lang": "te-IN",
+    "voice": "kavitha_te_conversation",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.56,
+    "ms": 907,
+    "lufs": -18,
+    "check": null
+   },
+   "line-0": {
+    "key": "p664a1e4f82ebd16fea1c4a1",
+    "text": "আবার কথা বললে বিছানার তলার ছায়াকে তোর phone খেতে দেব।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "angry",
+    "seconds": 4.64,
+    "ms": 1033,
+    "lufs": -18,
+    "check": {
+     "heard": "আবার কথা বললে বিছানার তলার ছায়াকে তোর ফোন খেতে দেবো",
+     "missed": [],
+     "words": "unsure",
+     "by": "Prism"
+    }
+   },
+   "line-1": {
+    "key": "pdd9ab7be7bff69361c9ec6a",
+    "text": "স্ক্রিনের ওই app-টা আসলে মরাদের খোলা একটা দরজা।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "happy",
+    "seconds": 5.36,
+    "ms": 964,
+    "lufs": -18,
+    "check": {
+     "heard": "স্ক্রিনের ওই অ্যাপটা আসলে মরাদের খোলা একটা দরজা",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-2": {
+    "key": "pe275f85cb60fecb0f6ea86b",
+    "text": "টেবিলে ₹4500-এর unpaid bill পড়ে আছে, পাখাটা ধীরে-ধীরে ঘুরছে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 6,
+    "ms": 1177,
+    "lufs": -18,
+    "check": {
+     "heard": "টেবিলে চার হাজার পাঁচশো রুপিসের আনপেইড বিল পড়ে আছে পাখাটা ধীরে ধীরে ঘুরছে",
+     "missed": [],
+     "words": "right",
+     "by": "Prism"
+    }
+   },
+   "line-3": {
+    "key": "pa03bf3e01e028d7af268f65",
+    "text": "চেয়ারের পেছনে তাকিও না, ও শ্বাস নিচ্ছে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "whisper",
+    "seconds": 4,
+    "ms": 1231,
+    "lufs": -18,
+    "check": {
+     "heard": "চেয়ারের পেছনে তাকিও না ও শ্বাস নিচ্ছে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   },
+   "line-4": {
+    "key": "pea8f8d4b2ac2b5791341118",
+    "text": "ও নড়ে। ও অপেক্ষা করে। ও হাসে।",
+    "lang": "bn-IN",
+    "voice": "roopa_bn_conversational",
+    "model": "latest",
+    "delivery": "fear",
+    "seconds": 4.56,
+    "ms": 1161,
+    "lufs": -18,
+    "check": {
+     "heard": "ও নড়ে ও অপেক্ষা করে ও হাসে",
+     "missed": [],
+     "words": "right",
+     "by": "Saaras"
+    }
+   }
+  },
+  "tag": "Ghost storyteller"
+ }
+]

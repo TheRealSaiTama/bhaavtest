@@ -4,6 +4,8 @@
 
 Speech tests usually check whether the words came out right. They don't check whether a whisper sounds like a whisper, or whether anger sounds angry. BhaavTest asks human listeners instead, using clips from Sarvam's latest TTS model next to plain readings and real people.
 
+You can also bring your own bot. Describe a voice in one line, and Sarvam writes it, crash-tests it with five hard lines, and hands it to real people who say what they felt.
+
 Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track.
 
 ## Status
@@ -20,7 +22,8 @@ Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track
 | Results: a confusion matrix, each language, and clips with right words but the wrong feeling | Working, fills up as people answer |
 | Crash lab: plain, directed and human versions in step, drawn as ink strokes | Working |
 | Stress ladder with a 1 to 5 lever | Working |
-| Voice studio with live crash tests | Planned |
+| Voice studio: describe a bot, hear it break, compare models, publish it for a blind test | Working |
+| Four ready-made voices that need no key and no database | Working |
 
 The site has 343 clips so far: 259 from the latest model, 45 from v4 Flash and 39 from v3. Saaras found the right words in 340 of them. There are no listening results yet. Every listening number we publish will come from real clips and real listeners, with the number of answers shown next to it.
 
@@ -29,6 +32,32 @@ The site has 343 clips so far: 259 from the latest model, 45 from v4 Flash and 3
 The site draws every voice from its own audio, in the browser. Height is pitch and thickness is loudness. Breath and whisper have no pitch, so they print as dry specks. The same clip always makes the same stroke.
 
 While you are still guessing, the pen only shows loudness, so the drawing can't give the answer away.
+
+## The voice studio
+
+`/studio` turns one line, such as "a strict Delhi gym trainer who roasts your squat form", into a tested voice bot in a few seconds.
+
+1. **Sarvam 105B writes the character** in English, then says its lines the way that person would in their own language: a system prompt, a voice, a usual feeling, a hello, and five lines built to break a voice. They are anger, two languages at once, money with hyphens, a quiet emergency, and quick turns.
+2. **The latest model acts them out.** Any line can be compared with v4 Flash and v3 saying the same words.
+3. **Saaras writes down what it heard**, and Prism settles spelling differences. A line is "unclear" unless Prism is at least 90% sure and no word is missing. On its own, Prism once passed a price that was read out letter by letter.
+4. **Mayura puts the hello into ten Indian languages.**
+5. **Publishing** gives the bot its own page and a blind test. Its own lines would give the feeling away, so listeners hear it say a neutral sentence three ways. The badge says "Machine-checked, N of 10 listeners" until ten people have answered. Machines judge the words, and only people judge the feeling.
+
+### Limits
+
+Every visitor's build costs real credits, so the server books the cost in the database before it calls Sarvam, and gives it back if the call fails.
+
+| Limit | Amount |
+| --- | --- |
+| New voices for one visitor | 3 a day |
+| New voices from one internet address | 12 a day |
+| New voices for everyone | 40 a day (`STUDIO_DAILY_BUILDS`), 100 in total |
+| Characters spoken for one voice | 1,600 |
+| Characters spoken for everyone | 20,000 a day, 50,000 in total |
+
+The same words in the same voice are only ever paid for once. Ideas, edited lines and published bots are checked for sexual content, hate, scams and real people before anything is spoken or shown.
+
+Set `STUDIO_DAILY_BUILDS=0` to switch off live building. The four ready-made voices are ordinary files in this repo, so they keep working without Sarvam, and so do the blind test, the crash lab and the results.
 
 ## Set up
 
@@ -96,13 +125,13 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. On your own computer, votes are saved in `web/.data/votes.json`.
+Open http://localhost:3000. On your own computer, votes and studio voices are saved in `web/.data`.
 
 To put it online:
 
-1. Create a [Supabase](https://supabase.com) project, open the SQL Editor, and run `web/supabase.sql` once.
+1. Create a [Supabase](https://supabase.com) project, open the SQL Editor, and run `web/supabase.sql` and then `web/supabase-studio.sql`.
 2. Import this repo in [Vercel](https://vercel.com) and set the root directory to `web`.
-3. Add the three settings from `web/.env.example` under Environment Variables, then deploy.
+3. Add the settings from `web/.env.example` under Environment Variables, then deploy. The three studio settings are optional: without them, the studio shows only its ready-made voices.
 
 Without Supabase the game still works online, but it tells people their answers aren't being saved.
 
@@ -134,7 +163,7 @@ People are only stored as a random code. To remove someone, run `bench\human.py 
 - **Attention checks.** Two clips per round say which button to press. Miss one and your answers are left out of the results.
 - **Words are checked apart from feeling.** Saaras only tells us whether the words are right. The results page never scores a feeling by machine, and shows no percentage before 20 answers.
 - **Translations start from English.** From Hindi, Mayura repeated itself in several languages, so we translate the English line and read the result back.
-- **Two languages use a guest voice.** The latest model has no Malayalam or Odia voice yet, so its Hindi voice reads them, and the site says so.
+- **Some languages use a guest voice.** The latest model has no Malayalam or Odia voice yet, and no woman's voice in Punjabi or Tamil. A Hindi voice reads those, and the site says so.
 - **Same clips for friends.** `/friends` plays everyone the same 14 voices in a different order, so a few people are enough to compare.
 - **First answers only.** Each person counts once per clip. Votes from shared links are kept apart from random rounds, because the post around a link can sway people.
 - **50% is a perfect fool.** If nobody can tell the machine from the human, half the guesses are still right.
@@ -144,10 +173,11 @@ People are only stored as a random code. To remove someone, run `bench\human.py 
 
 | Product | What it does here |
 | --- | --- |
-| Sarvam's latest TTS model, v4 Flash and v3 | Speak every test line (`bench/run.py`) |
-| Mayura | Translates the neutral line into nine more Indian languages (`bench/translate.py`) |
-| Saaras | Writes down every clip, so lost or changed words are caught (`bench/listen.py`) |
-| Prism | Decides whether a different spelling is still the same word (`bench/listen.py`) |
+| Sarvam's latest TTS model, v4 Flash and v3 | Speak every test line (`bench/run.py`) and every studio voice (`web/lib/sarvam.ts`) |
+| Sarvam 105B | Writes studio bots: character, prompt, voice, hello and five hard lines (`web/lib/studio.ts`) |
+| Mayura | Translates the neutral line (`bench/translate.py`) and each bot's hello |
+| Saaras | Writes down every clip, so lost or changed words are caught (`bench/listen.py`, `web/lib/sarvam.ts`) |
+| Prism | Decides whether a different spelling is still the same word, and turns away unsafe ideas |
 
 Every voice is AI-generated unless the site marks it as human.
 

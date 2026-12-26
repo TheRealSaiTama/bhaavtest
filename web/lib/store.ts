@@ -10,7 +10,7 @@ export interface Vote {
   kind: "guess" | "who" | "check";
   answer: string;
   correct: boolean;
-  source: "arena" | "link";
+  source: "arena" | "link" | "bot";
   ms: number | null;
 }
 interface SavedVote extends Vote { stray?: boolean; dropped?: boolean }

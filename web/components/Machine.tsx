@@ -25,9 +25,14 @@ async function fetchRound(tracks: Track[]): Promise<Question[]> {
 }
 
 /** The whole test: paper, pen, seven inks, and the truth. */
-export function Machine({ questions, available, speaks, source, sample }: {
+export function Machine({ questions, available, speaks, source, sample, title, back, aside }: {
   /** `available` is what the picker offers. Leave it empty when everyone should hear the same round. */
-  questions: Question[]; available: Track[]; speaks: Track[]; source: "arena" | "link"; sample?: { key: string; delivery: string };
+  questions: Question[]; available: Track[]; speaks: Track[]; source: "arena" | "link" | "bot"; sample?: { key: string; delivery: string };
+  title?: string;
+  /** Where a studio voice's results live. */
+  back?: string;
+  /** Shares the first screen, then slides away once a voice plays. */
+  aside?: React.ReactNode;
 }) {
   const [round, setRound] = useState(questions);
   const [from, setFrom] = useState(source);
@@ -61,8 +66,8 @@ export function Machine({ questions, available, speaks, source, sample }: {
     const b = box.current!, low = panel.current ?? band.current;
     const below = low === band.current && !heard ? PEEK : low?.offsetHeight ?? 0;
     b.style.setProperty("--low", `${below}px`);
-    // On a phone the first stroke sits under the button instead of behind it.
-    const above = idle && b.clientWidth <= 820 ? printed.current!.lastElementChild!.getBoundingClientRect().bottom - b.getBoundingClientRect().top : 0;
+    // On a phone, or beside the studio, the first stroke sits under the button instead of behind it.
+    const above = idle && (b.clientWidth <= 820 || aside) ? printed.current!.lastElementChild!.getBoundingClientRect().bottom - b.getBoundingClientRect().top : 0;
     return [above, b.clientHeight - below];
   };
 
@@ -234,12 +239,12 @@ export function Machine({ questions, available, speaks, source, sample }: {
 
   const ask = who ? "Which one is the human?" : "What do you hear?";
   return (
-    <section ref={box} className={`machine${done ? " done" : ""}`}
+    <section ref={box} className={`machine${done ? " done" : ""}${aside ? " split" : ""}${title ? " titled" : ""}`}
       onPointerMove={(e) => { if (e.pointerType === "mouse") { const b = box.current!.getBoundingClientRect(); roll.current?.point(e.clientX - b.left, e.clientY - b.top); } }}>
       <canvas ref={canvas} className="roll" role="img" aria-label="A roll of paper. A pen draws each voice as it plays." />
 
       {opened && <div className="printed" ref={printed} inert={!idle}>
-        <h1>{source === "link" ? (questions[0]?.kind === "who" ? "Which one is the human?" : "What is this voice feeling?") : "Did humans hear it?"}</h1>
+        <h1>{title ? title : source === "link" ? (questions[0]?.kind === "who" ? "Which one is the human?" : "What is this voice feeling?") : "Did humans hear it?"}</h1>
         <p>{who ? "One of these voices is a person. The other is an AI." : "An AI was told to act one feeling. Play it and say what you hear."}</p>
         <div className="row">
           {(question?.clips ?? [""]).map((c, i, all) => (
@@ -254,6 +259,8 @@ export function Machine({ questions, available, speaks, source, sample }: {
           </fieldset>
         )}
       </div>}
+
+      {aside && <aside className="aside" inert={!idle}>{aside}</aside>}
 
       {who && !idle && question && (
         <div className="lane-names" ref={names} aria-hidden="true">{question.clips.map((c, i) => <span key={c}>Voice {i + 1}{reveal && (c === reveal.truth ? ", the person" : ", the machine")}</span>)}</div>
@@ -305,18 +312,18 @@ export function Machine({ questions, available, speaks, source, sample }: {
               <li key={a.question.q}>
                 <div className="cell" />
                 <p><strong>{bhaavName(a.reveal.delivery)}</strong> {a.reveal.correct ? (a.question.kind === "who" ? "you found the human" : "you heard it") : a.question.kind === "who" ? "fooled you" : `you heard ${bhaavName(a.answer).toLowerCase()}`}</p>
-                <CopyLink path={`/v/${a.question.q}`} className="quiet-link">Copy vote link</CopyLink>
+                {from !== "bot" && <CopyLink path={`/v/${a.question.q}`} className="quiet-link">Copy vote link</CopyLink>}
               </li>
             ))}
           </ol>
           <div className="score" ref={panel}>
             <h2>You heard {right} of {scored.length}</h2>
             <div className="row">
-              <button className="next" onClick={share}>Share your sheet</button>
-              <ShareRow path={`/score/${right}-${scored.length}`} text={text} />
+              {from === "bot" && back ? <Link className="next" href={back}>See what others heard</Link> : <button className="next" onClick={share}>Share your sheet</button>}
+              <ShareRow path={from === "bot" && back ? `${back}/test` : `/score/${right}-${scored.length}`} text={text} />
             </div>
             <div className="row">
-              <button className="plain-button" onClick={another} disabled={waiting}>Play another round</button>
+              <button className="plain-button" onClick={another} disabled={waiting}>{from === "bot" ? "Play the full test" : "Play another round"}</button>
               <Link className="plain-button" href="/results">See the results</Link>
             </div>
             {others.of >= 5 && <p>Other listeners were right {others.right} of {others.of} times on these voices.</p>}
