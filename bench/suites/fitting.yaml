@@ -1,6 +1,8 @@
 # The words fit the emotion. This shows each model at its best.
 # Tags are removed before a line goes to Flash or v3.
+# plain_twin adds the latest model reading the same words without tags.
 suite: fitting
+plain_twin: true
 lines:
   - {id: hi-happy, track: hi, expect: [happy], text: "<happy>अरे वाह, हम सच में जीत गए!"}
   - {id: hi-sad, track: hi, expect: [sad], text: "<sad>अब वो कभी लौटकर नहीं आएँगे... घर बहुत सूना लगता है।"}

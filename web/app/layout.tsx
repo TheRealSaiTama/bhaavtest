@@ -1,0 +1,35 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import { Mark } from "@/components/Mark";
+import { Nav } from "@/components/Nav";
+import "@fontsource-variable/anek-devanagari/standard.css";
+import "./globals.css";
+
+const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site ? `https://${site}` : "http://localhost:3000"),
+  title: { default: "BhaavTest: did humans hear it?", template: "%s, BhaavTest" },
+  description: "An AI voice is told to act a feeling. You say what you heard.",
+};
+
+export const viewport: Viewport = { themeColor: "#fbfcfa", colorScheme: "light", viewportFit: "cover" };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <a className="skip" href="#content">Skip to content</a>
+        <header className="top">
+          <Link href="/" className="brand"><Mark size={26} /> BhaavTest</Link>
+          <Nav />
+        </header>
+        <main id="content" tabIndex={-1}>{children}</main>
+        <footer className="foot">
+          <p className="brand"><Mark size={26} /> BhaavTest</p>
+          <p>Built by Team SaiTama for the Sarvam Year-End Hackathon 2026. Every voice is AI-generated unless it&apos;s marked as human.</p>
+        </footer>
+      </body>
+    </html>
+  );
+}

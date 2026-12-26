@@ -5,7 +5,10 @@
 #   4 the same words as level 3 in Roman script. Sarvam's docs advise against this,
 #     so it measures what ignoring that advice costs. It is not a bug hunt
 #   5 fast switch: whisper, then angry, then happy with a laugh
+# These are the stress lines, so the latest model reads each one three times.
 suite: ladder
+takes: 3
+plain_twin: true
 lines:
   - {id: cricket-1, scene: cricket, level: 1, track: hi, expect: [happy], text: "<happy>हम मैच जीत गए, यक़ीन नहीं हो रहा!"}
   - {id: cricket-2, scene: cricket, level: 2, track: hi, expect: [happy], stress: "हमने", stress_options: ["मैच", "हमने", "जीता"], text: "<happy>ये मैच... हमने जीता है!"}

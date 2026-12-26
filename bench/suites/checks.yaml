@@ -1,0 +1,11 @@
+# Attention checks. The clip says which button to press, so anyone listening gets it right.
+# Votes from someone who misses one are left out of the results.
+suite: checks
+models: [flash]
+lines:
+  - {id: hi-sad, track: hi, expect: [sad], text: "ये एक जाँच है। इस बार उदास वाला बटन दबाइए।"}
+  - {id: hi-angry, track: hi, expect: [angry], text: "ये एक जाँच है। इस बार गुस्सा वाला बटन दबाइए।"}
+  - {id: hinglish-happy, track: hinglish, expect: [happy], text: "ये एक check है। इस बार Happy वाला button दबाइए।"}
+  - {id: hinglish-whisper, track: hinglish, expect: [whisper], text: "ये एक check है। इस बार Whisper वाला button दबाइए।"}
+  - {id: en-sad, track: en, expect: [sad], text: "This one is a check. Please press the Sad button."}
+  - {id: en-angry, track: en, expect: [angry], text: "This one is a check. Please press the Angry button."}

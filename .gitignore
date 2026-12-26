@@ -3,7 +3,14 @@
 __pycache__/
 .pytest_cache/
 bench/cache/
+human/raw/
+web/.data/
+web/.env.local
+web/next-env.d.ts
 node_modules/
 .next/
+.vercel/
+Claude outputs/
 .DS_Store
 Thumbs.db
+*.tsbuildinfo
