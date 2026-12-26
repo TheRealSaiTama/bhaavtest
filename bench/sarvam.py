@@ -1,4 +1,4 @@
-"""The one place BhaavTest talks to Sarvam.
+"""The one place BhaavTest talks to Sarvam: speech, translation, listening and judging.
 
     api = Sarvam()
     clip = api.speak("<happy>हम जीत गए!", lang="hi-IN", voice="roopa_hi_companion", model="latest")
@@ -115,7 +115,7 @@ class Sarvam:
             raise SarvamError("; ".join(found))
         sent = text_for(model, text)
         started = time.monotonic()
-        body = self._post("/text-to-speech", m, {
+        body = self._post("/text-to-speech", m, json={
             "model": m.id,
             "text": sent,
             "language_code": lang,
@@ -131,11 +131,29 @@ class Sarvam:
             raise SarvamError(f"the audio could not be read: {e}", 200, request_id) from e
         return Speech(audio, rate, sent, request_id, body.get("warnings") or [], round(took, 2))
 
-    def _post(self, path: str, m: Model, payload: dict) -> dict:
+    def translate(self, text: str, *, source: str, target: str) -> str:
+        """Mayura, in its formal mode. It keeps every word in the target language's own script."""
+        body = self._post("/translate", json={"input": text, "source_language_code": source,
+                                              "target_language_code": target, "model": "mayura:v1", "mode": "formal"})
+        return (body.get("translated_text") or "").strip()
+
+    def hear(self, audio: bytes, *, lang: str) -> str:
+        """Saaras writes down what it hears, word for word."""
+        body = self._post("/speech-to-text", files={"file": ("clip.mp3", audio, "audio/mpeg")},
+                          data={"model": "saaras:v4", "mode": "verbatim", "language_code": lang})
+        return (body.get("transcript") or "").strip()
+
+    def judge(self, state: str, question: str) -> float:
+        """Prism answers a yes or no question about some text, from 0 (no) to 1 (yes)."""
+        body = self._post("/v2/systemone", json={"model": "sarvam-prism", "state": state,
+                                                 "questions": {"answer": {"type": "noul", "instructions": question}}})
+        return float(body["answers"]["answer"]["noul"])
+
+    def _post(self, path: str, m: Model | None = None, **body) -> dict:
         for attempt in range(1, self.tries + 1):
             last = attempt == self.tries
             try:
-                r = self.http.post(path, json=payload, timeout=m.timeout)
+                r = self.http.post(path, timeout=m.timeout if m else 60, **body)
             except httpx.TransportError as e:  # includes timeouts
                 if last:
                     raise SarvamError(f"no answer from Sarvam ({type(e).__name__})") from e
@@ -157,7 +175,7 @@ def _retry_after(r: httpx.Response) -> float:
         return 0
 
 
-def _error(r: httpx.Response, m: Model) -> SarvamError:
+def _error(r: httpx.Response, m: Model | None) -> SarvamError:
     try:
         info = r.json().get("error") or {}
     except Exception:
@@ -165,7 +183,7 @@ def _error(r: httpx.Response, m: Model) -> SarvamError:
     message = info.get("message") or r.text[:300] or "no details given"
     # These fail for every clip, so the run should stop instead of repeating them.
     hint = {402: "Your Sarvam credits have run out", 403: "Sarvam rejected the API key"}.get(r.status_code)
-    if r.status_code == 422 and m.name == "latest":
+    if r.status_code == 422 and m and m.name == "latest":
         hint = "Sarvam's latest TTS model may not be enabled for this account"
     text = f"{hint}: {message}" if hint else message
     return SarvamError(f"HTTP {r.status_code}. {text}", r.status_code, info.get("request_id"), stop=bool(hint))

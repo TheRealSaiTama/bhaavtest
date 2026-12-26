@@ -1,4 +1,5 @@
-import { bank } from "@/lib/bank";
+import { bank, heard } from "@/lib/bank";
+import { keyOf } from "@/lib/questions";
 import { listener } from "@/lib/listener";
 import { store } from "@/lib/store";
 import type { Reveal } from "@/lib/types";
@@ -27,7 +28,8 @@ export async function POST(request: Request) {
   const { clip } = judged;
   return Response.json({
     saved, tally, check: judged.kind === "check", correct: judged.correct, truth: judged.truth,
-    delivery: clip.delivery, words: clip.words, model: clip.model_label,
+    delivery: clip.delivery, words: clip.words, lang: clip.lang, model: clip.model_label,
+    wordsRight: heard[keyOf(clip)]?.same ?? null,
   } satisfies Reveal);
 }
 

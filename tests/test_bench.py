@@ -19,8 +19,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bench"))
 import export  # noqa: E402
 import human  # noqa: E402
 import lines  # noqa: E402
+import listen  # noqa: E402
 import run  # noqa: E402
 import sarvam  # noqa: E402
+import translate  # noqa: E402
 from sarvam import MODELS, Sarvam, SarvamError, problems, strip_tags  # noqa: E402
 
 
@@ -249,6 +251,69 @@ def test_clips_survive_on_a_computer_without_the_raw_audio(tmp_path):
         f.unlink()
     export.export(tmp_path)
     assert len(manifest(tmp_path)) == 4
+
+
+class Ears:
+    """Stands in for Saaras and Prism."""
+    def __init__(self, heard, sure=0.0):
+        self.heard, self.sure, self.asked = heard, sure, 0
+
+    def hear(self, audio, *, lang):
+        return self.heard
+
+    def judge(self, state, question):
+        self.asked += 1
+        return self.sure
+
+
+def test_the_word_check_ignores_punctuation_and_asks_prism_about_the_rest():
+    clip = {"lang": "hi-IN", "words": "धीरे बोलो, बच्चा अभी-अभी सोया है।"}
+    ears = Ears("धीरे बोलो बच्चा अभी अभी सोया है")
+    assert listen.check(ears, clip, b"")["same"] and ears.asked == 0
+    assert not listen.check(Ears("धीरे बोलो बच्चा अभी माइनस अभी सोया है", 0.14), clip, b"")["same"]
+    ok = listen.check(Ears("मैसेज आया है", 0.95), {"lang": "hi-IN", "words": "message आया है"}, b"")
+    assert ok["same"] and ok["by"] == "Prism"
+    silent = Ears("", 1.0)
+    assert not listen.check(silent, clip, b"")["same"] and silent.asked == 0  # hearing nothing is never a pass
+
+
+def test_the_word_check_is_saved_and_redone_when_a_clip_changes(tmp_path, capsys):
+    data, a = tmp_path / "web" / "data", tmp_path / "web" / "public" / "a"
+    data.mkdir(parents=True)
+    a.mkdir(parents=True)
+    (a / "x.mp3").write_bytes(b"one")
+    (data / "manifest.json").write_text(json.dumps({"clips": [
+        {"id": "c", "audio": "a/x.mp3", "words": "hi", "lang": "en-IN", "silent": False, "duration": 1}]}))
+    assert listen.main(["--go"], Ears("Hi."), tmp_path) == 0
+    assert json.loads((data / "heard.json").read_text())["x"]["same"]
+    listen.main([], root=tmp_path)
+    assert "1 checked, 0 to check" in capsys.readouterr().out
+    (a / "x.mp3").write_bytes(b"two")
+    listen.main([], root=tmp_path)
+    assert "0 checked, 1 to check" in capsys.readouterr().out
+
+
+def test_every_clip_on_the_site_has_a_word_check():
+    clips = json.loads((lines.ROOT / "web/data/manifest.json").read_text(encoding="utf-8"))["clips"]
+    heard = json.loads((lines.ROOT / "web/data/heard.json").read_text(encoding="utf-8"))
+    for c in clips:
+        if not c["silent"]:
+            audio = (lines.ROOT / "web/public" / c["audio"]).read_bytes()
+            assert heard[c["audio"][2:-4]]["of"] == listen.stamp(audio, c["words"]), f"run bench/listen.py --go, {c['id']} changed"
+
+
+def test_translating_again_keeps_a_native_speakers_fix(tmp_path):
+    class Mayura:
+        def translate(self, text, *, source, target):
+            return f"{target}:{text}"
+    voices, file = lines.read_yaml(lines.VOICES), tmp_path / "india.yaml"
+    assert len(translate.translate(Mayura(), file, voices, pause=0)) == 9
+    fixed = file.read_text(encoding="utf-8").replace("ta-IN:They're here, standing outside.", "mine", 1)
+    data = lines.yaml.safe_load(fixed)
+    next(ln for ln in data["lines"] if ln["track"] == "ta")["by"] = "native speaker"
+    file.write_text(lines.yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+    again = {ln["track"]: ln for ln in translate.translate(Mayura(), file, voices, again=True, pause=0)}
+    assert again["ta"]["text"] == "mine" and again["bn"]["by"] == "Mayura"
 
 
 def private_name():

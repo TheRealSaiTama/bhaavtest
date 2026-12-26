@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import type { Row } from "./results";
 
 export interface Vote {
   listener: string;
@@ -24,6 +25,8 @@ interface Store {
   tally(question: string): Promise<Record<string, number>>;
   /** Answers per question, to ask the least-answered ones next. */
   answered(): Promise<Record<string, number>>;
+  /** Every answer that counts, grouped by question. */
+  rows(): Promise<Row[]>;
   totals(): Promise<Totals>;
   recording(path: string, wav: Buffer): Promise<void>;
 }
@@ -34,7 +37,18 @@ function supabase(url: string, key: string): Store {
     if (error) throw new Error(`Supabase: ${error.message}`);
     return data;
   };
+  // Supabase returns at most 1,000 rows at a time.
+  const rows = async () => {
+    const all: Row[] = [];
+    for (let from = 0; ; from += 1000) {
+      const page = ok(await db.from("tally").select("question,kind,answer,source,n")
+        .order("question").order("kind").order("answer").order("source").range(from, from + 999)) ?? [];
+      all.push(...page);
+      if (page.length < 1000) return all;
+    }
+  };
   return {
+    rows,
     async save(v) {
       ok(await db.from("votes").upsert(v, { onConflict: "listener,question", ignoreDuplicates: true }));
     },
@@ -45,7 +59,7 @@ function supabase(url: string, key: string): Store {
       return add(ok(await db.from("tally").select("answer,n").eq("question", question)) ?? [], (r) => r.answer, (r) => r.n);
     },
     async answered() {
-      return add(ok(await db.from("tally").select("question,n").limit(10000)) ?? [], (r) => r.question, (r) => r.n);
+      return add(await rows(), (r) => r.question, (r) => r.n);
     },
     async totals() {
       return ok(await db.from("totals").select("*").single()) as Totals;
@@ -84,6 +98,14 @@ function localFile(): Store {
     },
     async answered() {
       return add(await attentive(), (v) => v.question, () => 1);
+    },
+    async rows() {
+      const rows = new Map<string, Row>();
+      for (const { question, kind, answer, source } of await attentive()) {
+        const id = [question, answer, source].join();
+        rows.set(id, { question, kind, answer, source, n: (rows.get(id)?.n ?? 0) + 1 });
+      }
+      return [...rows.values()];
     },
     async totals() {
       const votes = await attentive();

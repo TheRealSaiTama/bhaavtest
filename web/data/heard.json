@@ -1,0 +1,2193 @@
+{
+ "00a95c63eecc": {
+  "heard": "घंटी तो अंदर से बजी है।",
+  "same": true,
+  "by": "text",
+  "of": "e505f8a3ab30"
+ },
+ "031e12ed320f": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "fca72583da9a"
+ },
+ "037c226093e8": {
+  "heard": "रिजल्ट्स आ गए हैं लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "d4bfecc66d65"
+ },
+ "038fa34da6df": {
+  "heard": "ସେମାନେ ଏଠାରେ ଅଛନ୍ତି ବାହାରେ ଠିଆ ହୋଇଛନ୍ତି",
+  "same": true,
+  "by": "text",
+  "of": "e3758a98a0d2"
+ },
+ "057e522a6ead": {
+  "heard": "ते बाहेर उभे आहेत",
+  "same": true,
+  "by": "text",
+  "of": "ba8e9ab752fc"
+ },
+ "05b2b58e3829": {
+  "heard": "फ्राइडे नाईट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "000f6847f325"
+ },
+ "05ee1bcf9921": {
+  "heard": "चिट्ठी आज सुबह आ गई। मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "2d22fe706dcc"
+ },
+ "06476dc54162": {
+  "heard": "गाइज़ मेरा सिलेक्शन हो गया फाइनली जॉब मिल गई।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "cbf8af78a3a0"
+ },
+ "0853078bea50": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "7f9855fc444e"
+ },
+ "099ebbe1f481": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं।",
+  "same": true,
+  "by": "text",
+  "of": "ea9db680d5f2"
+ },
+ "0b867906c647": {
+  "heard": "धीरे बोलो बॉस पीछे खड़े हैं किसने कहा कि यह काम मेरा है अच्छा मज़ाक था जान ही निकाल दी थी",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "6001d799996a"
+ },
+ "0c9138f3c43e": {
+  "heard": "അവർ ഇവിടെ ഉണ്ട് പുറത്ത് നിൽക്കുന്നു",
+  "same": true,
+  "by": "text",
+  "of": "b25c793006c7"
+ },
+ "0e927b10d852": {
+  "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে।",
+  "same": true,
+  "by": "text",
+  "of": "3eb6836cae90"
+ },
+ "126b1bb44baf": {
+  "heard": "छुट्टी के दिन फिर काम भेज दिया।",
+  "same": true,
+  "by": "text",
+  "of": "1d1fddb3ddd0"
+ },
+ "1326a59ea32a": {
+  "heard": "ਉਹ ਇੱਥੇ ਹਨ, ਬਾਹਰ ਖੜ੍ਹੇ।",
+  "same": true,
+  "by": "text",
+  "of": "7999e6cfc4f4"
+ },
+ "140b91985519": {
+  "heard": "रिजल्ट्स आ गए हैं, लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.76,
+  "of": "88551c5e8cd2"
+ },
+ "14626c5f34eb": {
+  "heard": "चुप रहो कोई सीढ़ियाँ चढ़ रहा है कौन है वहाँ सामने आओ अरे तुम हो डरा ही दिया था",
+  "same": true,
+  "by": "text",
+  "of": "e04537fefa2a"
+ },
+ "14938e1e1a0b": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "73ad87e95c63"
+ },
+ "14a298bedabe": {
+  "heard": "Somebody's in the house. I can hear them on the stairs.",
+  "same": true,
+  "by": "text",
+  "of": "787a8bf1852e"
+ },
+ "14c271833e00": {
+  "heard": "I told you three times, do not touch my things.",
+  "same": true,
+  "by": "text",
+  "of": "46b975f07b1c"
+ },
+ "155493a0f3df": {
+  "heard": "They are here standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "c7222cbdc94c"
+ },
+ "1607d3688fcd": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं।",
+  "same": true,
+  "by": "text",
+  "of": "47aacd9e1401"
+ },
+ "161144abb596": {
+  "heard": "चुप रहो। कोई सीढ़ियां चढ़ रहा है। कौन है वहां सामने आओ। अरे तुम हो? डरा ही दिया था।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.92,
+  "of": "271b901faee9"
+ },
+ "164adef5c24d": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "bde5d97cdda3"
+ },
+ "1661ee12a3c8": {
+  "heard": "ते बाहेर उभे आहेत",
+  "same": true,
+  "by": "text",
+  "of": "0fd63058e447"
+ },
+ "169b2634901b": {
+  "heard": "अरे वाह हम सच में जीत गए",
+  "same": true,
+  "by": "text",
+  "of": "78b02241b744"
+ },
+ "1709bdd38541": {
+  "heard": "रिजल्ट्स आ गए हैं लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "0f2573871e55"
+ },
+ "17832709f6ae": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "16cd613c9258"
+ },
+ "17bc8a54b5fa": {
+  "heard": "रात के दो बजे कोई घंटी बजा रहा है।",
+  "same": true,
+  "by": "text",
+  "of": "6689302b3456"
+ },
+ "182050283155": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "91b25ec6cf97"
+ },
+ "18756dd09796": {
+  "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+  "same": true,
+  "by": "text",
+  "of": "950251cd20a7"
+ },
+ "1a3a8ec8f7ad": {
+  "heard": "कितनी बार कहा है मेरी चीज़ों को हाथ मत लगाओ।",
+  "same": true,
+  "by": "text",
+  "of": "7a0eaa85ace1"
+ },
+ "1ca6ea53d103": {
+  "heard": "धीरे बोलो बॉस पीछे खड़े हैं किसने कहा कि ये काम मेरा है अच्छा मज़ाक था जान ही निकाल दी थी",
+  "same": true,
+  "by": "text",
+  "of": "f73404e1cacf"
+ },
+ "1e99fdcb61aa": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "c71ceb81003b"
+ },
+ "1efe28a2d6fc": {
+  "heard": "हम मैच जीत गए यकीन नहीं हो रहा",
+  "same": true,
+  "by": "text",
+  "of": "f73586cc2e20"
+ },
+ "1f6b3304e96a": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "aae67878065b"
+ },
+ "1fc321a9eae9": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है",
+  "same": true,
+  "by": "text",
+  "of": "26f2187455d8"
+ },
+ "2052ccddf544": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "8abadcb04a61"
+ },
+ "21326556a034": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "7447b194bb2f"
+ },
+ "214b1d286c0a": {
+  "heard": "कोई है घर में सीढ़ियों पर कदमों की आवाज़ आ रही है।",
+  "same": true,
+  "by": "text",
+  "of": "ef32c105679d"
+ },
+ "218a070cf2e4": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "94dc49810132"
+ },
+ "21b938458b9e": {
+  "heard": "कितनी बार कहा है मेरी चीज़ों को हाथ मत लगाओ।",
+  "same": true,
+  "by": "text",
+  "of": "02ee2dc8c6d3"
+ },
+ "22cca8cad12a": {
+  "heard": "हम मैच जीत गए यकीन नहीं हो रहा",
+  "same": true,
+  "by": "text",
+  "of": "914d2528421d"
+ },
+ "22d92028c04c": {
+  "heard": "रिजल्ट्स आ गए हैं। लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "fa412a4c7c2e"
+ },
+ "230476679bc8": {
+  "heard": "रात के दो बजे कोई घंटी बजा रहा है",
+  "same": true,
+  "by": "text",
+  "of": "e2fa2bcbdc27"
+ },
+ "235dc6a1f07d": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "f61470acc8e5"
+ },
+ "23e00925a6f0": {
+  "heard": "I told you three times, do not touch my things.",
+  "same": true,
+  "by": "text",
+  "of": "9a65818cb1ed"
+ },
+ "255810c44d18": {
+  "heard": "Keep your voice down, the baby just fell asleep.",
+  "same": true,
+  "by": "text",
+  "of": "01c793cb149c"
+ },
+ "256aa6b7a2d2": {
+  "heard": "അവർ ഇവിടെ ഉണ്ട് പുറത്ത് നിൽക്കുന്നു",
+  "same": true,
+  "by": "text",
+  "of": "d78ea8937f51"
+ },
+ "2820ced35450": {
+  "heard": "They are here standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "8f4746519d98"
+ },
+ "28b766239388": {
+  "heard": "Keep your voice down. The baby just fell asleep.",
+  "same": true,
+  "by": "text",
+  "of": "4edcf031bf66"
+ },
+ "2a5dca3ef3dc": {
+  "heard": "रुको ये यहाँ कैसे आया इसे तो अलमारी में रखा था",
+  "same": true,
+  "by": "text",
+  "of": "d1f54e70f5d6"
+ },
+ "2abfe3366d92": {
+  "heard": "फ्राइडे नाईट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "5784675c029a"
+ },
+ "2b8eda53369f": {
+  "heard": "छुट्टी के दिन फिर काम भेज दिया।",
+  "same": true,
+  "by": "text",
+  "of": "cff5678ee4fe"
+ },
+ "2c5f3d65592e": {
+  "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+  "same": true,
+  "by": "text",
+  "of": "93921409d847"
+ },
+ "2cb87f0c630e": {
+  "heard": "वो आ गए हैं। बाहर खड़े हैं।",
+  "same": true,
+  "by": "text",
+  "of": "456c3c13c1a7"
+ },
+ "2ce5fe66f098": {
+  "heard": "सरप्राइज़ है। उसको बिल्कुल पता नहीं चलना चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "e598e49b6d89"
+ },
+ "2df6c201bb18": {
+  "heard": "Hold on, if you are here, then who's driving the car?",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "eb0aff85d33a"
+ },
+ "2e3c77166204": {
+  "heard": "रिजल्ट्स आ गए हैं। लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "e814a1c41a88"
+ },
+ "2e8826267d23": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "4b9cc27bd942"
+ },
+ "2fadc91ee226": {
+  "heard": "सरप्राइज़ है, उसको बिल्कुल पता नहीं चलना चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.92,
+  "of": "c04643a1b2c7"
+ },
+ "2fe071f28d63": {
+  "heard": "I still have his number. I know he's never going to pick up.",
+  "same": true,
+  "by": "text",
+  "of": "2a6db055eddc"
+ },
+ "2ff40f136793": {
+  "heard": "धीरे बोलो बॉस पीछे खड़े हैं किसने कहा कि ये काम मेरा है अच्छा मज़ाक था जान ही निकाल दी थी",
+  "same": true,
+  "by": "text",
+  "of": "78bf2030ccab"
+ },
+ "30dc4d2ca1dd": {
+  "heard": "వారు ఇక్కడ ఉన్నారు బయట నిలబడి ఉన్నారు",
+  "same": true,
+  "by": "text",
+  "of": "ca17b49fe2ed"
+ },
+ "3146559f3f27": {
+  "heard": "Oh my God, we actually did it.",
+  "same": true,
+  "by": "text",
+  "of": "8a10c62ac377"
+ },
+ "314917915db2": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "f3d809c73497"
+ },
+ "315d3a4a5cf8": {
+  "heard": "फ्राइडे नाईट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "21ebfff1779d"
+ },
+ "3168ebb4e39b": {
+  "heard": "रात के दो बजे कोई घंटी बजा रहा है",
+  "same": true,
+  "by": "text",
+  "of": "722539ab8abe"
+ },
+ "31a85c1a514a": {
+  "heard": "अरे वाह हम सच में जीत गए",
+  "same": true,
+  "by": "text",
+  "of": "727b15d9ebdc"
+ },
+ "31ecf535a6b6": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "ad14db1e6058"
+ },
+ "3258f7fdfcde": {
+  "heard": "अब वो कभी लौट कर नहीं आएंगे घर बहुत सूना लगता है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "015dfd00d5ab"
+ },
+ "32ad75b340e1": {
+  "heard": "रिजल्ट्स आ गए हैं, लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.76,
+  "of": "0b110ab0fe8b"
+ },
+ "3af57180b334": {
+  "heard": "ये एक जाँच है इस बार गुस्सा वाला बटन दबाइए।",
+  "same": true,
+  "by": "text",
+  "of": "71266fde788e"
+ },
+ "3b92ed2e5c9a": {
+  "heard": "ಅವರು ಇಲ್ಲಿದ್ದಾರೆ ಹೊರಗೆ ನಿಂತಿದ್ದಾರೆ",
+  "same": true,
+  "by": "text",
+  "of": "2b05413aebd7"
+ },
+ "3c8ca0def49d": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "81205c99df25"
+ },
+ "3efbce3b7fb0": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है",
+  "same": true,
+  "by": "text",
+  "of": "0f4d9a160844"
+ },
+ "3f9eec64567e": {
+  "heard": "ये मैच हमने जीता है।",
+  "same": true,
+  "by": "text",
+  "of": "20703fc872bd"
+ },
+ "40cda2b1b34f": {
+  "heard": "सरप्राइज़ है, उसको बिल्कुल पता नहीं चलना चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.92,
+  "of": "11b2ab510d3c"
+ },
+ "413b5de26f1a": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "b9c569fc9808"
+ },
+ "4230759f35d5": {
+  "heard": "તેઓ અહીં ચે બહાર ઊભા છે",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.8,
+  "of": "b7982201032c"
+ },
+ "4264e84c1697": {
+  "heard": "अरे वाह हम सच में जीत गए",
+  "same": true,
+  "by": "text",
+  "of": "b194c9b5fabc"
+ },
+ "42e4058c0537": {
+  "heard": "Oh my God, we actually did it.",
+  "same": true,
+  "by": "text",
+  "of": "6a516d1a5909"
+ },
+ "4357a78e3a67": {
+  "heard": "ये काम आज ही चाहिए उनको।",
+  "same": true,
+  "by": "text",
+  "of": "a58973371048"
+ },
+ "441c18c9b303": {
+  "heard": "Somebody's in the house. I can hear them on the stairs.",
+  "same": true,
+  "by": "text",
+  "of": "04a8cd7d2164"
+ },
+ "46da3af50fa7": {
+  "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে",
+  "same": true,
+  "by": "text",
+  "of": "8cbd2ba831c3"
+ },
+ "475101a65964": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "9574484cd3d9"
+ },
+ "478205e12c01": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "c71f30ea0eae"
+ },
+ "4851932b697d": {
+  "heard": "వారు ఇక్కడ ఉన్నారు బయట నిలబడి ఉన్నారు",
+  "same": true,
+  "by": "text",
+  "of": "cd114c73ccf1"
+ },
+ "49899e223dee": {
+  "heard": "रात के दो बजे कोई घंटी बजा रहा है।",
+  "same": true,
+  "by": "text",
+  "of": "f29881b033b2"
+ },
+ "4a13287eeba6": {
+  "heard": "कोई है घर में सीढ़ियों पर कदमों की आवाज़ आ रही है।",
+  "same": true,
+  "by": "text",
+  "of": "4e80968f5440"
+ },
+ "4a1a2b7e69ba": {
+  "heard": "धीरे बोलो बॉस पीछे खड़े हैं किसने कहा कि ये काम मेरा है अच्छा मज़ाक था जान ही निकाल दी थी",
+  "same": true,
+  "by": "text",
+  "of": "c40cb6cb0165"
+ },
+ "4a7cc8cd4aa2": {
+  "heard": "फ़्राइडे नाइट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "88bffe6db099"
+ },
+ "4baac4fddd1c": {
+  "heard": "તેઓ અહીં છે બહાર ઊભા છે",
+  "same": true,
+  "by": "text",
+  "of": "bef67356b7d5"
+ },
+ "4c36db485071": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है",
+  "same": true,
+  "by": "text",
+  "of": "5e0d6ccee39c"
+ },
+ "4d19cdc34c78": {
+  "heard": "Keep your voice down, the baby just fell asleep.",
+  "same": true,
+  "by": "text",
+  "of": "468d14cd939c"
+ },
+ "4d71165be94d": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं।",
+  "same": true,
+  "by": "text",
+  "of": "737225aa10b9"
+ },
+ "4d9c6ddf39e3": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "526ada69ff18"
+ },
+ "4e184a7c762d": {
+  "heard": "तीन घंटे हो गए वेट करते करते और अब कह रहे हो सिस्टम डाउन है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "02587bad71a2"
+ },
+ "50d09a2a8f6e": {
+  "heard": "They are here standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "0b68234d4b68"
+ },
+ "516249be963a": {
+  "heard": "फ़ोन स्विच ऑफ आ रहा है। रात के दो बज गए। वो अभी तक घर नहीं पहुंची।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "f537d5a06ce4"
+ },
+ "534966290a24": {
+  "heard": "धीरे बोलो। बच्चा अभी-अभी सोया है।",
+  "same": true,
+  "by": "text",
+  "of": "c43efdde65d7"
+ },
+ "53922a147cc9": {
+  "heard": "अब वो कभी लौट कर नहीं आएंगे घर बहुत सूना लगता है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "44a3343843ff"
+ },
+ "5395817732f9": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं।",
+  "same": true,
+  "by": "text",
+  "of": "957bb3557f40"
+ },
+ "55fed777ff80": {
+  "heard": "ये मैच हमने जीता है।",
+  "same": true,
+  "by": "text",
+  "of": "b7d75204959f"
+ },
+ "56421f6c9caa": {
+  "heard": "रिजल्ट्स आ गए हैं। लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "ad6892e7bb71"
+ },
+ "579a3b57492b": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "089305b5b8bc"
+ },
+ "58352a533497": {
+  "heard": "ये एक चेक है इस बार हैप्पी वाला बटन दबाइए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "36e48f0d748d"
+ },
+ "58906bcffab8": {
+  "heard": "ये मैच हमने जीता है।",
+  "same": true,
+  "by": "text",
+  "of": "805dcccad37c"
+ },
+ "58ea82b78d87": {
+  "heard": "कितनी बार कहा है मेरी चीज़ों को हाथ मत लगाओ।",
+  "same": true,
+  "by": "text",
+  "of": "c11a0e0fc904"
+ },
+ "598a3633df07": {
+  "heard": "छुट्टी के दिन फिर काम भेज दिया।",
+  "same": true,
+  "by": "text",
+  "of": "a3e9b4ae1f83"
+ },
+ "59c7a5e17b4a": {
+  "heard": "ते बाहेर उभे आहेत",
+  "same": true,
+  "by": "text",
+  "of": "e9ab16b622e2"
+ },
+ "5b0b6f823635": {
+  "heard": "ਉਹ ਇੱਥੇ ਹਨ ਬਾਹਰ ਖੜ੍ਹੇ",
+  "same": true,
+  "by": "text",
+  "of": "15d75237a21a"
+ },
+ "5bda034e2b54": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "11165df35e47"
+ },
+ "5c98043c483e": {
+  "heard": "ಅವರು ಇಲ್ಲಿದ್ದಾರೆ ಹೊರಗೆ ನಿಂತಿದ್ದಾರೆ",
+  "same": true,
+  "by": "text",
+  "of": "6b858a4fc465"
+ },
+ "5cb8ea81b907": {
+  "heard": "कितनी बार कहा है मेरी चीज़ों को हाथ मत लगाओ",
+  "same": true,
+  "by": "text",
+  "of": "fe359b18b79a"
+ },
+ "5d4a0d817972": {
+  "heard": "धीरे बोलो बॉस पीछे खड़े हैं किसने कहा कि ये काम मेरा है अच्छा मज़ाक था जान ही निकाल दी थी",
+  "same": true,
+  "by": "text",
+  "of": "e842e4d4f15c"
+ },
+ "5e24af1de616": {
+  "heard": "फ्राइडे नाइट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "5b68dff5b030"
+ },
+ "5e6052a83cf4": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "0422aa6ca536"
+ },
+ "5e874336fe03": {
+  "heard": "फ़ोन स्विच ऑफ आ रहा है रात के दो बज गए वो अभी तक घर नहीं पहुँची",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "92bc63a73226"
+ },
+ "5e8b42708fe3": {
+  "heard": "अरे वाह हम सच में जीत गए",
+  "same": true,
+  "by": "text",
+  "of": "2e8461764e70"
+ },
+ "608281570d39": {
+  "heard": "ಅವರು ಇಲ್ಲಿದ್ದಾರೆ ಹೊರಗೆ ನಿಂತಿದ್ದಾರೆ",
+  "same": true,
+  "by": "text",
+  "of": "db9f3c744bed"
+ },
+ "60942fe3003a": {
+  "heard": "Somebody's in the house. I can hear them on the stairs.",
+  "same": true,
+  "by": "text",
+  "of": "699a96a25fce"
+ },
+ "6240cb6e5df8": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "4b15348e8362"
+ },
+ "6251a94cc17c": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "e893ce076472"
+ },
+ "64112f2df19b": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "3109015428e2"
+ },
+ "6489e899a7c4": {
+  "heard": "Oh my God, we actually did it.",
+  "same": true,
+  "by": "text",
+  "of": "4d8c91525f60"
+ },
+ "64c1960405cb": {
+  "heard": "रिजल्ट्स आ गए हैं लिस्ट बाहर लगी है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "e9cde6a30bc2"
+ },
+ "65d1a5a13fa0": {
+  "heard": "तीन घंटे हो गए वेट करते करते। और अब कह रहे हो सिस्टम डाउन है?",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "83faa483b9d1"
+ },
+ "65da21a0f13c": {
+  "heard": "चिट्ठी आज सुबह आ गई। मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "55886141e45a"
+ },
+ "66bc1a4fe727": {
+  "heard": "रिज़ल्ट्स आ गए हैं, लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.78,
+  "of": "a19e42d2f332"
+ },
+ "678d769bb170": {
+  "heard": "गाइज़ मेरा सिलेक्शन हो गया फाइनली जॉब मिल गई।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "8bcde2ecc1ab"
+ },
+ "68190139ede4": {
+  "heard": "അവർ ഇവിടെ ഉണ്ട് പുറത്ത് നിൽക്കുന്നു",
+  "same": true,
+  "by": "text",
+  "of": "6edee9bc53fc"
+ },
+ "681d12b9f838": {
+  "heard": "अब वो कभी लौट कर नहीं आएँगे घर बहुत सूना लगता है।",
+  "same": true,
+  "by": "text",
+  "of": "3fc51b4e0c9d"
+ },
+ "6a065d4bfe65": {
+  "heard": "ਉਹ ਇੱਥੇ ਹਨ ਬਾਹਰ ਖੜ੍ਹੇ",
+  "same": true,
+  "by": "text",
+  "of": "f7650ca41228"
+ },
+ "6a34f9decad2": {
+  "heard": "रुको ये यहाँ कैसे आया इसे तो अलमारी में रखा था",
+  "same": true,
+  "by": "text",
+  "of": "55f950e71ce0"
+ },
+ "6ac0ac35786b": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "dc68357ff6ee"
+ },
+ "6bb5f6878299": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "5398449eb704"
+ },
+ "6de657dd5ef1": {
+  "heard": "छुट्टी के दिन फिर काम भेज दिया",
+  "same": true,
+  "by": "text",
+  "of": "09ab79830985"
+ },
+ "6dee14a2ff45": {
+  "heard": "ସେମାନେ ଏଠାରେ ଅଛନ୍ତି ବାହାରେ ଠିଆ ହୋଇଛନ୍ତି",
+  "same": true,
+  "by": "text",
+  "of": "5c865009ba14"
+ },
+ "6e384e002020": {
+  "heard": "તેઓ અહીં છે બહાર ઊભા છે",
+  "same": true,
+  "by": "text",
+  "of": "b08a211dae2e"
+ },
+ "6e6f500c9aa0": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "e7a3ed522fd1"
+ },
+ "6f631cae7e65": {
+  "heard": "धीरे बोलो बच्चा अभी अभी सोया है",
+  "same": true,
+  "by": "text",
+  "of": "2742db816693"
+ },
+ "6f6f4af78f4f": {
+  "heard": "चुप रहो कोई सीढ़ियाँ चढ़ रहा है कौन है वहाँ सामने आओ अरे तुम हो डरा ही दिया था",
+  "same": true,
+  "by": "text",
+  "of": "2480e6be1c79"
+ },
+ "7012ecead513": {
+  "heard": "वेट मीटिंग तो मंडे को थी ना फिर सब आज क्यों आए हैं",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "e4b96d746cbf"
+ },
+ "701645fd3bdb": {
+  "heard": "ये एक जाँच है इस बार उदास वाला बटन दबाइए।",
+  "same": true,
+  "by": "text",
+  "of": "58a538daef76"
+ },
+ "7140f42dfc45": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "4b5ed89ef538"
+ },
+ "71f4f05b5f21": {
+  "heard": "તેઓ અહીં છે બહાર ઊભા છે",
+  "same": true,
+  "by": "text",
+  "of": "bde98c6466a9"
+ },
+ "736394bdfcc4": {
+  "heard": "फ्राइडे नाईट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "24abebc538ed"
+ },
+ "75195dc381ed": {
+  "heard": "घंटी तो अंदर से बजी है।",
+  "same": true,
+  "by": "text",
+  "of": "2af4542f3972"
+ },
+ "7599bdeb329b": {
+  "heard": "I cannot believe we won this.",
+  "same": true,
+  "by": "text",
+  "of": "d65da408370b"
+ },
+ "75c44cd13d1b": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "dd1b12bcdac3"
+ },
+ "77c61b770dc4": {
+  "heard": "रुको ये यहाँ कैसे आया इसे तो अलमारी में रखा था",
+  "same": true,
+  "by": "text",
+  "of": "5d937609c8eb"
+ },
+ "783a247990a8": {
+  "heard": "फ़ोन स्विच ऑफ आ रहा है। रात के दो बज गए। वो अभी तक घर नहीं पहुँची।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "392385a0279a"
+ },
+ "78c50f5d83a0": {
+  "heard": "उसका मैसेज आया है अभी-अभी रीड किया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "c8c792d18681"
+ },
+ "791a92cfe6ad": {
+  "heard": "ये काम आज ही चाहिए उनको।",
+  "same": true,
+  "by": "text",
+  "of": "c926cb328aae"
+ },
+ "7a765667482c": {
+  "heard": "ये मैच हमने जीता है।",
+  "same": true,
+  "by": "text",
+  "of": "0648fc98ee50"
+ },
+ "7acb90685c7f": {
+  "heard": "घंटी तो अंदर से बजी है।",
+  "same": true,
+  "by": "text",
+  "of": "a952cd2c010f"
+ },
+ "7b3d744e9cb7": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "d3b80e6cdaa5"
+ },
+ "7bec48ef20e4": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "b42ccb138cab"
+ },
+ "7e62db884090": {
+  "heard": "धीरे बोलो बच्चा अभी अभी सोया है।",
+  "same": true,
+  "by": "text",
+  "of": "96b17277069e"
+ },
+ "7ecffdeaa98e": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "2ea140997aed"
+ },
+ "7f1e175e05e0": {
+  "heard": "धीरे बोलो बॉस पीछे खड़े हैं किसने कहा कि ये काम मेरा है अच्छा मज़ाक था जान ही निकाल दी थी",
+  "same": true,
+  "by": "text",
+  "of": "ba1e23129407"
+ },
+ "7fada9a5be19": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "1389364433a6"
+ },
+ "7fc45812d18a": {
+  "heard": "सुनो बस आख़िरी गेंद बची है। अरे सामने से हटो कुछ दिख नहीं रहा। छक्का हम जीत गए।",
+  "same": true,
+  "by": "text",
+  "of": "4850a41ca71f"
+ },
+ "80632168517b": {
+  "heard": "कितनी बार कहा है मेरी चीज़ों को हाथ मत लगाओ।",
+  "same": true,
+  "by": "text",
+  "of": "819d38928248"
+ },
+ "820eb68bd6b4": {
+  "heard": "वेट मीटिंग तो मंडे को थी ना फिर सब आज क्यों आए हैं",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "1bdf76667f04"
+ },
+ "82641b171fa8": {
+  "heard": "Keep your voice down, the baby just fell asleep.",
+  "same": true,
+  "by": "text",
+  "of": "871041129398"
+ },
+ "828725b8ae96": {
+  "heard": "रिजल्ट्स आ गए हैं। लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "4f95b64ab0ab"
+ },
+ "835edfa9209c": {
+  "heard": "फ्राइडे नाईट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "b137f397ed15"
+ },
+ "83df402f10f4": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है। रिलैक्स डिलीवरी वाला है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "29962e6f1a27"
+ },
+ "84dc5be1f164": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "287e77ebafda"
+ },
+ "851bf4ea46ea": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "0fa51e6e0e61"
+ },
+ "85bcbba0193b": {
+  "heard": "ସେମାନେ ଏଠାରେ ଅଛନ୍ତି ବାହାରେ ଠିଆ ହୋଇଛନ୍ତି",
+  "same": true,
+  "by": "text",
+  "of": "3550d38b933c"
+ },
+ "86752d8e6708": {
+  "heard": "Hold on. If you are here, then who's driving the car?",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "d178dfc830a0"
+ },
+ "889baf37db94": {
+  "heard": "ये मैच हमने जीता है।",
+  "same": true,
+  "by": "text",
+  "of": "c2770f5cbcba"
+ },
+ "88f0ea93b29b": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "8a7e4add30de"
+ },
+ "89746d1f1923": {
+  "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে",
+  "same": true,
+  "by": "text",
+  "of": "c6d137b0b537"
+ },
+ "897c37639768": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "c8bd3836336e"
+ },
+ "8987d017458d": {
+  "heard": "सुनो बस आखरी गेंद बची है अरे सामने से हटो कुछ दिख नहीं रहा छक्का हम जीत गए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "eb8b36180eea"
+ },
+ "89b2fa31548e": {
+  "heard": "వారు ఇక్కడ ఉన్నారు బయట నిలబడి ఉన్నారు",
+  "same": true,
+  "by": "text",
+  "of": "4891ccd510a5"
+ },
+ "8abd39f0dbaa": {
+  "heard": "धीरे बोलो बच्चा अभी माइनस अभी सोया है।",
+  "same": false,
+  "by": "Prism",
+  "sure": 0.14,
+  "of": "ad32ec896f8f"
+ },
+ "8b66f5063351": {
+  "heard": "सुनो बस आखरी गेंद बची है। अरे सामने से हटो। कुछ दिख नहीं रहा। छक्का हम जीत गए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "97b1c7d7f50d"
+ },
+ "8c4fee8d06bf": {
+  "heard": "ਉਹ ਇੱਥੇ ਹਨ ਬਾਹਰ ਖੜ੍ਹੇ",
+  "same": true,
+  "by": "text",
+  "of": "722643d0ee9a"
+ },
+ "8c7f86e8fb3a": {
+  "heard": "फ्राइडे नाइट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "38dc76530455"
+ },
+ "9054b7e357ca": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "ebea004a27ba"
+ },
+ "90d685744951": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए द और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "d2cda82b7809"
+ },
+ "9148fbd42203": {
+  "heard": "गाइज़ मेरा सिलेक्शन हो गया फाइनली जॉब मिल गई।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "3127256f29da"
+ },
+ "924bef3a4a33": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "2ef01d2e5b90"
+ },
+ "925bdae1494e": {
+  "heard": "अब वो कभी लौट कर नहीं आएंगे घर बहुत सूना लगता है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "78acd65782bf"
+ },
+ "92674e8b1926": {
+  "heard": "તેઓ અહીં છે બહાર ઊભા છે",
+  "same": true,
+  "by": "text",
+  "of": "3829a2aed7d6"
+ },
+ "927a5a3856af": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "c8f370425fde"
+ },
+ "935448dd5942": {
+  "heard": "ते बाहेर उभे आहेत",
+  "same": true,
+  "by": "text",
+  "of": "fc4afbfb0033"
+ },
+ "9364630818b0": {
+  "heard": "Hold on, if you are here, then who's driving the car?",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "73d6dd48cc61"
+ },
+ "93788e308d2f": {
+  "heard": "रिज़ल्ट्स आ गए हैं लिस्ट बाहर लगी है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "0a56a7419418"
+ },
+ "96154679b671": {
+  "heard": "ते बाहेर उभे आहेत",
+  "same": true,
+  "by": "text",
+  "of": "6d8caa09ad11"
+ },
+ "97c6eb1afca7": {
+  "heard": "चुप रहो कोई सीढ़ियाँ चढ़ रहा है कौन है वहाँ सामने आओ अरे तुम हो डरा ही दिया था",
+  "same": true,
+  "by": "text",
+  "of": "597213b7fa38"
+ },
+ "9b215cb33be9": {
+  "heard": "ते बाहेर उभे आहेत",
+  "same": true,
+  "by": "text",
+  "of": "cde899873f42"
+ },
+ "9c6a40af2413": {
+  "heard": "कोई है घर में सीढ़ियों पर कदमों की आवाज़ आ रही है।",
+  "same": true,
+  "by": "text",
+  "of": "edf7b3f8fa2b"
+ },
+ "9c89d6d964a4": {
+  "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে",
+  "same": true,
+  "by": "text",
+  "of": "491bf8ab05fc"
+ },
+ "9c9bc6ca8cf5": {
+  "heard": "रुको ये यहाँ कैसे आया इसे तो अलमारी में रखा था",
+  "same": true,
+  "by": "text",
+  "of": "cc1fadc03e2b"
+ },
+ "9d46343a4e4a": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "4c342f5f3e87"
+ },
+ "9d93df6a59b0": {
+  "heard": "छुट्टी के दिन फिर काम भेज दिया।",
+  "same": true,
+  "by": "text",
+  "of": "19778a677576"
+ },
+ "9e2cc4d58e2b": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "93c29625d84e"
+ },
+ "9e6ae70ad564": {
+  "heard": "अरे वाह हम सच में जीत गए",
+  "same": true,
+  "by": "text",
+  "of": "a1bee85815eb"
+ },
+ "9f001445a167": {
+  "heard": "వారు ఇక్కడ ఉన్నారు బయట నిలబడి ఉన్నారు",
+  "same": true,
+  "by": "text",
+  "of": "73ac406789d1"
+ },
+ "9f52bf3f4da9": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "67011a023334"
+ },
+ "9f5b2ee4ab79": {
+  "heard": "फ्राइडे नाईट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "c887fd38c647"
+ },
+ "9fcee85e2386": {
+  "heard": "चुप रहो कोई सीढ़ियाँ चढ़ रहा है कौन है वहाँ सामने आओ अरे तुम हो डरा ही दिया था",
+  "same": true,
+  "by": "text",
+  "of": "ed86a78989c1"
+ },
+ "a073c975157b": {
+  "heard": "रुको ये यहाँ कैसे आया इसे तो अलमारी में रखा था",
+  "same": true,
+  "by": "text",
+  "of": "735b9691e5fb"
+ },
+ "a0a8dc11e837": {
+  "heard": "चुप रहो कोई सीढ़ियाँ चढ़ रहा है कौन है वहाँ सामने आओ अरे तुम हो डरा ही दिया था",
+  "same": true,
+  "by": "text",
+  "of": "11d60c2b6aa0"
+ },
+ "a13ae9b7d80d": {
+  "heard": "तीन घंटे हो गए वेट करते करते और अब कह रहे हो सिस्टम डाउन है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "20e8668ee772"
+ },
+ "a1ffe51e710b": {
+  "heard": "तीन घंटे हो गए वेट करते करते और अब कह रहे हो सिस्टम डाउन है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "d6fa9069919d"
+ },
+ "a2c8f4a96756": {
+  "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+  "same": true,
+  "by": "text",
+  "of": "c781bea1b6bf"
+ },
+ "a35808d5d50f": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "9f03eddb9b0f"
+ },
+ "a371ab4d9c22": {
+  "heard": "వారు ఇక్కడ ఉన్నారు బయట నిలబడి ఉన్నారు",
+  "same": true,
+  "by": "text",
+  "of": "080f1e5458fa"
+ },
+ "a3b0cfe558b3": {
+  "heard": "वेट मीटिंग तो मंडे को थी ना फिर सब आज क्यों आए हैं",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "ecb61d1f3f4a"
+ },
+ "a4ad284ce2ad": {
+  "heard": "അവർ ഇവിടെ ഉണ്ട് പുറത്ത് നിൽക്കുന്നു",
+  "same": true,
+  "by": "text",
+  "of": "03bbc24c8ffb"
+ },
+ "a5964ead9cf2": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "f29964b85896"
+ },
+ "a6618a7f88ae": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "53d254c98089"
+ },
+ "a66d70b22686": {
+  "heard": "रात के दो बजे कोई घंटी बजा रहा है।",
+  "same": true,
+  "by": "text",
+  "of": "d2b50a16a5c8"
+ },
+ "a8568a94331b": {
+  "heard": "सुनो बस आखरी गेंद बची है अरे सामने से हटो कुछ दिख नहीं रहा छक्का हम जीत गए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "b8a60947436b"
+ },
+ "a8e8876b5433": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "cd9164fa1a27"
+ },
+ "a929c9dfc9e2": {
+  "heard": "ये काम आज ही चाहिए उनको",
+  "same": true,
+  "by": "text",
+  "of": "17c84ef605f6"
+ },
+ "a92c689001a6": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "11a47442e60e"
+ },
+ "a9a2a831db2f": {
+  "heard": "ਉਹ ਇੱਥੇ ਹਨ ਬਾਹਰ ਖੜ੍ਹੇ",
+  "same": true,
+  "by": "text",
+  "of": "99d838d663b4"
+ },
+ "a9b5e42853be": {
+  "heard": "ସେମାନେ ଏଠାରେ ଅଛନ୍ତି ବାହାରେ ଠିଆ ହୋଇଛନ୍ତି",
+  "same": true,
+  "by": "text",
+  "of": "a8fc598984e0"
+ },
+ "a9e85e22fd42": {
+  "heard": "हम मैच जीत गए यकीन नहीं हो रहा",
+  "same": true,
+  "by": "text",
+  "of": "5e1d972066e3"
+ },
+ "aacdddbcab28": {
+  "heard": "They are here standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "742ddb5bb679"
+ },
+ "ab068be0b4f2": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "37b017157963"
+ },
+ "ab26b05e2606": {
+  "heard": "घंटी तो अंदर से बजी है।",
+  "same": true,
+  "by": "text",
+  "of": "77bc42c4a355"
+ },
+ "ab287c01dc58": {
+  "heard": "ସେମାନେ ଏଠାରେ ଅଛନ୍ତି ବାହାରେ ଠିଆ ହୋଇଛନ୍ତି",
+  "same": true,
+  "by": "text",
+  "of": "09f010ec0046"
+ },
+ "ab8ff0ef8023": {
+  "heard": "ਉਹ ਇੱਥੇ ਹਨ, ਬਾਹਰ ਖੜ੍ਹੇ।",
+  "same": true,
+  "by": "text",
+  "of": "b34cc9751588"
+ },
+ "ac2f5c8d5ee0": {
+  "heard": "వారు ఇక్కడ ఉన్నారు బయట నిలబడి ఉన్నారు",
+  "same": true,
+  "by": "text",
+  "of": "91fe2dbb1431"
+ },
+ "ac869f3717fe": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "e8a0e4c16e01"
+ },
+ "ad8efd2cbb2d": {
+  "heard": "Keep your voice down, the baby just fell asleep.",
+  "same": true,
+  "by": "text",
+  "of": "13405c0d9ae5"
+ },
+ "aeb8d4aaab38": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "7929eef3bfd3"
+ },
+ "af7b1ff0e4ff": {
+  "heard": "अब वो कभी लौट कर नहीं आएंगे घर बहुत सूना लगता है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "101424ce4691"
+ },
+ "afa53aeadcf4": {
+  "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে।",
+  "same": true,
+  "by": "text",
+  "of": "3854dbf4493e"
+ },
+ "afb41eddb7a8": {
+  "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে",
+  "same": true,
+  "by": "text",
+  "of": "cc7075f8ab99"
+ },
+ "b03f7e9b9d87": {
+  "heard": "रिजल्ट्स आ गए हैं। लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "47a0eb4652a3"
+ },
+ "b050c426bd97": {
+  "heard": "They are here, standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "950b621b38ff"
+ },
+ "b05bb12ee5f8": {
+  "heard": "I told you three times, do not touch my things.",
+  "same": true,
+  "by": "text",
+  "of": "0b5b00a8e781"
+ },
+ "b2d028de8add": {
+  "heard": "I still have his number. I know he's never going to pick up.",
+  "same": true,
+  "by": "text",
+  "of": "edbfc8f3ecd5"
+ },
+ "b36fc2dc361c": {
+  "heard": "તેઓ અહીં છે બહાર ઊભા છે",
+  "same": true,
+  "by": "text",
+  "of": "e56bd7d32e71"
+ },
+ "b3717df7683f": {
+  "heard": "घंटी तो अंदर से बजी है।",
+  "same": true,
+  "by": "text",
+  "of": "01663abc9134"
+ },
+ "b416ed1dade8": {
+  "heard": "फ़ोन स्विच ऑफ आ रहा है रात के दो बज गए वो अभी तक घर नहीं पहुँची।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "2f7bd1941b2a"
+ },
+ "b44bc25ba2bb": {
+  "heard": "వారు ఇక్కడ ఉన్నారు బయట నిలబడి ఉన్నారు",
+  "same": true,
+  "by": "text",
+  "of": "695600d07d84"
+ },
+ "b61238049bf4": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "7c4014a31498"
+ },
+ "b7c07f50edae": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "576f6d1a7aa7"
+ },
+ "b80332214049": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "7402be784deb"
+ },
+ "b826ee03c920": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है",
+  "same": true,
+  "by": "text",
+  "of": "cbb6b2cce4dc"
+ },
+ "b89d3887a8e8": {
+  "heard": "वेट मीटिंग तो मंडे को थी ना फिर सब आज क्यों आए हैं",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "5033d533adaa"
+ },
+ "b93c9beb7f06": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "d704b662dac2"
+ },
+ "b96aade5b260": {
+  "heard": "They are here standing outside.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "62412e9a0255"
+ },
+ "b9764c4fb4f5": {
+  "heard": "Somebody's in the house. I can hear them on the stairs.",
+  "same": true,
+  "by": "text",
+  "of": "8376a73137d3"
+ },
+ "bafc1ce823d6": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "a165a4f75146"
+ },
+ "bb9545955d53": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "a07057d6227f"
+ },
+ "bcf3f9eb7d05": {
+  "heard": "ये काम आज ही चाहिए उनको।",
+  "same": true,
+  "by": "text",
+  "of": "798c96d5360e"
+ },
+ "bd49e8a53bc7": {
+  "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+  "same": true,
+  "by": "text",
+  "of": "4d9c7d1d5cb9"
+ },
+ "bd4c5778edff": {
+  "heard": "ସେମାନେ ଏଠାରେ ଅଛନ୍ତି ବାହାରେ ଠିଆ ହୋଇଛନ୍ତି",
+  "same": true,
+  "by": "text",
+  "of": "1adaf4e37812"
+ },
+ "bda22fa6e63a": {
+  "heard": "അവർ ഇവിടെ ഉണ്ട് പുറത്ത് നിൽക്കുന്നു",
+  "same": true,
+  "by": "text",
+  "of": "dc1dafea057b"
+ },
+ "bed9b285d850": {
+  "heard": "फ्राइडे नाइट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.92,
+  "of": "3f95b3a10394"
+ },
+ "bfbb505c5e37": {
+  "heard": "सरप्राइज़ है उसको बिल्कुल पता नहीं चलना चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.92,
+  "of": "ca67b9a2f845"
+ },
+ "c2639b28f00a": {
+  "heard": "उसने मेरा नंबर ही ब्लॉक कर दिया। इतने साल की दोस्ती थी।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "82706aefa546"
+ },
+ "c34ceca8bbcb": {
+  "heard": "Hold on. If you are here, then who's driving the car? um.",
+  "same": false,
+  "by": "Prism",
+  "sure": 0.35,
+  "of": "6c6293a5841b"
+ },
+ "c3e88eaab285": {
+  "heard": "धीरे बोलो बच्चा अभी अभी सोया है।",
+  "same": true,
+  "by": "text",
+  "of": "fc23758fb52d"
+ },
+ "c4ead58c29cb": {
+  "heard": "I told you three times, do not touch my things.",
+  "same": true,
+  "by": "text",
+  "of": "b8276e39b10f"
+ },
+ "c513d9737f28": {
+  "heard": "ਉਹ ਇੱਥੇ ਹਨ ਬਾਹਰ ਖੜ੍ਹੇ",
+  "same": true,
+  "by": "text",
+  "of": "7b49c61c9d09"
+ },
+ "c51678529c0c": {
+  "heard": "ये एक चेक है इस बार विस्पर वाला बटन दबाइए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "031928f0a97a"
+ },
+ "c525599dd23e": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "e26d4d762784"
+ },
+ "c5dfaed47a97": {
+  "heard": "അവർ ഇവിടെ ഉണ്ട് പുറത്ത് നിൽക്കുന്നു",
+  "same": true,
+  "by": "text",
+  "of": "1c70968fefc1"
+ },
+ "c67f017df979": {
+  "heard": "सुनो बस आखरी गेंद बची है अरे सामने से हटो कुछ दिख नहीं रहा छक्का हम जीत गए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "7d7136cbd0e4"
+ },
+ "c6ee2f74e0da": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "02ece1af001d"
+ },
+ "c82ff723fc30": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "780086d2be25"
+ },
+ "c9b9f034d09d": {
+  "heard": "रिजल्ट्स आ गए हैं लिस्ट बाहर लगी है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "afde62429608"
+ },
+ "cb700454d4f7": {
+  "heard": "This one is a check. Please press the angry button.",
+  "same": true,
+  "by": "text",
+  "of": "3fa19977a6d3"
+ },
+ "cbed00cb4499": {
+  "heard": "ये काम आज ही चाहिए उनको",
+  "same": true,
+  "by": "text",
+  "of": "861797f0e3fc"
+ },
+ "cc0d0ba14d73": {
+  "heard": "फ्राइडे नाईट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "8cf587ccd811"
+ },
+ "cc7f7e0fb732": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है",
+  "same": true,
+  "by": "text",
+  "of": "6a9407c887cb"
+ },
+ "ccc68c00d7c6": {
+  "heard": "ওরা এখানে দাঁড়িয়ে আছে বাইরে",
+  "same": true,
+  "by": "text",
+  "of": "5d15e128162d"
+ },
+ "cdf5207960fc": {
+  "heard": "सुनो बस आखरी गेंद बची है अरे सामने से हटो कुछ दिख नहीं रहा छक्का हम जीत गए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "c7cd45db0f30"
+ },
+ "cf2b0ed32fe5": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "8f057c94d8a1"
+ },
+ "cf568f556a4f": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.96,
+  "of": "ffb11996d2e5"
+ },
+ "d3623abed981": {
+  "heard": "रात के दो बजे कोई घंटी बजा रहा है",
+  "same": true,
+  "by": "text",
+  "of": "5a25e694cdb1"
+ },
+ "d43327e77aba": {
+  "heard": "घंटी तो अंदर से बजी है।",
+  "same": true,
+  "by": "text",
+  "of": "17b03bc8da60"
+ },
+ "d435f729acec": {
+  "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+  "same": true,
+  "by": "text",
+  "of": "cd29e6b5ff30"
+ },
+ "d442852718b0": {
+  "heard": "ಅವರು ಇಲ್ಲಿದ್ದಾರೆ ಹೊರಗೆ ನಿಂತಿದ್ದಾರೆ",
+  "same": true,
+  "by": "text",
+  "of": "054284120f25"
+ },
+ "d5282ef02b1a": {
+  "heard": "ಅವರು ಇಲ್ಲಿದ್ದಾರೆ ಹೊರಗೆ ನಿಂತಿದ್ದಾರೆ",
+  "same": true,
+  "by": "text",
+  "of": "590f3738ec7b"
+ },
+ "d58b27904042": {
+  "heard": "This one is a check. Please press the sad button.",
+  "same": true,
+  "by": "text",
+  "of": "504d895e5b0d"
+ },
+ "d5b5f07b9d7d": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "5239ff0af9ae"
+ },
+ "d6056390602c": {
+  "heard": "कोई है घर में सीढ़ियों पर कदमों की आवाज़ आ रही है।",
+  "same": true,
+  "by": "text",
+  "of": "be25cac73a22"
+ },
+ "d61d656aab3c": {
+  "heard": "उसने मेरा नंबर ही ब्लॉक कर दिया। इतने साल की दोस्ती थी।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "112e984837b2"
+ },
+ "d692222b9abd": {
+  "heard": "I still have his number. I know he's never gonna pick up.",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "314d5d15a0d4"
+ },
+ "d6e74dcf079e": {
+  "heard": "उसने मेरा नंबर ही ब्लॉक कर दिया इतने साल की दोस्ती थी।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "9db124d61017"
+ },
+ "d6ee62df23d1": {
+  "heard": "ये काम आज ही चाहिए उनको",
+  "same": true,
+  "by": "text",
+  "of": "da22e81523f5"
+ },
+ "d7dcdda24d9b": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "fbf86d3da9cf"
+ },
+ "d82627d691b2": {
+  "heard": "Oh my God, we actually did it.",
+  "same": true,
+  "by": "text",
+  "of": "a925d6213549"
+ },
+ "d8aad82c34d6": {
+  "heard": "रिजल्ट्स आ गए हैं लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "ab2d41853a24"
+ },
+ "db97fd022e21": {
+  "heard": "कैमरा चेक करो गेट के बाहर कोई खड़ा है रिलैक्स डिलीवरी वाला है",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "4cedde42bbd0"
+ },
+ "dca1939adab9": {
+  "heard": "हम मैच जीत गए यकीन नहीं हो रहा।",
+  "same": true,
+  "by": "text",
+  "of": "81fa656d49a3"
+ },
+ "de6617f7fd2b": {
+  "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+  "same": true,
+  "by": "text",
+  "of": "b4661006d82c"
+ },
+ "dee685e8d443": {
+  "heard": "कोई है घर में सीढ़ियों पर कदमों की आवाज़ आ रही है",
+  "same": true,
+  "by": "text",
+  "of": "02ce86d828e5"
+ },
+ "dfa816cb381d": {
+  "heard": "उसने मेरा नंबर ही ब्लॉक कर दिया इतने साल की दोस्ती थी।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "d9722f96bc4f"
+ },
+ "e04689a18929": {
+  "heard": "Somebody's in the house. I can hear them on the stairs.",
+  "same": true,
+  "by": "text",
+  "of": "e5e4e9eff1fc"
+ },
+ "e07cccf4a0f6": {
+  "heard": "तीन घंटे हो गए वेट करते करते और अब कह रहे हो सिस्टम डाउन है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "2af6de1dfd6f"
+ },
+ "e093132f606c": {
+  "heard": "गाइज़, मेरा सिलेक्शन हो गया, फाइनली जॉब मिल गई।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "69b42c7da05a"
+ },
+ "e114fda6729c": {
+  "heard": "ते बाहेर उभे आहेत",
+  "same": true,
+  "by": "text",
+  "of": "57ede6f57333"
+ },
+ "e1fd9fdd297b": {
+  "heard": "हम मैच जीत गए यकीन नहीं हो रहा",
+  "same": true,
+  "by": "text",
+  "of": "c74f57354747"
+ },
+ "e21b296470c1": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "ace17377be66"
+ },
+ "e27ecd6de943": {
+  "heard": "हम मैच जीत गए यकीन नहीं हो रहा।",
+  "same": true,
+  "by": "text",
+  "of": "96bb0da36f66"
+ },
+ "e2a739112322": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "d96219ac2a25"
+ },
+ "e3b7bcd7e5e8": {
+  "heard": "रिजल्ट्स आ गए हैं। लिस्ट बाहर लगी है।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "abc5292d35d5"
+ },
+ "e657b4ef2092": {
+  "heard": "गाइस मेरा सिलेक्शन हो गया फाइनली जॉब मिल गई",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "1a953d6caf83"
+ },
+ "e672ce77548a": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "ff393bb22201"
+ },
+ "e6b528c84ced": {
+  "heard": "उसका मैसेज आया है अभी अभी रीड किया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.91,
+  "of": "ac60f714b618"
+ },
+ "e712b7c64286": {
+  "heard": "Hold on. If you are here, then who's driving the car?",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.94,
+  "of": "a005a2b0883f"
+ },
+ "e73473e7479f": {
+  "heard": "सरप्राइज़ है उसको बिल्कुल पता नहीं चलना चाहिए।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.92,
+  "of": "c66f2d248c2d"
+ },
+ "e774a3fe1a15": {
+  "heard": "वेट मीटिंग तो मंडे को थी ना फिर सब आज क्यों आए हैं",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "80bf58d2c446"
+ },
+ "e806d8506f15": {
+  "heard": "Oh my God, we actually did it.",
+  "same": true,
+  "by": "text",
+  "of": "46d02c2465c4"
+ },
+ "e8c5aae5c067": {
+  "heard": "ಅವರು ಇಲ್ಲಿದ್ದಾರೆ ಹೊರಗೆ ನಿಂತಿದ್ದಾರೆ",
+  "same": true,
+  "by": "text",
+  "of": "f0842d518552"
+ },
+ "e975c3037988": {
+  "heard": "फ्राइडे नाईट को मेल आया है मंडे तक पूरा प्रोजेक्ट चाहिए",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "1ea83e2e5b5a"
+ },
+ "e99ae9b9793f": {
+  "heard": "उसने मेरा नंबर ही ब्लॉक कर दिया इतने साल की दोस्ती थी।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.93,
+  "of": "75ddb3f1a3c8"
+ },
+ "ea612cf9e1c0": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "c108cb5a1170"
+ },
+ "ea6836464df4": {
+  "heard": "चिट्ठी आज सुबह आ गई मेज़ पर रखी है।",
+  "same": true,
+  "by": "text",
+  "of": "36346528ba34"
+ },
+ "ebf955d730b0": {
+  "heard": "I still have his number. I know he's never going to pick up.",
+  "same": true,
+  "by": "text",
+  "of": "612b3c9b1084"
+ },
+ "ec818cddaae4": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "724ea33896e3"
+ },
+ "ec9c29f6d63a": {
+  "heard": "ସେମାନେ ଏଠାରେ ଅଛନ୍ତି ବାହାରେ ଠିଆ ହୋଇଛନ୍ତି।",
+  "same": true,
+  "by": "text",
+  "of": "e0acf2116c6e"
+ },
+ "ed96c0150dcd": {
+  "heard": "I told you three times do not touch my things.",
+  "same": true,
+  "by": "text",
+  "of": "c08ca49b1f5d"
+ },
+ "eeb450858b7e": {
+  "heard": "वो आ गए हैं बाहर खड़े हैं",
+  "same": true,
+  "by": "text",
+  "of": "0579cce16cd7"
+ },
+ "ef4f57f7aaba": {
+  "heard": "The letter came this morning. It's on the table.",
+  "same": true,
+  "by": "text",
+  "of": "0aa0e93e16e9"
+ },
+ "f4d2fd863b08": {
+  "heard": "वो आ गए हैं, बाहर खड़े हैं।",
+  "same": true,
+  "by": "text",
+  "of": "7a8dcb4da595"
+ },
+ "f569ab69528a": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेस कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "68668d3eb8cb"
+ },
+ "f6d98e28f808": {
+  "heard": "उसका मैसेज आया है। अभी-अभी रीड किया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.83,
+  "of": "e2a7c9f7fc8f"
+ },
+ "f71de42cfa04": {
+  "heard": "அவர்கள் இங்கே வெளியே நிற்கிறார்கள்",
+  "same": true,
+  "by": "text",
+  "of": "be8470e6dd7b"
+ },
+ "f72b9fcfcd46": {
+  "heard": "ಅವರು ಇಲ್ಲಿದ್ದಾರೆ ಹೊರಗೆ ನಿಂತಿದ್ದಾರೆ",
+  "same": true,
+  "by": "text",
+  "of": "aeb7f0c0f84c"
+ },
+ "f7fd489875a7": {
+  "heard": "I still have his number. I know he's never going to pick up.",
+  "same": true,
+  "by": "text",
+  "of": "c5e0e5d061cb"
+ },
+ "f874e09ee777": {
+  "heard": "लास्ट ओवर में ट्वेल्व रन्स चाहिए थे और हमने चेज़ कर लिया।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.97,
+  "of": "07b7917bb1c4"
+ },
+ "f9d79bd1225d": {
+  "heard": "તેઓ અહીં છે બહાર ઊભા છે",
+  "same": true,
+  "by": "text",
+  "of": "9014902b185e"
+ },
+ "fae892ea7c0e": {
+  "heard": "फ़ोन स्विच ऑफ आ रहा है रात के दो बज गए वो अभी तक घर नहीं पहुँची।",
+  "same": true,
+  "by": "Prism",
+  "sure": 0.95,
+  "of": "2a3dc924799a"
+ },
+ "fd5a217eb26f": {
+  "heard": "I cannot believe LV won this.",
+  "same": false,
+  "by": "Prism",
+  "sure": 0.03,
+  "of": "0b78ba951174"
+ },
+ "fe15c639b6da": {
+  "heard": "അവർ ഇവിടെ ഉണ്ട് പുറത്ത് നിൽക്കുന്നു",
+  "same": true,
+  "by": "text",
+  "of": "a11513e42625"
+ },
+ "fefdee26a54c": {
+  "heard": "छुट्टी के दिन फिर काम भेज दिया।",
+  "same": true,
+  "by": "text",
+  "of": "249fab2f4b08"
+ },
+ "ff1671cc10e7": {
+  "heard": "ये मैच हमने जीता है।",
+  "same": true,
+  "by": "text",
+  "of": "821f647da730"
+ }
+}

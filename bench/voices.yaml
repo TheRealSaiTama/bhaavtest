@@ -13,3 +13,15 @@ en:
   language: en-IN
   v4: aparna_en_companion
   v3: simran
+
+# Nine more languages for india.yaml. Only the latest model reads them.
+bn: {language: bn-IN, v4: roopa_bn_conversational}
+gu: {language: gu-IN, v4: pooja_gu_conversational}
+kn: {language: kn-IN, v4: chaitra_kn_conversation}
+mr: {language: mr-IN, v4: ishita_mr_conversational}
+pa: {language: pa-IN, v4: anand_pa_conversation}
+ta: {language: ta-IN, v4: vijay_ta_narration}
+te: {language: te-IN, v4: kavitha_te_conversation}
+# The latest model has no Malayalam or Odia voice yet, so the Hindi voice reads these two.
+ml: {language: ml-IN, v4: roopa_hi_companion, guest: true}
+od: {language: od-IN, v4: roopa_hi_companion, guest: true}

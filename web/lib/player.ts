@@ -14,6 +14,9 @@ function context(): AudioContext {
   return shared;
 }
 
+/** Call this inside a tap. Phones only let sound start from one, and a clip may still be loading. */
+export const unlock = () => void context().resume();
+
 export interface Loaded { buffer: AudioBuffer; trace: Trace }
 
 const loading = new Map<string, Promise<Loaded>>();

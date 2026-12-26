@@ -15,13 +15,14 @@ Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track
 | The test: hear a voice, press one of seven inks, see what it was told to feel | Working |
 | Vote links, attention checks and a shareable sheet of every voice you heard | Working |
 | Human or machine: which voice is the person? | Built, starts when recordings are in |
+| The same sentence in 10 Indian languages, translated with Mayura | Working |
+| Every word checked with Saaras and Prism, next to what people heard | Working |
+| Results: a confusion matrix, each language, and clips with right words but the wrong feeling | Working, fills up as people answer |
 | Crash lab: plain, directed and human versions in step, drawn as ink strokes | Working |
 | Stress ladder with a 1 to 5 lever | Working |
-| The same test in 10 Indian languages, translated with Mayura | Next |
-| Word checks with Saaras, next to human votes | Next |
 | Voice studio with live crash tests | Planned |
 
-The site has 280 clips so far: 196 from the latest model, 45 from v4 Flash and 39 from v3. There are no benchmark results yet. Every number we publish will come from real clips and real listeners, with the number of answers shown next to it.
+The site has 343 clips so far: 259 from the latest model, 45 from v4 Flash and 39 from v3. Saaras found the right words in 340 of them. There are no listening results yet. Every listening number we publish will come from real clips and real listeners, with the number of answers shown next to it.
 
 ## How a voice becomes ink
 
@@ -71,6 +72,18 @@ These are the Windows commands. On macOS or Linux, use `.venv/bin/python bench/r
 
 Each response is saved in `bench/cache`, so running a command again only pays for new clips. When a run ends, the clips are levelled and written to `web/public/a`, with their details in `web/data/manifest.json`. Their file names say nothing about the emotion, so nobody can peek.
 
+Two more steps use other Sarvam products. Both show what they would do until you add `--go`.
+
+```powershell
+# Mayura puts the neutral line into nine more languages (bench/suites/india.yaml)
+.venv\Scripts\python bench\translate.py --go
+
+# Saaras writes down every clip, and Prism settles spelling differences (web/data/heard.json)
+.venv\Scripts\python bench\listen.py --go
+```
+
+Run the word check after every new batch of clips. A test fails if you forget.
+
 Run the tests with `.venv\Scripts\python -m pytest`. They work offline and need no key.
 
 ## Run the website
@@ -107,6 +120,7 @@ People are only stored as a random code. To remove someone, run `bench\human.py 
 | --- | --- |
 | `neutral.yaml` | The words give nothing away, so the emotion can only come from the voice |
 | `fitting.yaml` | The words match the emotion, which shows each model at its best |
+| `india.yaml` | The same neutral sentence in nine more languages. A native speaker can fix a line here and it stays fixed |
 | `ladder.yaml` | Three scenes across five levels: one emotion, word stress, Hinglish, Roman-script Hinglish, and a fast switch from whisper to angry to laugh |
 | `checks.yaml` | Attention checks, where the clip says which button to press |
 | `probes.yaml` | Things the docs don't promise, such as an `[emphasis]` tag |
@@ -118,6 +132,10 @@ People are only stored as a random code. To remove someone, run `bench\human.py 
 - **Same loudness.** Clips that get compared share one level: -16 LUFS, or the loudest that all of them can reach without distorting. Each clip gets one volume change, so quiet and loud moments inside it stay intact.
 - **More than one take.** The latest model's delivery varies, so it reads each emotion twice and each stress line three times.
 - **Attention checks.** Two clips per round say which button to press. Miss one and your answers are left out of the results.
+- **Words are checked apart from feeling.** Saaras only tells us whether the words are right. The results page never scores a feeling by machine, and shows no percentage before 20 answers.
+- **Translations start from English.** From Hindi, Mayura repeated itself in several languages, so we translate the English line and read the result back.
+- **Two languages use a guest voice.** The latest model has no Malayalam or Odia voice yet, so its Hindi voice reads them, and the site says so.
+- **Same clips for friends.** `/friends` plays everyone the same 14 voices in a different order, so a few people are enough to compare.
 - **First answers only.** Each person counts once per clip. Votes from shared links are kept apart from random rounds, because the post around a link can sway people.
 - **50% is a perfect fool.** If nobody can tell the machine from the human, half the guesses are still right.
 - **Roman-script Hindi is a known limit.** Sarvam recommends native script. Level 4 measures the difference and doesn't count it as a bug.
@@ -126,7 +144,10 @@ People are only stored as a random code. To remove someone, run `bench\human.py 
 
 | Product | What it does here |
 | --- | --- |
-| Sarvam's latest TTS model, v4 Flash and v3 | Speak every test line (`bench/sarvam.py`) |
+| Sarvam's latest TTS model, v4 Flash and v3 | Speak every test line (`bench/run.py`) |
+| Mayura | Translates the neutral line into nine more Indian languages (`bench/translate.py`) |
+| Saaras | Writes down every clip, so lost or changed words are caught (`bench/listen.py`) |
+| Prism | Decides whether a different spelling is still the same word (`bench/listen.py`) |
 
 Every voice is AI-generated unless the site marks it as human.
 

@@ -26,6 +26,13 @@ export function usualPitch(trace: Trace): number | null {
   return notes.length ? notes[Math.floor(notes.length / 2)]! : null;
 }
 
+/** Halfway between the lowest and highest of several voices, so a big jump in pitch still fits on the paper. */
+export function sharedPitch(traces: Trace[]): number | null {
+  // A whisper's few notes are guesses, so it has no say.
+  const usual = traces.filter((t) => t.pitch.filter(Boolean).length >= t.pitch.length * 0.3).flatMap((t) => usualPitch(t) ?? []);
+  return usual.length ? Math.sqrt(Math.min(...usual) * Math.max(...usual)) : null;
+}
+
 export function ink(trace: Trace, usual = usualPitch(trace), seed = 1): Ink {
   const { loud, pitch, step, duration } = trace;
   const top = Math.max(...loud), floor = top - 32;

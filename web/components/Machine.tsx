@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { load } from "@/lib/player";
 import { poster } from "@/lib/poster";
 import { leaving, Roll, type RollVoice } from "@/lib/roll";
-import { BHAAV, bhaav, bhaavName, toDo, TRACKS, type Question, type Reveal, type Track } from "@/lib/types";
+import { BHAAV, bhaav, bhaavName, toDo, TRACKS, USUAL, type Question, type Reveal, type Track } from "@/lib/types";
 import { useDeck } from "@/lib/useDeck";
 import { PlayIcon, StopIcon } from "./Icon";
 
@@ -25,13 +25,15 @@ async function fetchRound(tracks: Track[]): Promise<Question[]> {
 }
 
 /** The whole test: paper, pen, seven inks, and the truth. */
-export function Machine({ questions, available, source, sample }: {
-  questions: Question[]; available: Track[]; source: "arena" | "link"; sample?: { key: string; delivery: string };
+export function Machine({ questions, available, speaks, source, sample }: {
+  /** `available` is what the picker offers. Leave it empty when everyone should hear the same round. */
+  questions: Question[]; available: Track[]; speaks: Track[]; source: "arena" | "link"; sample?: { key: string; delivery: string };
 }) {
   const [round, setRound] = useState(questions);
   const [from, setFrom] = useState(source);
   const [at, setAt] = useState(0);
-  const [tracks, setTracks] = useState(available);
+  const [tracks, setTracks] = useState(speaks);
+  const [more, setMore] = useState(speaks.some((t) => !USUAL.includes(t)));
   const [answers, setAnswers] = useState<Answered[]>([]);
   const [answer, setAnswer] = useState<string | null>(null);
   const [reveal, setReveal] = useState<Reveal | null>(null);
@@ -98,7 +100,7 @@ export function Machine({ questions, available, source, sample }: {
   // The paper ends where the panel begins, so the stroke stays centred in what's left.
   useBrowserLayout(() => {
     roll.current?.setRoom(...room.current());
-  }, [reveal, done, question, heard]);
+  }, [reveal, done, question, heard, more]);
 
   const play = useCallback((i = 0) => {
     const v = question && voices.current.get(question);
@@ -189,6 +191,12 @@ export function Machine({ questions, available, source, sample }: {
   const scored = useMemo(() => answers.filter((a) => !a.reveal.check), [answers]);
   const right = scored.filter((a) => a.reveal.correct).length;
 
+  // Everyone else on the same voices, leaving out the answers just given.
+  const others = useMemo(() => scored.reduce((sum, a) => {
+    const t = a.reveal.tally ?? {}, all = Object.values(t).reduce((x, y) => x + y, 0), mine = t[a.answer] ? 1 : 0;
+    return { right: sum.right + (t[a.reveal.truth] ?? 0) - (a.reveal.correct ? mine : 0), of: sum.of + all - mine };
+  }, { right: 0, of: 0 }), [scored]);
+
   // At the end every stroke leaves the roll and lines up on one sheet.
   useBrowserLayout(() => {
     if (!done || !sheet.current || !roll.current) return;
@@ -241,7 +249,8 @@ export function Machine({ questions, available, source, sample }: {
         </div>
         {available.length > 1 && source === "arena" && (
           <fieldset className="speak"><legend>I understand</legend>
-            {TRACKS.filter((t) => available.includes(t.id)).map((t) => <label key={t.id}><input type="checkbox" checked={tracks.includes(t.id)} onChange={() => speak(t.id)} /> {t.name}</label>)}
+            {TRACKS.filter((t) => available.includes(t.id) && (more || USUAL.includes(t.id))).map((t) => <label key={t.id}><input type="checkbox" checked={tracks.includes(t.id)} onChange={() => speak(t.id)} /> {t.name}</label>)}
+            {!more && available.length > USUAL.length && <button type="button" className="quiet-link" onClick={() => setMore(true)}>{available.length - USUAL.length} more languages</button>}
           </fieldset>
         )}
       </div>}
@@ -308,8 +317,9 @@ export function Machine({ questions, available, source, sample }: {
             </div>
             <div className="row">
               <button className="plain-button" onClick={another} disabled={waiting}>Play another round</button>
-              <Link className="plain-button" href="/lab">Open the crash lab</Link>
+              <Link className="plain-button" href="/results">See the results</Link>
             </div>
+            {others.of >= 5 && <p>Other listeners were right {others.right} of {others.of} times on these voices.</p>}
             {!scored.some((a) => a.reveal.saved) && <p>These answers weren&apos;t saved, because this site isn&apos;t collecting results yet.</p>}
             {problem === "round" && <p role="alert">The next round didn&apos;t load. Try again.</p>}
           </div>
@@ -335,7 +345,8 @@ function Truth({ reveal, answer, question }: { reveal: Reveal; answer: string; q
         {!who && (reveal.model.includes("human") ? "This was a person." : `This was ${reveal.model}.`)}
         {total >= 5 ? ` ${agreed} of ${total} listeners got it right.` : total === 1 ? " You're the first to answer it." : total > 1 ? ` ${total} people have answered it so far.` : ""}
       </p>
-      <p className="spoken" lang="hi">{reveal.words}</p>
+      <p className="spoken" lang={reveal.lang}>{reveal.words}</p>
+      {reveal.wordsRight !== null && <p>{reveal.wordsRight ? "Saaras, the speech checker, got every word." : "Saaras, the speech checker, heard different words."}</p>}
     </div>
   );
 }

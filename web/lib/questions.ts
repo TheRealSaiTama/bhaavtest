@@ -5,6 +5,11 @@ export const keyOf = (c: Clip) => c.audio.replace(/^a\/|\.mp3$/g, "");
 const ROUND = 8;
 const MOST_PAIRS = 3;
 const CHECKS = 2;
+/** Every feeling at least once, two each for the five that get mixed up, and no sentence twice in one feeling. */
+const TOGETHER = [
+  ["hi-1", "happy"], ["hinglish-1", "sad"], ["hi-2", "angry"], ["hinglish-2", "fear"], ["en-1", "confused"], ["en-2", "whisper"],
+  ["hi-1", "plain"], ["hinglish-1", "angry"], ["hi-2", "sad"], ["hinglish-2", "happy"], ["en-1", "fear"], ["en-2", "confused"],
+];
 
 export interface Judged { kind: "guess" | "who" | "check"; correct: boolean; truth: string; clip: Clip }
 
@@ -20,7 +25,7 @@ export class Bank {
 
   /** Neutral words only, so the answer can't be read off the sentence. */
   private canGuess(c: Clip) {
-    return c.suite === "neutral" && (c.model === "latest" || c.model === "human");
+    return (c.suite === "neutral" || c.suite === "india") && (c.model === "latest" || c.model === "human");
   }
 
   tracks(): Track[] {
@@ -87,11 +92,24 @@ export class Bank {
     // A single voice is the easiest thing to start on.
     const [first, ...rest] = guess;
     const round = first ? [first, ...shuffle([...who, ...rest], random)] : shuffle(who, random);
-    const checks = shuffle(mine.filter((c) => c.suite === "checks"), random).slice(0, CHECKS);
+    // Checks exist in Hindi, Hinglish and English. Anyone else gets the English ones, like the rest of the page.
+    const own = mine.filter((c) => c.suite === "checks");
+    const checks = shuffle(own.length ? own : this.clips.filter((c) => c.suite === "checks" && c.track === "en"), random).slice(0, CHECKS);
     // One early and one late, never first, so a check doesn't greet anyone.
     checks.forEach((c, i) => {
       if (round.length >= 4) round.splice(i === 0 ? 2 : round.length - 1, 0, { q: keyOf(c), kind: "guess", clips: [keyOf(c)] });
     });
+    return round;
+  }
+
+  /** The same voices for everyone who opens it, in a different order each time, so answers pile up on a few clips. */
+  together(random = Math.random): Question[] {
+    const ask = (c: Clip): Question => ({ q: keyOf(c), kind: "guess", clips: [keyOf(c)] });
+    const voices = TOGETHER.flatMap(([line, delivery]) =>
+      this.clips.find((c) => this.canGuess(c) && c.model === "latest" && c.line === line && c.delivery === delivery && c.take === 1) ?? []);
+    const round = shuffle(voices, random).map(ask);
+    const checks = (["hi", "en"] as const).flatMap((t) => this.clips.find((c) => c.suite === "checks" && c.track === t) ?? []);
+    checks.forEach((c, i) => { if (round.length >= 4) round.splice(i === 0 ? 3 : round.length - 2, 0, ask(c)); });
     return round;
   }
 
@@ -122,7 +140,7 @@ export class Bank {
       const one = directed[0]!;
       const same = (c: Clip) => c.suite === one.suite && c.line === one.line;
       return {
-        id, suite: one.suite, track: one.track, words: one.words, delivery: one.delivery, expect: one.expect,
+        id, suite: one.suite, track: one.track, lang: one.lang, words: one.words, delivery: one.delivery, expect: one.expect,
         level: one.level, scene: one.scene, sent: one.text,
         plain: this.clips.filter((c) => same(c) && c.model === "latest" && c.delivery === "plain").sort(byTake).map(channel),
         directed: directed.sort(byTake).map(channel),

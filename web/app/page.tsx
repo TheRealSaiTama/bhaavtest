@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { Feelings } from "@/components/Feelings";
 import { Machine } from "@/components/Machine";
 import { bank } from "@/lib/bank";
 import { store } from "@/lib/store";
+import { USUAL } from "@/lib/types";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const WAYS = ["", "one", "two", "three", "four", "five", "six", "seven"];
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
   await connection(); // a different round each visit
   const [answered, totals] = await Promise.all([
     store?.answered().catch(() => ({})) ?? {},
     store?.totals().catch((e) => (console.error(e), null)) ?? null,
   ]);
-  const round = bank.round(bank.tracks(), answered);
+  const { lang } = await searchParams;
+  const asked = bank.tracks().filter((t) => t === lang), tracks = asked.length ? asked : USUAL;
+  const round = bank.round(tracks, answered);
   const one = bank.oneSentence(round[0]?.q);
 
   return (
     <>
-      <Machine questions={round} available={bank.tracks()} source="arena" sample={one?.sample} />
+      <Machine key={tracks.join()} questions={round} available={bank.tracks()} speaks={tracks} source="arena" sample={one?.sample} />
 
       {one && (
         <section className="seven">
@@ -31,7 +35,7 @@ export default async function Home() {
       )}
 
       <section className="how">
-        <p>No software scores the feeling. <b>It landed only if people heard it.</b></p>
+        <p>Software can check the words. <b>The feeling landed only if people heard it.</b> <Link href="/results">See both</Link></p>
         <p>The words are neutral on purpose, so the feeling can only come from the voice.</p>
         <p>Your first answer counts once. It&apos;s saved with a random ID in a cookie, never your name.</p>
         <p>When the machine fools people half the time, they&apos;re guessing. <b>50% is a perfect score for the machine.</b></p>

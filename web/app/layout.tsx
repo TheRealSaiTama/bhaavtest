@@ -3,6 +3,14 @@ import Link from "next/link";
 import { Mark } from "@/components/Mark";
 import { Nav } from "@/components/Nav";
 import "@fontsource-variable/anek-devanagari/standard.css";
+import "@fontsource-variable/anek-bangla/standard.css";
+import "@fontsource-variable/anek-gujarati/standard.css";
+import "@fontsource-variable/anek-gurmukhi/standard.css";
+import "@fontsource-variable/anek-kannada/standard.css";
+import "@fontsource-variable/anek-malayalam/standard.css";
+import "@fontsource-variable/anek-odia/standard.css";
+import "@fontsource-variable/anek-tamil/standard.css";
+import "@fontsource-variable/anek-telugu/standard.css";
 import "./globals.css";
 
 const site = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -27,7 +35,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main id="content" tabIndex={-1}>{children}</main>
         <footer className="foot">
           <p className="brand"><Mark size={26} /> BhaavTest</p>
-          <p>Built by Team SaiTama for the Sarvam Year-End Hackathon 2026. Every voice is AI-generated unless it&apos;s marked as human.</p>
+          <p>Built by Team SaiTama for the Sarvam Year-End Hackathon 2026. Every voice is AI-generated unless it&apos;s marked as human. <a href="https://github.com/TheRealSaiTama/bhaavtest">See the code</a></p>
         </footer>
       </body>
     </html>

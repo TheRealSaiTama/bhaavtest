@@ -1,0 +1,61 @@
+# One sentence in nine more languages, translated from neutral.yaml by Mayura (bench/translate.py).
+# `back` is Mayura's own translation back into English, kept as a quick check on the meaning.
+# If a native speaker fixes a line, change the text here and set `by` to their name or "native speaker".
+suite: india
+models:
+- latest
+takes: 1
+deliveries:
+- plain
+- happy
+- sad
+- angry
+- fear
+- confused
+- whisper
+lines:
+- id: bn-1
+  track: bn
+  text: ওরা এখানে দাঁড়িয়ে আছে, বাইরে।
+  back: They are standing here outside.
+  by: Mayura
+- id: gu-1
+  track: gu
+  text: તેઓ અહીં છે, બહાર ઊભા છે.
+  back: He's here, just hanging out.
+  by: Mayura
+- id: kn-1
+  track: kn
+  text: ಅವರು ಇಲ್ಲಿದ್ದಾರೆ, ಹೊರಗೆ ನಿಂತಿದ್ದಾರೆ.
+  back: He's in here, but he's outdoors.
+  by: Mayura
+- id: ml-1
+  track: ml
+  text: അവർ ഇവിടെ ഉണ്ട്, പുറത്ത് നിൽക്കുന്നു.
+  back: They're here and outside.
+  by: Mayura
+- id: mr-1
+  track: mr
+  text: ते बाहेर उभे आहेत.
+  back: They are standing outside.
+  by: Mayura
+- id: od-1
+  track: od
+  text: ସେମାନେ ଏଠାରେ ଅଛନ୍ତି, ବାହାରେ ଠିଆ ହୋଇଛନ୍ତି।
+  back: They are here and standing outside.
+  by: Mayura
+- id: pa-1
+  track: pa
+  text: ਉਹ ਇੱਥੇ ਹਨ, ਬਾਹਰ ਖੜ੍ਹੇ।
+  back: He's over here, staring me in the eye.
+  by: Mayura
+- id: ta-1
+  track: ta
+  text: அவர்கள் இங்கே, வெளியே நிற்கிறார்கள்.
+  back: They are here and waiting inside.
+  by: Mayura
+- id: te-1
+  track: te
+  text: వారు ఇక్కడ ఉన్నారు, బయట నిలబడి ఉన్నారు.
+  back: They are here and standing outside.
+  by: Mayura

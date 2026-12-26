@@ -1,6 +1,6 @@
 import { bank } from "@/lib/bank";
 import { store } from "@/lib/store";
-import { TRACKS, type Track } from "@/lib/types";
+import { TRACKS, USUAL, type Track } from "@/lib/types";
 
 export async function GET(request: Request) {
   const asked = (new URL(request.url).searchParams.get("tracks") ?? "").split(",");
@@ -11,6 +11,6 @@ export async function GET(request: Request) {
   } catch (e) {
     console.error(e); // the round still works, just without favouring the least-answered clips
   }
-  return Response.json({ questions: bank.round(tracks.length ? tracks : bank.tracks(), answered) },
+  return Response.json({ questions: bank.round(tracks.length ? tracks : USUAL, answered) },
     { headers: { "Cache-Control": "no-store" } });
 }

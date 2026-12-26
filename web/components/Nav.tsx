@@ -7,8 +7,9 @@ export function Nav() {
   const at = usePathname();
   return (
     <nav aria-label="Main">
+      <Link href="/results" aria-current={at === "/results" ? "page" : undefined}>Results</Link>
       <Link href="/lab" aria-current={at === "/lab" ? "page" : undefined}>Crash lab</Link>
-      <a href="https://github.com/TheRealSaiTama/bhaavtest">Code</a>
+      <a className="code" href="https://github.com/TheRealSaiTama/bhaavtest">Code</a>
     </nav>
   );
 }

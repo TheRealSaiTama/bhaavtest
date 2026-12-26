@@ -5,7 +5,7 @@ import type { Clip } from "./types.ts";
 
 let n = 0;
 const clip = (over: Partial<Clip>): Clip => ({
-  id: `c${n}`, suite: "neutral", line: "hi-1", track: "hi", model: "latest", model_label: "x", voice: "v", take: 1,
+  id: `c${n}`, suite: "neutral", line: "hi-1", track: "hi", lang: "hi-IN", model: "latest", model_label: "x", voice: "v", take: 1,
   delivery: "happy", expect: ["happy"], text: "t", words: "t", audio: `a/k${String(n++).padStart(3, "0")}.mp3`,
   duration: 2, lufs: -16, silent: false, level: null, scene: null, ...over,
 });
@@ -69,4 +69,23 @@ test("the bench pairs each delivery with its plain twin", () => {
   const line = bank.bench().find((l) => l.id === "neutral-hi-1-happy")!;
   assert.deepEqual([line.plain.length, line.directed.length, line.human.length], [2, 2, 1]);
   assert.ok(bank.bench().every((l) => l.delivery !== "plain"));
+});
+
+test("someone who only speaks Tamil still gets attention checks", () => {
+  const tamil = FEEL.map((delivery) => clip({ suite: "india", line: "ta-1", track: "ta", delivery }));
+  const english = ["sad", "angry"].map((delivery) => clip({ suite: "checks", line: delivery, track: "en", delivery, model: "flash" }));
+  const b = new Bank([...tamil, ...checks, ...english]), judged = b.round(["ta"], {}).map((q) => b.judge(q.q, "sad")!);
+  assert.equal(judged.length, 8);
+  assert.ok(judged.filter((j) => j.kind === "check").every((j) => j.clip.track === "en"));
+  assert.deepEqual(b.tracks(), ["ta"]);
+});
+
+test("friends all hear the same voices, checks included, in their own order", () => {
+  const all = ["hi-1", "hi-2", "hinglish-1", "hinglish-2", "en-1", "en-2"].flatMap((line) => [...FEEL, "confused"].map((delivery) => clip({ line, delivery })));
+  const b = new Bank([...all, ...checks, clip({ suite: "checks", line: "sad", track: "en", delivery: "sad", model: "flash" })]);
+  const rounds = Array.from({ length: 30 }, () => b.together().map((q) => q.q));
+  assert.equal(rounds[0]!.length, 14);
+  assert.ok(rounds.every((r) => [...r].sort().join() === [...rounds[0]!].sort().join()));
+  assert.ok(new Set(rounds.map((r) => r.join())).size > 20);
+  assert.ok(rounds.every((r) => b.judge(r[0]!, "sad")!.kind !== "check"));
 });
