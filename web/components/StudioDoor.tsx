@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { bhaav } from "@/lib/types";
+import { unlock } from "@/lib/player";
 import { LIMITS } from "@/lib/studio";
 import { HANDOFF } from "./Studio";
 
@@ -15,7 +16,7 @@ export function StudioDoor({ presets, open }: { presets: { id: string; name: str
       <h2>Cast a voice</h2>
       <p>{open ? "Say who you want to hear. They walk in talking like themselves and play five scenes." : "Four characters, five scenes each. Pick one, then decide if you believe them."}</p>
       {open && <form onSubmit={(e) => {
-        e.preventDefault();
+        e.preventDefault(); unlock();
         if (idea.trim()) try { sessionStorage.setItem(HANDOFF, idea.trim()); } catch { /* the studio page still opens */ }
         router.push("/studio");
       }}>

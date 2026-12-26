@@ -47,18 +47,37 @@ export function formOf(clip: Loaded, usual?: number | null): Form {
 /** Call this inside a tap. Phones only let sound start from one, and a clip may still be loading. */
 export const unlock = () => void context().resume();
 
-export interface Loaded { buffer: AudioBuffer; trace: Trace }
+/** `trace` is worked out the first time something asks for it, so clips can be fetched ahead without slowing the page. */
+export interface Loaded { buffer: AudioBuffer; readonly trace: Trace }
 
 const loading = new Map<string, Promise<Loaded>>();
+function loaded(buffer: AudioBuffer): Loaded {
+  let made: Trace | undefined;
+  return { buffer, get trace() { return (made ??= trace(buffer.getChannelData(0), buffer.sampleRate)); } };
+}
+/** A download that stalls is dropped and asked for again. */
+async function bytes(url: string): Promise<ArrayBuffer> {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(i ? 12_000 : 5000) });
+      if (!r.ok) throw new Error(`${url} didn't load (${r.status})`);
+      return await r.arrayBuffer();
+    } catch (e) { if (i === 2) throw e; }
+  }
+}
+/** A voice that came straight from the server, so it never has to be downloaded. */
+export function prime(key: string, base64: string) {
+  const raw = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  const job = context().decodeAudioData(raw.buffer).then(loaded);
+  job.catch(() => loading.delete(key));
+  loading.set(key, job);
+}
 
 export function load(key: string): Promise<Loaded> {
   let job = loading.get(key);
   if (!job) {
     job = (async () => {
-      const r = await fetch(clipUrl(key));
-      if (!r.ok) throw new Error(`Clip ${key} didn't load (${r.status})`);
-      const buffer = await context().decodeAudioData(await r.arrayBuffer());
-      return { buffer, trace: trace(buffer.getChannelData(0), buffer.sampleRate) };
+      return loaded(await context().decodeAudioData(await bytes(clipUrl(key))));
     })();
     job.catch(() => loading.delete(key)); // so a retry can try again
     loading.set(key, job);

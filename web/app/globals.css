@@ -438,6 +438,8 @@ textarea.prompt { width: 100%; padding: 14px 16px 10px; border: 2px solid var(--
 .key:first-child { padding-left: var(--pad); }
 .key::after { content: ""; position: absolute; inset: 100% 0 auto; height: 28px; background: var(--ink); }
 .key strong { font-size: clamp(1.125rem, 1.75vw, 1.625rem); font-weight: 760; line-height: 1.05; text-wrap: balance; }
+.key-icon .rolling { position: static; display: block; padding: 0; }
+.key[aria-busy] .mark-ink { fill: var(--ink-black); }
 .key-icon { position: absolute; top: 18px; right: 18px; font-size: 1.25rem; }
 .key[aria-pressed="true"] { translate: 0 -18px; }
 .key:active:not(:disabled) { translate: 0 12px; transition: translate 70ms var(--out); }

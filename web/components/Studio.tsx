@@ -2,12 +2,37 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { prime, unlock } from "@/lib/player";
 import { borrowed, current, language, LANGUAGES, LIMITS, TEN, voiceLike, type Bot, type Take } from "@/lib/studio";
 import { BHAAV, bhaav, type Track } from "@/lib/types";
 import { Kinetic } from "./Kinetic";
 import { PlayOne } from "./PlayOne";
 import { ShareRow } from "./Share";
 import { Rolling, Stage } from "./Stage";
+
+/** Asks for one recording. The voice arrives first and can play at once, and the word check follows. */
+async function record(bot: string, slot: string, got: (take: Take) => void) {
+  const r = await fetch("/api/studio/speak", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bot, slot }), signal: AbortSignal.timeout(45_000) }).catch(() => null);
+  if (!r?.ok || !r.body) throw new Error(((await r?.json().catch(() => null)) as { error?: string } | null)?.error ?? "The connection dropped. Press the scene to try again.");
+  const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+  let text = "", heard = false;
+  const take = (line: string) => {
+    if (!line.trim()) return;
+    const m = JSON.parse(line) as { take?: Take; audio?: string };
+    if (m.take && m.audio) prime(m.take.key, m.audio);
+    if (m.take) { heard = true; got(m.take); }
+  };
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      text += value ?? "";
+      const lines = text.split("\n");
+      text = done ? "" : lines.pop()!;
+      lines.forEach(take);
+      if (done) break;
+    }
+  } catch (e) { if (!heard) throw e; } // the voice made it, only its word check didn't
+}
 
 async function send<T>(path: string, body: object, method = "POST"): Promise<T> {
   const r = await fetch(`/api/studio/${path}`, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
@@ -24,7 +49,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   const [busy, setBusy] = useState<"" | "write" | "rewrite" | "save" | "publish">("");
   const [waiting, setWaiting] = useState<ReadonlySet<string>>(new Set());
   const [problems, setProblems] = useState<Record<string, string>>({});
-  const [took, setTook] = useState<number | null>(null);
+  const [took, setTook] = useState<number | null>(null), [fresh, setFresh] = useState("");
   const result = useRef<HTMLElement>(null), live = useRef(bot);
   live.current = bot;
   const ready = Boolean(bot && presets.some((p) => p.id === bot.id));
@@ -33,19 +58,35 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   /** Changes the bot on screen, unless the visitor has moved on to another one. */
   const change = useCallback((id: string, fn: (b: Bot) => Bot) => setBot((b) => (b?.id === id ? fn(b) : b)), []);
 
-  const speak = useCallback(async (id: string, slot: string) => {
-    setWaiting((w) => new Set(w).add(slot)); problem(slot, "");
-    try {
-      const { take } = await send<{ take: Take }>("speak", { bot: id, slot });
-      change(id, (b) => ({ ...b, takes: { ...b.takes, [slot]: take } }));
-    } catch (e) { problem(slot, said(e)); }
-    setWaiting((w) => { const n = new Set(w); n.delete(slot); return n; });
+  // One recording per scene at a time, and never before a change to the voice or the line has been saved.
+  const inFlight = useRef(new Map<string, Promise<void>>()), saving = useRef<Promise<unknown>>(Promise.resolve()), scene = useRef(0);
+  const speak = useCallback((id: string, slot: string): Promise<void> => {
+    // The same scene with new words, a new voice or a new feeling is a different recording.
+    const b = live.current, line = b?.lines[Number(slot.split("-")[1])], same = [id, slot, b?.voice, b?.style, line?.text, line?.delivery].join("|"), now = inFlight.current.get(same);
+    if (now) return now;
+    const job = (async () => {
+      setWaiting((w) => new Set(w).add(slot)); problem(slot, "");
+      const quiet = () => setWaiting((w) => { const n = new Set(w); n.delete(slot); return n; });
+      try {
+        await saving.current;
+        await record(id, slot, (take) => {
+          // A recording that comes back after the scene has changed again is dropped.
+          change(id, (b) => { const next = { ...b, takes: { ...b.takes, [slot]: take } }; return current(next, slot) ? next : b; });
+          quiet();
+        });
+      } catch (e) { problem(slot, said(e)); }
+      quiet(); inFlight.current.delete(same);
+    })();
+    inFlight.current.set(same, job);
+    return job;
   }, [change]);
 
-  const sayAll = useCallback(async (b: Bot) => {
+  const sayAll = useCallback(async (b: Bot, first?: () => void) => {
     const todo = b.lines.map((_, i) => `line-${i}`).filter((s) => !current(b, s));
-    // Three at a time keeps us under Sarvam's limit with a few people building at once.
-    await Promise.all([0, 1, 2].map(async () => { for (let s = todo.shift(); s; s = todo.shift()) await speak(b.id, s); }));
+    // The first scene goes alone at the front. Then three at a time, which keeps us under Sarvam's limit when a few people are casting at once.
+    const lead = todo.length ? speak(b.id, todo.shift()!) : null;
+    void lead?.then(first);
+    await Promise.all([lead, ...[0, 1].map(async () => { for (let s = todo.shift(); s; s = todo.shift()) await speak(b.id, s); })]);
   }, [speak]);
 
   const build = useCallback(async (what: string, where: Track) => {
@@ -54,8 +95,8 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
     try {
       const { bot: made } = await send<{ bot: Bot }>("build", { idea: what, track: where });
       setBot(made); setBusy("");
-      await sayAll(made);
-      setTook(performance.now() - began);
+      setFresh(made.id);
+      await sayAll(made, () => setTook((t) => t ?? performance.now() - began));
       const { greetings } = await send<{ greetings: Bot["greetings"] }>("greetings", { bot: made.id });
       change(made.id, (b) => ({ ...b, greetings }));
     } catch (e) { problem(live.current ? "greetings" : "build", said(e)); }
@@ -76,11 +117,15 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
     if (!bot) return;
     const before = bot, where = then ?? "setup";
     setBot({ ...bot, ...patch }); setBusy("save"); problem(where, "");
+    const work = send<{ bot: Bot }>("bot", { bot: bot.id, ...patch }, "PATCH");
+    saving.current = work.catch(() => {});
+    // A new voice or feeling is only worth something once you've heard it, so the scene on stage is done again straight away.
+    const again = then ?? (patch.voice ? `line-${scene.current}` : "");
     try {
-      const { bot: saved } = await send<{ bot: Bot }>("bot", { bot: bot.id, ...patch }, "PATCH");
+      const { bot: saved } = await work;
       change(bot.id, (b) => ({ ...b, ...saved, takes: b.takes }));
       setBusy("");
-      if (then) await speak(bot.id, then);
+      if (again) await speak(bot.id, again);
     } catch (e) { setBot(before); problem(where, said(e)); }
     setBusy("");
   }
@@ -118,7 +163,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
       <Kinetic as="h1">Cast a voice</Kinetic>
       <p className="lead">{open ? "Say who you want to hear. They walk in talking like themselves, play five scenes, and strangers decide if they believed it." : "These four are ready to perform. Play their scenes, then decide if you believe them. New casting is closed right now."}</p>
 
-      {open && <form className="idea" onSubmit={(e) => { e.preventDefault(); if (idea.trim()) void build(idea.trim(), track); }}>
+      {open && <form className="idea" onSubmit={(e) => { e.preventDefault(); unlock(); if (idea.trim()) void build(idea.trim(), track); }}>
         <label className="sr" htmlFor="idea">Who&apos;s walking in?</label>
         <textarea id="idea" rows={2} maxLength={LIMITS.idea} value={idea} placeholder="A Haryanvi gym coach who can&apos;t watch one more bad squat" onChange={(e) => setIdea(e.target.value.replace(/\n/g, " "))}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
@@ -141,7 +186,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
       <section ref={result} className="made" aria-live="off">
         {busy === "write" && <div className="green-room"><Rolling>Sarvam 105B is getting them into character</Rolling></div>}
         {bot && <>
-          <Stage key={`${bot.id}/${bot.track}`} bot={bot} waiting={waiting} problems={problems} {...(locked ? {} : { direct: {
+          <Stage key={`${bot.id}/${bot.track}`} bot={bot} eager={fresh === bot.id} onScene={(n) => { scene.current = n; }} waiting={waiting} problems={problems} {...(locked ? {} : { direct: {
             speak: (slot: string) => void speak(bot.id, slot),
             change: (i: number, line: { text?: string; delivery?: string }) => void save({ lines: bot.lines.map((y, j) => (j === i ? { ...y, ...line } : y)) }, `line-${i}`) } })}>
             <Kinetic as="h2">{bot.name}</Kinetic>
@@ -164,7 +209,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
             </>}
             {problems.publish && <p role="alert">{problems.publish}</p>}
           </section>
-          {ready && open && <p className="lead">This one was cast earlier. <button className="quiet-link" onClick={() => { setIdea(bot.idea); setTrack(bot.track); void build(bot.idea, bot.track); }}>Audition someone new for the same part</button></p>}
+          {ready && open && <p className="lead">This one was cast earlier. <button className="quiet-link" onClick={() => { unlock(); setIdea(bot.idea); setTrack(bot.track); void build(bot.idea, bot.track); }}>Audition someone new for the same part</button></p>}
         </>}
       </section>
 

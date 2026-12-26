@@ -21,9 +21,10 @@ export class Refused extends Error { why: Refusal; constructor(why: Refusal) { s
 export class Bad extends Error {}
 
 /** Every studio route goes through here, so nothing private can reach a visitor through an error. */
-export async function answer(work: () => Promise<object>): Promise<Response> {
+export async function answer(work: () => Promise<object | Response>): Promise<Response> {
   try {
-    return Response.json(await work());
+    const out = await work();
+    return out instanceof Response ? out : Response.json(out);
   } catch (e) {
     if (e instanceof Bad) return Response.json({ error: e.message }, { status: 400 });
     if (e instanceof Refused) return Response.json({ error: REFUSALS[e.why], why: e.why }, { status: 429 });
@@ -58,19 +59,28 @@ export async function allow(text: string) {
 }
 
 export interface Ask { text: string; track: Track; voice: string; model: StudioModel; delivery: string }
-export async function make(bot: string, slot: string, a: Ask, check: boolean): Promise<Take> {
+/** `heard` gets the voice the moment it exists. Saving it and checking the words can happen while people listen. */
+export async function make(bot: string, slot: string, a: Ask, check: boolean, heard?: (take: Take, wav: Buffer) => void): Promise<Take> {
   const l = language(a.track)!, voice: Voice = l.voices.find((v) => v.id === a.voice) ?? l.voices[0]!, speaker = a.model === "v3" ? voice.v3 : voice.id;
   const delivery = a.model === "latest" ? a.delivery : "plain";
   const key = createHash("sha256").update([a.model, speaker, l.code, delivery, a.text].join("|")).digest("hex").slice(0, 24);
   const saved = await studioStore!.take(key);
   if (saved && (saved.take.check || !check)) { await studioStore!.attach(bot, slot, saved.take); return saved.take; }
 
-  const take = await paid(bot, "speech", tagged(a.text, delivery, a.model).length, async () => {
-    const began = performance.now(), raw = await speak(a.text, { lang: l.code, voice: speaker, model: a.model, delivery }), ms = Math.round(performance.now() - began);
-    const { audio, rate } = readWav(raw), even = level(audio, rate), wav = writeWav(even.audio, rate);
-    const [verdict] = await Promise.all([check ? checkWords(wav, a.text, l).catch(() => null) : null, studioStore!.putAudio(key, wav)]);
-    return { key, text: a.text, lang: l.code, voice: voice.id, model: a.model, delivery, seconds: Math.round((audio.length / rate) * 100) / 100, ms, lufs: even.lufs, check: verdict } satisfies Take;
-  });
+  // Made before, but the word check never finished.
+  const old = saved && check ? await studioStore!.audio(key) : null;
+  let wav: Buffer, take: Take;
+  if (saved && old) [wav, take] = [old, saved.take];
+  else {
+    [wav, take] = await paid(bot, "speech", tagged(a.text, delivery, a.model).length, async () => {
+      const began = performance.now(), raw = await speak(a.text, { lang: l.code, voice: speaker, model: a.model, delivery }), ms = Math.round(performance.now() - began);
+      const { audio, rate } = readWav(raw), even = level(audio, rate);
+      return [writeWav(even.audio, rate), { key, text: a.text, lang: l.code, voice: voice.id, model: a.model, delivery, seconds: Math.round((audio.length / rate) * 100) / 100, ms, lufs: even.lufs, check: null }] as [Buffer, Take];
+    });
+  }
+  heard?.(take, wav);
+  const [verdict] = await Promise.all([check ? checkWords(wav, a.text, l).catch(() => null) : null, old ? null : studioStore!.putAudio(key, wav)]);
+  take = { ...take, check: verdict };
   await studioStore!.attach(bot, slot, take);
   return take;
 }

@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { dbFetch } from "./dbFetch";
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -29,13 +30,13 @@ interface StudioStore {
 export const newId = () => [...randomBytes(10)].map((n) => "abcdefghjkmnpqrstuvwxyz23456789"[n % 31]).join("");
 
 function supabase(url: string, key: string): StudioStore {
-  const db = createClient(url, key, { auth: { persistSession: false } });
+  const db = createClient(url, key, { auth: { persistSession: false }, global: { fetch: dbFetch } });
   const ok = <T>({ data, error }: { data: T; error: { message: string } | null }) => {
     if (error) throw new Error(`Supabase: ${error.message}`);
     return data;
   };
   return {
-    async create(owner, bot) { ok(await db.from("bots").insert({ id: bot.id, owner, data: bot, published: bot.published })); },
+    async create(owner, bot) { ok(await db.from("bots").upsert({ id: bot.id, owner, data: bot, published: bot.published }, { onConflict: "id" })); },
     async get(id) {
       const [row, clips] = await Promise.all([
         db.from("bots").select("owner,data,published,hidden").eq("id", id).maybeSingle(),

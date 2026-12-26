@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { dbFetch } from "./dbFetch";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { Row } from "./results";
@@ -32,7 +33,7 @@ interface Store {
 }
 
 function supabase(url: string, key: string): Store {
-  const db = createClient(url, key, { auth: { persistSession: false } });
+  const db = createClient(url, key, { auth: { persistSession: false }, global: { fetch: dbFetch } });
   const ok = <T>({ data, error }: { data: T; error: { message: string } | null }) => {
     if (error) throw new Error(`Supabase: ${error.message}`);
     return data;

@@ -27,7 +27,7 @@ async function call(path: string, body: object | FormData, seconds: number): Pro
       status = r.status; detail = await r.text().catch(() => "");
     } catch (e) { detail = e instanceof Error ? e.name : "network"; }
     const again = status === 0 || status === 429 || status >= 500;
-    if (again && attempt < 4) { await new Promise((ok) => setTimeout(ok, 700 * attempt ** 2)); continue; }
+    if (again && attempt < (status === 0 ? 3 : 4)) { await new Promise((ok) => setTimeout(ok, 700 * attempt ** 2)); continue; }
     const kind = again ? "busy" : [401, 402, 403, 404, 422].includes(status) ? "closed" : "refused";
     console.error(`Sarvam ${path} ${status} ${hide(detail)}`);
     throw new SarvamFailed(kind, `${path} ${status}`);
@@ -37,13 +37,13 @@ async function call(path: string, body: object | FormData, seconds: number): Pro
 export async function chat(system: string, user: string, schema: object): Promise<unknown> {
   const r = await call("/v2/chat/completions", { model: "sarvam-105b-conversations", max_tokens: 1800, temperature: 0.8,
     messages: [{ role: "system", content: system }, { role: "user", content: user }],
-    response_format: { type: "json_schema", json_schema: { name: "bot", schema, strict: true } } }, 40);
+    response_format: { type: "json_schema", json_schema: { name: "bot", schema, strict: true } } }, 14);
   const text = (r.choices as { message?: { content?: string } }[] | undefined)?.[0]?.message?.content ?? "";
   try { return JSON.parse(text); } catch { return null; }
 }
 
 export async function speak(text: string, o: { lang: string; voice: string; model: StudioModel; delivery: string }): Promise<Buffer> {
-  const r = await call("/text-to-speech", { model: modelId(o.model), text: tagged(text, o.delivery, o.model), language_code: o.lang, speaker: o.voice, speech_sample_rate: 24000, output_audio_codec: "wav" }, 60);
+  const r = await call("/text-to-speech", { model: modelId(o.model), text: tagged(text, o.delivery, o.model), language_code: o.lang, speaker: o.voice, speech_sample_rate: 24000, output_audio_codec: "wav" }, 10);
   const audio = (r.audios as string[] | undefined)?.[0];
   if (!audio) throw new SarvamFailed("busy", "no audio");
   return Buffer.from(audio, "base64");
@@ -52,7 +52,7 @@ export async function speak(text: string, o: { lang: string; voice: string; mode
 /** Everyday speech, because the formal mode sounds like a notice board. */
 export async function translate(english: string, l: Language, voice: string): Promise<string> {
   for (const mode of ["modern-colloquial", "formal"]) {
-    const r = await call("/translate", { input: english, source_language_code: "en-IN", target_language_code: l.code, model: "mayura:v1", mode, speaker_gender: woman(voice) ? "Female" : "Male" }, 20);
+    const r = await call("/translate", { input: english, source_language_code: "en-IN", target_language_code: l.code, model: "mayura:v1", mode, speaker_gender: woman(voice) ? "Female" : "Male" }, 7);
     const said = typeof r.translated_text === "string" ? r.translated_text.trim() : "";
     if (said && !strays(said, l)) return said;
   }
@@ -61,7 +61,7 @@ export async function translate(english: string, l: Language, voice: string): Pr
 
 /** Prism answers any number of questions about one text in a single request, which matters because it limits how often you can ask. */
 async function judgeAll(state: string, questions: string[]): Promise<number[]> {
-  const r = await call("/v2/systemone", { model: "sarvam-prism", state, questions: Object.fromEntries(questions.map((q, i) => [`q${i}`, { type: "noul", instructions: q }])) }, 15);
+  const r = await call("/v2/systemone", { model: "sarvam-prism", state, questions: Object.fromEntries(questions.map((q, i) => [`q${i}`, { type: "noul", instructions: q }])) }, 5);
   const answers = r.answers as Record<string, { noul?: number }> | undefined;
   return questions.map((_, i) => { const n = answers?.[`q${i}`]?.noul; if (typeof n !== "number") throw new SarvamFailed("busy", "no answer"); return n; });
 }
@@ -74,7 +74,7 @@ export async function checkWords(wav: Buffer, asked: string, l: Language): Promi
   const form = new FormData();
   form.set("file", new Blob([new Uint8Array(wav)], { type: "audio/wav" }), "clip.wav");
   form.set("model", "saaras:v4"); form.set("mode", "verbatim"); form.set("language_code", l.code);
-  const r = await call("/speech-to-text", form, 30), heard = typeof r.transcript === "string" ? r.transcript.trim() : "";
+  const r = await call("/speech-to-text", form, 9), heard = typeof r.transcript === "string" ? r.transcript.trim() : "";
   const c = compare(asked, heard);
   const sure = c.same || !heard || (!c.loose && !c.missed.length) ? null : await judge(`Text A: ${asked}\nText B: ${heard}`, SAME).catch(() => null);
   return { heard, missed: c.missed, ...verdict(c, heard, sure, /\d/.test(asked)) };

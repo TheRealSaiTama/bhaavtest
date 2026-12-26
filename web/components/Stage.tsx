@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { swing } from "@/lib/form";
 import { sharedPitch } from "@/lib/ink";
-import { unlock } from "@/lib/player";
+import { load, unlock } from "@/lib/player";
 import { current, KINDS, language, LIMITS, movement, MODEL_NAMES, type Bot, type Take } from "@/lib/studio";
 import { BHAAV, bhaav } from "@/lib/types";
 import { useDeck } from "@/lib/useDeck";
@@ -19,10 +19,12 @@ const buzz = (ms: number) => { try { navigator.vibrate?.(ms); } catch { /* not e
 export const Rolling = ({ children }: { children: React.ReactNode }) => <p className="rolling" role="status"><Mark size={30} />{children}</p>;
 
 /** One character, five scenes, one big voice. Press a scene and they perform it. */
-export function Stage({ bot, children, waiting, problems = {}, direct }: {
+export function Stage({ bot, children, waiting, problems = {}, direct, eager = false, onScene }: {
   bot: Bot;
   /** Who they are, printed over the stage. */
   children?: React.ReactNode;
+  /** Just cast, so the first scene plays by itself. */
+  eager?: boolean; onScene?: (scene: number) => void;
   waiting?: ReadonlySet<string>; problems?: Record<string, string>;
   /** Leave this out when the visitor can only listen. */
   direct?: { speak: (slot: string) => void; change: (i: number, line: { text?: string; delivery?: string }) => void };
@@ -35,14 +37,28 @@ export function Stage({ bot, children, waiting, problems = {}, direct }: {
   const seconds = Math.max(1, ...takes.map((t) => t.seconds)), speaking = waiting?.has(slots[0]!), comparing = slots.slice(1).some((s) => waiting?.has(s));
   const feeling = !take || take.model === "latest" ? line.delivery : "plain", how = clip && take && movement(clip.trace.pitch, take.seconds, take.text);
 
-  // A scene plays as soon as it's chosen, but never by itself when the page opens.
-  const wanted = useRef(false);
-  useEffect(() => { if (wanted.current && deck.clips) { wanted.current = false; deck.play(0); } }, [deck]);
+  // A chosen scene plays the moment it can. Until then `asked` shows that the press was heard.
+  const [asked, setAsked] = useState(eager), voice = useRef(bot.voice);
+  useEffect(() => { if (asked && deck.clips) { setAsked(false); deck.play(0); } }, [asked, deck]);
+  useEffect(() => onScene?.(i), [i, onScene]);
+  // The parent records the scene again when the voice changes. It should be heard as soon as it's back.
+  useEffect(() => { if (voice.current !== bot.voice) { voice.current = bot.voice; setAsked(true); } }, [bot.voice]);
+  const trouble = problems[slots[0]!];
+  useEffect(() => { if (trouble) setAsked(false); }, [trouble]);
+  // Everything that already exists is fetched ahead, the scenes first and the older models after them.
+  const ready = bot.lines.flatMap((_, n) => current(bot, `line-${n}`)?.key ?? []).join(), others = bot.lines.flatMap((_, n) => ["flash", "v3"].flatMap((m) => current(bot, `compare-${n}-${m}`)?.key ?? [])).join();
+  useEffect(() => { void Promise.allSettled(ready.split(",").filter(Boolean).map(load)).then(() => others.split(",").filter(Boolean).forEach((k) => void load(k).catch(() => {}))); }, [ready, others]);
+
   function press(n: number) {
     unlock(); buzz(8);
-    if (n === i) { if (deck.playing) deck.stop(); else deck.play(deck.active); return; }
-    deck.stop(); wanted.current = true; setI(n);
+    const slot = `line-${n}`, there = current(bot, slot);
+    if (n === i && deck.playing) return deck.stop();
+    if (n === i && there && deck.clips) return deck.play(deck.active);
+    deck.stop(); setI(n); setAsked(true);
+    if (!there && direct) direct.speak(slot);
+    else if (n === i && deck.failed) deck.retry();
   }
+  const redo = (change: { text?: string; delivery?: string }) => { unlock(); deck.stop(); setAsked(true); direct!.change(i, change); };
 
   const [text, setText] = useState(line.text);
   useEffect(() => setText(line.text), [line.text]);
@@ -58,16 +74,16 @@ export function Stage({ bot, children, waiting, problems = {}, direct }: {
           <Said text={line.text} lang={l.code} clip={clip} deck={deck} missed={missed} />
           {line.en && <p className="subtitle">{line.en}</p>}
         </div>
-        {(speaking || comparing) && <Rolling>{speaking ? "In the booth" : "Calling the older models"}</Rolling>}
+        {(speaking || comparing) && <Rolling>{speaking ? "Recording this scene" : "Recording the older models"}</Rolling>}
         {deck.failed && <button className="plain-button" onClick={deck.retry}>The audio didn&apos;t load. Try again</button>}
       </div>
 
       <div className="keys" role="group" aria-label="Scenes">
         {bot.lines.map((x, n) => {
-          const k = KINDS.find((q) => q.id === x.kind)!, b = bhaav(x.delivery), on = n === i, busy = waiting?.has(`line-${n}`);
+          const k = KINDS.find((q) => q.id === x.kind)!, b = bhaav(x.delivery), on = n === i, busy = waiting?.has(`line-${n}`) || (on && asked && !deck.playing);
           return (
-            <button key={k.id} className="key" aria-pressed={on} disabled={!current(bot, `line-${n}`) && !direct} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties} onPointerDown={() => buzz(6)} onClick={() => press(n)}>
-              <span className="key-icon">{on && deck.playing ? <StopIcon /> : <PlayIcon />}</span><strong>{k.name}</strong><span>{busy ? "In the booth" : b.en}</span>
+            <button key={k.id} className="key" aria-pressed={on} aria-busy={busy || undefined} disabled={!current(bot, `line-${n}`) && !direct} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties} onPointerDown={() => buzz(6)} onClick={() => press(n)}>
+              <span className="key-icon">{busy ? <span className="rolling"><Mark size={24} /></span> : on && deck.playing ? <StopIcon /> : <PlayIcon />}</span><strong>{k.name}</strong><span>{busy ? (on ? "Plays when ready" : "Recording") : b.en}</span>
             </button>
           );
         })}
@@ -84,11 +100,11 @@ export function Stage({ bot, children, waiting, problems = {}, direct }: {
           {[...slots].flatMap((s) => problems[s] ? [<p key={s} className="notice" role="alert">{problems[s]}</p>] : [])}
         </div>
 
-        {direct && <form className="wing direct" onSubmit={(e) => { e.preventDefault(); if (edited) direct.change(i, { text: text.trim() }); else direct.speak(slots[0]!); }}>
+        {direct && <form className="wing direct" onSubmit={(e) => { e.preventDefault(); if (edited) redo({ text: text.trim() }); else { unlock(); setAsked(true); direct.speak(slots[0]!); } }}>
           <h3><label htmlFor="line">Direct this scene</label></h3>
           <textarea id="line" lang={l.code} rows={2} maxLength={LIMITS.line} value={text} onChange={(e) => setText(e.target.value.replace(/\n/g, " "))} />
           <div className="row">
-            <label className="ink-pick"><span className="sr">Play it</span><select value={line.delivery} disabled={speaking} onChange={(e) => direct.change(i, { delivery: e.target.value })}>{BHAAV.map((x) => <option key={x.id} value={x.id}>{x.en}</option>)}</select></label>
+            <label className="ink-pick"><span className="sr">Play it</span><select value={line.delivery} disabled={speaking} onChange={(e) => redo({ delivery: e.target.value })}>{BHAAV.map((x) => <option key={x.id} value={x.id}>{x.en}</option>)}</select></label>
             {(edited || !current(bot, slots[0]!)) && !speaking && <button className="play small">{edited ? "Say the new line" : "Say it"}</button>}
           </div>
         </form>}

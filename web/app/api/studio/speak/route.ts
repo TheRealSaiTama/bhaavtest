@@ -1,4 +1,4 @@
-import { language, voiceLike, type StudioModel } from "@/lib/studio";
+import { language, voiceLike, type StudioModel, type Take } from "@/lib/studio";
 import { answer, Bad, make, mine, type Ask } from "@/lib/studioServer";
 import type { Track } from "@/lib/types";
 
@@ -20,6 +20,19 @@ export async function POST(request: Request) {
       check = false;
     }
     if (!ask) throw new Bad("There's nothing to say there.");
-    return { slot, take: await make(bot.id, slot, ask, check) };
+    // Two lines come back: the voice as soon as it exists, then the same take with its words checked and saved.
+    let first!: (v: { take: Take; audio: string }) => void;
+    const ready = new Promise<{ take: Take; audio: string }>((ok) => { first = ok; });
+    const done = make(bot.id, slot, ask, check, (take, wav) => first({ take, audio: wav.toString("base64") }));
+    const head = await Promise.race([ready, done.then((take) => ({ take }))]);
+    if (!("audio" in head)) return { slot, ...head };
+    const write = new TextEncoder(), row = (o: object) => write.encode(`${JSON.stringify(o)}\n`);
+    return new Response(new ReadableStream({
+      async start(to) {
+        to.enqueue(row({ slot, ...head }));
+        try { to.enqueue(row({ slot, take: await done })); } catch (e) { console.error(e); to.enqueue(row({ slot, unsaved: true })); }
+        to.close();
+      },
+    }), { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store, no-transform" } });
   });
 }

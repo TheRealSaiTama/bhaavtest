@@ -1,5 +1,7 @@
 import { studioStore } from "@/lib/studioStore";
 
+export const maxDuration = 15;
+
 /** Studio audio. A file's name is made from what's in it, so it can be kept forever. */
 export async function GET(_: Request, { params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;
