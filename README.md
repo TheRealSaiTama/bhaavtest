@@ -24,6 +24,10 @@ Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track
 | Stress ladder with a 1 to 5 lever | Working |
 | Live auditions: cast a character, hear five stories, ask for a new one, compare models, publish it for blind judging | Working |
 | Portraits that lip-sync, blink and change expression with the voice | Working |
+| AI judges against human ears: both sides on one scale, feeling by feeling, on `/results` and every published voice | Working, fills up as people answer |
+| Model face-off: one line from the latest model, v4 Flash and v3, with their shapes side by side | Working |
+| [Field report](https://bhaavtest.vercel.app/report): what broke on Sarvam's stack, with a clip for each finding | Working |
+| Verdict poster: a picture of the judges' toughest line and both scores | Working |
 | Judge lab: 15 AI judges in three benches, each asking and answering back out loud in their own language | Working |
 | 3D voices that move with the sound, and a 3D board of what people heard | Working |
 | Four ready-made voices that need no key and no database | Working |
@@ -76,6 +80,16 @@ The judges are a text model. They read the words, what Saaras wrote down and wha
 
 The four ready-made voices have already faced all three benches. Those twelve shows are saved files, so they play with no calls to anyone. We rewrote their lines by hand, and the page says so. The marks are the ones 105B gave each answer. A voice you cast yourself gets a live run that nobody edits.
 
+### AI judges against human ears
+
+Both sides were asked how far they believed the character, so that's what we compare. Judges marked 1 to 10 and people mark 1 to 5, and both are stretched to 0 to 100. We only say "clash" when they're 20 points or more apart and at least five people have heard that story. Before that the page says it's warming up. The two sides hear different recordings of the same character with the same feeling, and each has its own play button (`web/lib/clash.ts`).
+
+On `/results`, every square of the told-against-heard table plays a voice: the clip most people put there, or a take from the crash lab if nobody has. Clips from the blind test are never used for an empty square, so the page can't give away an answer.
+
+### The model face-off
+
+Every story can be flipped between Sarvam's latest TTS model, Bulbul v4 Flash and Bulbul v3 while it plays, from the same place in the line. The three shapes share one scale. Only the latest model takes feeling tags, so the other two read the line as written, and the page says so. The ready-made voices have all 40 of those extra takes on file.
+
 ### Did the voice sell the character?
 
 | Part | Who decides | Share of the score |
@@ -98,6 +112,7 @@ Every visitor's build costs real credits, so the server books the cost in the da
 | Characters spoken for one voice | 1,600 |
 | Characters spoken for everyone | 20,000 a day, 50,000 in total |
 | Characters the judges and the character speak in the lab, for one voice | 3,600, about three benches |
+| Flash and v3 reading a live voice's stories | 600 for one voice, 4,000 a day for everyone |
 | Kept each day for new voices, so judge runs can't use them | 5,000 characters |
 | Portrait frames painted | 11 for one voice, 150 a day for everyone (`PORTRAIT_DAILY`) |
 

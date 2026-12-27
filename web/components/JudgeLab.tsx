@@ -6,6 +6,7 @@ import { BENCHES, SEATS, type Judge } from "@/lib/bench";
 import { approves, finished, ruling, type Panel, type Turn } from "@/lib/judges";
 import { readLook } from "@/lib/look";
 import { load, prime, unlock } from "@/lib/player";
+import { posterFacts } from "@/lib/posterFacts";
 import { BELIEF } from "@/lib/score";
 import { language, woman, type Bot, type Take } from "@/lib/studio";
 import { bhaav, type Bhaav } from "@/lib/types";
@@ -13,6 +14,7 @@ import { useCue } from "@/lib/useCue";
 import { Face } from "./Face";
 import { PlayIcon, StopIcon } from "./Icon";
 import { Kinetic } from "./Kinetic";
+import { PosterMaker } from "./PosterMaker";
 import { Said } from "./Said";
 import { Rolling } from "./Stage";
 import { Voice3D } from "./Voice3D";
@@ -23,7 +25,7 @@ interface Ask { ask: string; askEn: string; askTake: Take | null }
 interface Reply { reply: string; en: string; take: Take | null }
 interface Job { ask: Promise<Ask>; reply: Promise<Reply>; turn: Promise<Turn> }
 interface Close { closing: string; closingEn: string; take: Take | null; audio?: string }
-interface People { published: boolean; listeners: number; feeling: { right: number; of: number }; belief: { of: number; mean: number } }
+interface People { published: boolean; listeners: number; sold: number | null; feeling: { right: number; of: number }; belief: { of: number; mean: number } }
 type Cue = ReturnType<typeof useCue>;
 
 async function post<T>(path: string, body: object): Promise<T> {
@@ -137,6 +139,7 @@ export function JudgeLab({ bot, panels: saved, live, edited, first, back, people
   const feeling: Bhaav = step === "answering" || step === "marking" || step === "thinking" ? judges[at]?.wants ?? "plain" : step === "done" && r ? (r.yes >= 3 ? "happy" : "sad") : "plain";
   const label = finished(panel) ? (step === "done" ? "Watch it again" : "Start the interrogation") : panel?.turns.some(Boolean) ? "Carry on" : "Start the interrogation";
   const next = step === "done" ? [1, 2].map((n) => (bench + n) % BENCHES.length).find((b) => live || panels[b]) : undefined;
+  const poster = step === "done" ? posterFacts(bot, panels.map((p, b) => (b === bench ? p : null)), people) : null;
   const past = panels.flatMap((p, b) => (finished(p) && (b !== bench || step === "done") ? [{ b, ...ruling(p.turns) }] : []));
 
   return (
@@ -156,7 +159,8 @@ export function JudgeLab({ bot, panels: saved, live, edited, first, back, people
           {!busy && <div className="row">
             {next !== undefined && <button className="lab-start" onClick={() => void start(next, false)}><PlayIcon />Face the next bench</button>}
             {ready && <button className={next === undefined ? "lab-start" : "plain-button"} onClick={() => void start(bench, false)}>{next === undefined && <PlayIcon />}{label}</button>}
-            {live && finished(panel) && <button className="plain-button" onClick={() => void start(bench, true)}>Bring new questions</button>}</div>}
+            {live && finished(panel) && <button className="plain-button" onClick={() => void start(bench, true)}>Bring new questions</button>}
+            {poster && <PosterMaker facts={poster} />}</div>}
           {busy && <div className="lab-stop"><button className="plain-button" onClick={() => { judge.skip(); star.skip(); }} disabled={!deck.playing && !judge.deck.playing}>Skip ahead</button><button className="plain-button" onClick={halt}><StopIcon /> Stop</button></div>}
         </div>
       </section>

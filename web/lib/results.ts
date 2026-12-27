@@ -37,6 +37,10 @@ export function results(clips: Clip[], heard: Record<string, Heard>, rows: Row[]
     return { told: told.id as string, of: sum(mine), heard: BHAAV.map((b) => sum(mine.filter((v) => v.answer === b.id))) };
   });
 
+  // For every hole on the board, the clip most people put there.
+  const samples: Record<string, Record<string, string>> = {};
+  for (const v of [...votes].sort((a, b) => a.n - b.n)) (samples[byKey.get(v.question)!.delivery] ??= {})[v.answer] = v.question;
+
   const languages = TRACKS.flatMap((t) => {
     const mine = asked.filter((c) => c.track === t.id);
     return mine.length ? [{ id: t.id as Track, name: t.name, clips: mine.length, words: words(mine), feeling: feeling(mine), guest: Boolean(t.guest) }] : [];
@@ -56,7 +60,7 @@ export function results(clips: Clip[], heard: Record<string, Heard>, rows: Row[]
     return h && !h.same ? [{ key: key(c), asked: c.words, heard: h.heard, lang: c.lang, model: c.model_label }] : [];
   });
 
-  return { words: words(asked), feeling: feeling(asked), everyClip: words(clips), matrix, languages, missed, faults,
+  return { words: words(asked), feeling: feeling(asked), everyClip: words(clips), matrix, samples, languages, missed, faults,
            verified: perClip.filter((p) => p.of >= VERIFIED).length, clips: asked.length };
 }
 

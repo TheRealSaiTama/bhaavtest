@@ -757,3 +757,160 @@ body:has(.lab) .top nav { color: var(--light); }
   .shelf button { padding-right: 78px; min-height: 170px; } .shelf img { width: 92px; }
   .panel-note { grid-template-columns: 1fr; }
 }
+
+/* Which model is speaking. It sits on the voice, so the shape changes where you're looking. */
+.flip { grid-area: 1 / 2; z-index: 2; align-self: start; justify-self: end; display: flex; margin: 8px var(--pad) 0 0; }
+.flip button { min-height: 44px; margin-left: -2px; padding: 4px 16px 0; border: 2px solid var(--ink-black); background: var(--wash); font-weight: 650; white-space: nowrap; }
+.flip [aria-pressed="true"] { background: var(--ink-black); color: var(--light); }
+.faceoff { gap: 28px !important; padding: clamp(60px, 9svh, 88px) 0 clamp(20px, 3svh, 32px); background: var(--paper); border-bottom: 1px solid var(--rule); }
+.faceoff-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 8px clamp(24px, 5vw, 80px); align-items: end; padding-inline: var(--pad); }
+.faceoff-top p { color: var(--soft); max-width: 40em; text-wrap: pretty; }
+.faceoff-top h3 { font-size: clamp(2rem, 4.2vw, 3.75rem); font-weight: 780; font-stretch: 110%; line-height: 0.95; }
+.faceoff > .row, .faceoff > .note { padding-inline: var(--pad); }
+.faceoff ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 2px solid var(--ink-black); }
+.faceoff li { display: grid; grid-template-rows: auto 1fr; align-content: start; }
+.faceoff li + li { border-left: 2px solid var(--ink-black); }
+.faceoff li > button { display: grid; gap: 0; padding: 18px 0 0; border: 0; background: var(--wash); text-align: left; }
+.faceoff li > button .lane-name { padding-inline: clamp(14px, 1.6vw, 26px); font-size: clamp(1.125rem, 1.6vw, 1.5rem); min-height: 2.2em; align-items: start; }
+.faceoff li:first-child > button .lane-name, .faceoff li:first-child dl > div { padding-left: var(--pad); }
+.faceoff li[data-on] > button { box-shadow: inset 0 8px var(--ink); }
+.faceoff li > button:focus-visible { outline-offset: -6px; }
+.faceoff .form { height: clamp(120px, 20svh, 190px); }
+.faceoff dl > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 2px 12px; padding: 10px clamp(14px, 1.6vw, 26px) 7px; border-top: 1px solid var(--rule); }
+.faceoff dt { color: var(--soft); }
+.faceoff dd { font-weight: 650; }
+.faceoff dd small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 450; color: var(--soft); }
+.faceoff [data-most] dd::after { content: ""; display: inline-block; width: 13px; height: 13px; margin-left: 10px; border: 2px solid var(--ink-black); border-radius: 50%; background: var(--lamp); vertical-align: -1px; }
+
+/* Judges and ears on one scale. A square reads, a disc listens. */
+.clash { display: grid; gap: 20px; width: 100%; }
+.clash-key { display: flex; flex-wrap: wrap; gap: 8px 28px; font-weight: 600; max-width: none !important; color: inherit !important; }
+.clash-key span { display: inline-flex; align-items: center; gap: 10px; }
+.pin { display: inline-block; flex: none; width: 22px; height: 22px; background: var(--ink-black); }
+.pin.ears { border: 3px solid var(--ink-black); border-radius: 50%; background: var(--lamp); }
+.clash ul { display: grid; margin-inline: calc(-1 * var(--pad)); border-top: 2px solid var(--ink-black); }
+.clash li { display: grid; grid-template-columns: clamp(120px, 13vw, 190px) minmax(0, 1fr) clamp(230px, 25vw, 340px); align-items: center; gap: 0 clamp(20px, 3vw, 44px); border-bottom: 1px solid var(--rule); padding-right: var(--pad); }
+.clash h3 { grid-row: 1 / 3; align-self: stretch; display: grid; align-content: center; padding: 4px 12px 0 var(--pad); background: var(--ink); color: var(--on); font-size: clamp(1.25rem, 1.9vw, 1.75rem); font-weight: 740; letter-spacing: -0.015em; line-height: 1; }
+.scale { position: relative; height: 84px; margin-inline: 22px; }
+.track { position: absolute; inset: 50% -22px auto; height: 2px; background: repeating-linear-gradient(90deg, var(--ink-black) 0 2px, transparent 2px 10px); opacity: 0.55; height: 10px; margin-top: -5px; }
+.scale .pin { position: absolute; top: 50%; left: calc(var(--judges) * 1%); width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; color: var(--light); font-variant-numeric: tabular-nums; line-height: 1; padding-top: 3px; }
+.scale .pin.ears { left: calc(var(--ears) * 1%); color: var(--ink-black); }
+.scale .pin.ears[data-early] { background: var(--paper); border-style: dashed; }
+[data-close] .scale .pin.judges { margin-top: -34px; } [data-close] .scale .pin.ears { margin-top: -10px; }
+.apart { position: absolute; top: 50%; left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%); height: 10px; margin-top: -5px; background: var(--rule); }
+.apart[data-clash] { background: var(--ink); }
+.clash-say { display: grid; line-height: 1.3; padding-block: 14px 8px; }
+.clash-say span { color: var(--soft); font-size: 1rem; }
+.clash-hear { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0 0 16px; }
+.clash-hear > span { display: inline-flex; align-items: center; gap: 12px; color: var(--soft); }
+.clash-hear .play.small { min-height: 40px; padding: 4px 14px 0 12px; font-size: 1rem; }
+.clash-ends { display: flex; justify-content: space-between; margin: 0 clamp(250px, 28vw, 384px) 0 clamp(80px, 11vw, 170px); padding-left: clamp(20px, 3vw, 44px); color: var(--soft); font-weight: 600; }
+
+/* Told against heard. Every square makes a sound. */
+.confusion { display: grid; gap: 14px; }
+.confusion .matrix { max-width: none; min-width: 620px; }
+.confusion .matrix td { padding: 0; }
+.confusion .matrix tbody tr { border-top: 0; }
+.confusion .matrix tbody th { padding-right: 12px; }
+.hole { position: relative; display: grid; place-items: center; width: 100%; height: clamp(60px, 7vw, 92px); border: 0; box-shadow: inset 0 0 0 1px var(--rule); background: var(--paper); font-variant-numeric: tabular-nums; transition: background 120ms linear; }
+.hole i { position: absolute; inset: 0; margin: auto; width: calc(100% * var(--size)); height: calc(100% * var(--size)); background: var(--ink); }
+.hole i { min-width: 28px; min-height: 28px; }
+.hole b { position: relative; padding-top: 3px; font-size: 1.125rem; color: var(--on); }
+.hole[data-meant] { box-shadow: inset 0 0 0 4px var(--ink); z-index: 1; }
+.hole[aria-pressed="true"] { background: var(--wash); outline: 4px solid var(--ink-black); outline-offset: -4px; z-index: 2; }
+.hole-icon { position: absolute; right: 6px; top: 6px; display: grid; place-items: center; width: 24px; height: 24px; background: var(--ink-black); color: var(--light); font-size: 0.75rem; }
+.hole-say { max-width: 40em; min-height: 3em; font-size: 1.25rem; line-height: 1.4; color: inherit !important; }
+.hole-say strong { box-shadow: inset 0 -0.3em var(--ink, transparent); }
+
+/* The field report */
+.page.report { gap: clamp(72px, 12svh, 128px); }
+.report-top { display: grid; gap: 28px; width: 100%; }
+.report-top h1 { max-width: 8em; font-size: clamp(3.25rem, 10.5vw, 9.5rem); }
+.report-top .lead { max-width: 32em; }
+.report-top nav { display: block; margin: 12px calc(-1 * var(--pad)) 0; }
+.report-top nav ul { display: flex; flex-wrap: wrap; gap: 2px; background: var(--ink-black); border-block: 2px solid var(--ink-black); }
+.report-top nav a { display: grid; align-content: end; min-height: 96px; padding: 16px clamp(14px, 1.6vw, 26px) 12px; background: var(--wash); font-size: 1.25rem; font-weight: 700; line-height: 1.15; white-space: normal; }
+.report-top nav li:first-child a { padding-left: var(--pad); }
+.report-top nav li { flex: 1 1 24%; }
+.finding { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(28px, 5vw, 88px); width: 100%; padding-top: 22px; border-top: 5px solid var(--ink-black); scroll-margin-top: 16px; }
+.finding header { position: sticky; top: 24px; align-self: start; display: grid; gap: 16px; }
+.finding h2 { font-size: clamp(2.25rem, 4.3vw, 4.25rem); line-height: 1; }
+.finding-where { font-weight: 600; color: var(--soft); }
+.finding-rate { justify-self: start; padding: 10px 16px 7px; background: var(--lamp); font-size: 1.1875rem; font-weight: 700; line-height: 1.25; }
+.finding-body { display: grid; gap: 22px; min-width: 0; }
+.finding-body > p { max-width: 36em; font-size: 1.25rem; line-height: 1.45; text-wrap: pretty; }
+.finding-body h3 { margin-top: 8px; font-size: 1.375rem; font-weight: 720; }
+.finding code { font-size: 0.95em; background: var(--wash); padding: 2px 6px 0; }
+.proofs { border-top: 2px solid var(--ink-black); }
+.proofs li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: start; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
+.proofs .play.small { min-width: 104px; justify-content: center; }
+.proof-who { display: flex; flex-wrap: wrap; gap: 0 14px; line-height: 1.35; }
+.proof-who span, .proof-heard { color: var(--soft); }
+.proofs .said { font-size: clamp(1.25rem, 1.8vw, 1.625rem); font-weight: 650; line-height: 1.4; }
+.proof-heard span { color: var(--ink-black); }
+.proof-heard mark { padding: 2px 6px 0; background: var(--record); color: var(--light); font-weight: 700; }
+.counts small { color: var(--soft); }
+.counts [data-bad] td, .drift [data-bad] { color: #b02f05; font-weight: 700; }
+.counts td { white-space: nowrap; }
+.bar-of { display: inline-block; width: calc(var(--n) * 7em); height: 14px; margin-right: 10px; background: var(--ink-black); vertical-align: -1px; }
+.drift { min-width: 760px; }
+.drift th, .drift td { padding-right: 20px; } .drift tbody th { font-size: 1.125rem; }
+.drift td:last-child { text-align: left; }
+.ghee-said { display: grid; gap: 2px; }
+.ghee-said li { display: grid; gap: 4px; padding: 16px 20px 12px; background: var(--wash); }
+.ghee-said li > p:not(.said) { color: var(--soft); }
+.ghee-said .said { font-size: 1.375rem; font-weight: 650; line-height: 1.4; }
+.finding-end { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; background: var(--ink-black); color: var(--light); }
+.finding-end > div { display: grid; align-content: start; gap: 6px; padding: 20px 22px 18px; }
+.finding-end > div + div { border-left: 2px solid var(--paper); }
+.finding-end dt { font-weight: 700; color: var(--lamp); }
+.finding-end :focus-visible { outline-color: var(--lamp); }
+.report-end { display: grid; gap: 20px; }
+.report-end h2 { font-size: clamp(2.25rem, 5vw, 4.5rem); } .report-end p { max-width: 38em; }
+
+/* The poster, before it's sent */
+dialog.poster { width: min(1040px, calc(100vw - 32px)); max-height: calc(100svh - 32px); padding: 0; border: 0; background: var(--paper); color: var(--ink-black); }
+dialog.poster .note { color: var(--soft); font-size: 1rem; } dialog.poster p { font-size: 1.125rem; line-height: 1.4; }
+dialog.poster::backdrop { background: rgb(22 24 26 / 0.82); }
+.poster-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.poster-in img { display: block; width: 100%; height: auto; max-height: calc(100svh - 32px); object-fit: contain; background: var(--wash); }
+.poster-do { display: grid; align-content: center; justify-items: start; gap: 18px; padding: clamp(20px, 3vw, 40px); }
+dialog.poster .poster-do h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); }
+
+@media (hover: hover) and (pointer: fine) {
+  .hole:hover:not([aria-pressed="true"]) { background: var(--wash); }
+  .faceoff li > button:hover:not(:disabled) { background: var(--rule); }
+  .report-top nav a:hover { background: var(--lamp); }
+}
+@media (max-width: 820px) {
+  .flip { grid-area: 1 / 2; margin: 0 var(--pad) 0 0; }
+  .flip button { min-height: 44px; padding-inline: 9px; font-size: 1rem; }
+  .faceoff-top { grid-template-columns: 1fr; }
+  .faceoff ul { grid-template-columns: 1fr; }
+  .faceoff li + li { border-left: 0; border-top: 2px solid var(--ink-black); }
+  .faceoff li > button .lane-name { min-height: 0; padding-inline: var(--pad); }
+  .faceoff .form { height: 120px; }
+  .faceoff dl { display: grid; grid-template-columns: 1fr 1fr; }
+  .faceoff dl > div { grid-template-columns: 1fr; padding-inline: var(--pad) 10px !important; }
+  .clash li { grid-template-columns: 1fr; padding-right: 0; }
+  .clash h3 { grid-row: auto; padding: 10px var(--pad) 6px; }
+  .scale { margin-inline: calc(var(--pad) + 22px); height: 72px; }
+  .clash-say, .clash-hear { grid-column: auto; padding-inline: var(--pad); padding-top: 0; }
+  .clash-ends { margin: 0; padding: 0; }
+  .clash .tabs button { padding-inline: 12px; font-size: 1rem; flex: 1 1 40%; }
+  .finding { grid-template-columns: 1fr; }
+  .finding header { position: static; }
+  .report-top nav li { flex-basis: 100%; }
+  .report-top nav a, .report-top nav li:first-child a { min-height: 56px; align-content: center; padding-inline: var(--pad); }
+  .proofs li { grid-template-columns: 1fr; gap: 10px; }
+  .proofs .play.small { justify-self: start; }
+  .finding-end { grid-template-columns: 1fr; }
+  .finding-end > div + div { border-left: 0; border-top: 2px solid var(--paper); }
+  .counts td { white-space: normal; }
+  .bar-of { width: calc(var(--n) * 4em); }
+  .hole-icon { width: 18px; height: 18px; right: 4px; top: 4px; font-size: 0.5625rem; }
+  .poster-in { grid-template-columns: 1fr; } .poster-in img { max-height: 62svh; }
+}
+@media (max-width: 480px) {
+  nav .wide { display: none; } nav a:has(.wide)::first-letter { text-transform: uppercase; } nav a:has(.wide) { display: inline-block; }
+}

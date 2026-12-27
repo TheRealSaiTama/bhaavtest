@@ -99,13 +99,16 @@ export const CAPS = { visitorBuilds: 3, addressBuilds: 12, allBuilds: 100, botCh
   /** Everything said in front of the judges for one voice: about three full runs. */
   judgeChars: 3600,
   /** The last part of each day's characters is kept for new castings. */
-  castingFirst: 5000 };
-export type Refusal = "visitor" | "day" | "total" | "bot" | "closed";
+  castingFirst: 5000,
+  /** Bulbul v4 Flash and v3 reading a live character's lines: about two stories for one voice, and about sixteen a day for everyone. */
+  faceoffChars: 600, faceoffDay: 4000 };
+export type Refusal = "visitor" | "day" | "total" | "bot" | "faceoff" | "closed";
 export const REFUSALS: Record<Refusal, string> = {
   visitor: "You've built 3 voices today, which is the limit. Your saved voices still play, and so do the four ready-made ones.",
   day: "Today's live builds are used up. The four ready-made voices still play, and new builds open again at midnight.",
   total: "All the live builds for this hackathon are used up. The ready-made and published voices still play.",
   bot: "This voice has used all its tries. You can still play everything it has made.",
+  faceoff: "Live face-offs are used up, for this voice or for today. The four ready-made voices have all of theirs saved, so try one of those.",
   closed: "Live building is switched off right now. The four ready-made voices work as usual.",
 };
 

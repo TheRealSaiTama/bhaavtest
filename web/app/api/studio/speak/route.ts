@@ -23,7 +23,9 @@ export async function POST(request: Request) {
     // Two lines come back: the voice as soon as it exists, then the same take with its words checked and saved.
     let first!: (v: { take: Take; audio: string }) => void;
     const ready = new Promise<{ take: Take; audio: string }>((ok) => { first = ok; });
-    const done = make(bot.id, slot, ask, check, (take, wav) => first({ take, audio: wav.toString("base64") }));
+    const heard = (take: Take, wav: Buffer) => first({ take, audio: wav.toString("base64") });
+    // The older models have an allowance of their own, so comparing never eats into a character's stories.
+    const done = job === "compare" ? make(bot.id, slot, ask, check, heard, 0, "faceoff") : make(bot.id, slot, ask, check, heard);
     const head = await Promise.race([ready, done.then((take) => ({ take }))]);
     if (!("audio" in head)) return { slot, ...head };
     const write = new TextEncoder(), row = (o: object) => write.encode(`${JSON.stringify(o)}\n`);

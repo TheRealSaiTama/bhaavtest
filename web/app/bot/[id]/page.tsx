@@ -2,16 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Board3D } from "@/components/Board3D";
+import { Clash } from "@/components/Clash";
 import { Face } from "@/components/Face";
 import { Kinetic } from "@/components/Kinetic";
 import { Mark } from "@/components/Mark";
 import { PlayOne } from "@/components/PlayOne";
+import { PosterMaker } from "@/components/PosterMaker";
 import { ShareRow } from "@/components/Share";
 import { Slam } from "@/components/Shutter";
 import { Stage } from "@/components/Stage";
 import { Verdict } from "@/components/Verdict";
 import { BENCHES, SEATS } from "@/lib/bench";
+import { clash, tallyLine } from "@/lib/clash";
 import { finished, ruling } from "@/lib/judges";
+import { posterFacts } from "@/lib/posterFacts";
 import { VERIFIED } from "@/lib/results";
 import { appraise, ballots, type Tally } from "@/lib/score";
 import { borrowed, current, language, TEN } from "@/lib/studio";
@@ -34,6 +38,8 @@ export default async function Page(props: Props) {
   const l = language(bot.track)!;
   const votes: Record<string, Tally> = Object.fromEntries(await Promise.all(ballots(bot).map(async (key) => [key, await store?.tally(key).catch(() => null) ?? {}] as const)));
   const a = appraise(bot, votes), judge = `/bot/${bot.id}/test`;
+  const poster = posterFacts(bot, panels, a);
+  const sides = clash(bot, panels, votes);
   const hellos = [l, ...TEN.filter((x) => x.id !== bot.track)].flatMap((x) => { const take = current(bot, `greet-${x.id}`); return take ? [{ x, take }] : []; });
   const rows = a.feelings.map((f) => ({ told: f.take.delivery, of: f.of, heard: BHAAV.map((b) => f.tally[b.id] ?? 0) }));
 
@@ -53,7 +59,14 @@ export default async function Page(props: Props) {
         <div><Kinetic>{`${yes} of ${of} AI judges said yes`}</Kinetic>
           <p>They come from across India and each one asks in their own language. {BENCHES[best.b]!.judges[0]!.name} from {BENCHES[best.b]!.judges[0]!.town} said: &ldquo;{best.p.closingEn}&rdquo;</p>
           <p className="note">The judges are Sarvam 105B. They read words and measurements and can&apos;t hear, so this stays out of the human score above.</p>
-          <div className="row"><Slam href={`/judges/${bot.id}`}>Watch them get questioned</Slam></div></div>
+          <div className="row"><Slam href={`/judges/${bot.id}`}>Watch them get questioned</Slam>{poster && <PosterMaker facts={poster} />}</div></div>
+      </section>}
+
+      {sides.some((r) => r.state !== "unjudged") && <section>
+        <Kinetic>AI judges against human ears</Kinetic>
+        <p className="lead">Both were asked how far they believed {bot.name}. {tallyLine(sides.filter((r) => r.state !== "unjudged"))}</p>
+        <Clash cast={[{ id: bot.id, name: bot.name, rows: sides }]} />
+        <div className="row"><Link className="next" href={judge}>Be the ears</Link></div>
       </section>}
 
       {rows.length > 0 && <section>

@@ -4,9 +4,12 @@ import { connection } from "next/server";
 import { PlayOne } from "@/components/PlayOne";
 import { clips, heard } from "@/lib/bank";
 import { Board3D } from "@/components/Board3D";
+import { Clash } from "@/components/Clash";
+import { Confusion } from "@/components/Confusion";
 import { Kinetic } from "@/components/Kinetic";
 import { appraise, BELIEF, type Tally } from "@/lib/score";
-import { presets } from "@/lib/studioServer";
+import { clash, tallyLine } from "@/lib/clash";
+import { find, presets } from "@/lib/studioServer";
 import { ENOUGH, results, VERIFIED, type Row, type Score } from "@/lib/results";
 import { store } from "@/lib/store";
 import { BHAAV, bhaav, bhaavName, toDo } from "@/lib/types";
@@ -26,7 +29,9 @@ export default async function Results() {
   // The characters' votes come out of the same answers, so this page asks the database only once.
   const votes: Record<string, Tally> = {};
   for (const v of rows ?? []) if (v.source === "bot") (votes[v.question] ??= {})[v.answer] = (votes[v.question]![v.answer] ?? 0) + v.n;
-  const cast = presets.map((bot) => ({ bot, a: appraise(bot, votes) }));
+  const cast = await Promise.all(presets.map(async (bot) => ({ bot, a: appraise(bot, votes), rows: clash(bot, (await find(bot.id))!.panels, votes) })));
+  // Blind clips stay out of the squares nobody has voted for, so playing with the board can't give away an answer.
+  const spare = Object.fromEntries(BHAAV.flatMap((b) => { const c = clips.find((x) => x.suite === "fitting" && x.model === "latest" && x.track === "hi" && x.delivery === b.id); return c ? [[b.id, c.audio.replace(/^a\/|\.mp3$/g, "")]] : []; }));
 
   return (
     <article className="page results">
@@ -50,21 +55,15 @@ export default async function Results() {
       <section>
         <Kinetic>What it was told, what people heard</Kinetic>
         <p>Each row is a feeling the voice was told to act, and each peg is made of people. If every feeling lands, all the pegs stand in the coloured holes.</p>
-        <Board3D rows={r.matrix} table={<table className="matrix">
-          <colgroup><col />{BHAAV.map((b) => <col key={b.id} />)}</colgroup>
-          <thead><tr><th scope="col">Told to act</th>{BHAAV.map((b) => <th key={b.id} scope="col" style={{ "--ink": b.ink } as React.CSSProperties}><b>{b.en}</b><span /></th>)}</tr></thead>
-          <tbody>
-            {r.matrix.map((row) => (
-              <tr key={row.told}>
-                <th scope="row">{bhaavName(row.told)}</th>
-                {row.heard.map((n, i) => {
-                  const b = BHAAV[i]!, share = row.of ? n / row.of : 0;
-                  return <td key={b.id}><div className={n ? "blot" : "blot none"} style={{ "--ink": b.ink, "--size": Math.sqrt(share) } as React.CSSProperties}><i /><span>{n}</span></div></td>;
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>} />
+        <Board3D rows={r.matrix} />
+        <Confusion rows={r.matrix} samples={r.samples} spare={spare} />
+      </section>
+
+      <section>
+        <Kinetic>AI judges against human ears</Kinetic>
+        <p>Both were asked the same thing: did you believe them? The judges are Sarvam 105B. They read the words and the measurements of what a character said to them, and they can&apos;t hear. People only have their ears. {rows ? tallyLine(cast.flatMap((c) => c.rows)) : "The human votes didn't load."}</p>
+        <Clash cast={cast.map(({ bot, rows }) => ({ id: bot.id, name: bot.name, rows }))} />
+        <div className="row"><Link className="next" href={`/bot/${cast[0]!.bot.id}/test`}>Be the ears</Link></div>
       </section>
 
       {cast.length > 0 && <section>

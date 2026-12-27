@@ -13,8 +13,9 @@ export type SavedBot = Omit<Bot, "takes" | "portrait">;
 export interface Owned { bot: Bot; owner: string; hidden: boolean; /** One run for each bench of judges. */ panels: (Panel | null)[] }
 /** Pictures and judge turns sit beside the clips, each in its own row, so things that finish at the same moment never overwrite each other. */
 export interface Row { key: string }
-export interface Spend { visitor: string; address: string; bot: string; kind: "build" | "rewrite" | "speech" | "text"; chars: number; dayBuilds: number; /** Leaves enough for the blind test, so nobody can use up a voice and then find it can't be published. */ spare?: number; /** The judges have an allowance of their own, so they never eat into a character's stories. */ purse?: "judges" | undefined }
-const allowance = (s: Spend) => (s.purse === "judges" ? { bot: `${s.bot}/judges`, most: CAPS.judgeChars, day: CAPS.dayChars - CAPS.castingFirst } : { bot: s.bot, most: CAPS.botChars - (s.spare ?? 0), day: CAPS.dayChars });
+export interface Spend { visitor: string; address: string; bot: string; kind: "build" | "rewrite" | "speech" | "text"; chars: number; dayBuilds: number; /** Leaves enough for the blind test, so nobody can use up a voice and then find it can't be published. */ spare?: number; /** The judges have an allowance of their own, so they never eat into a character's stories. */ purse?: "judges" | "faceoff" | undefined }
+const FACEOFF = "/faceoff";
+const allowance = (s: Spend) => (s.purse === "faceoff" ? { bot: s.bot + FACEOFF, most: CAPS.faceoffChars, day: CAPS.dayChars - CAPS.castingFirst } : s.purse === "judges" ? { bot: `${s.bot}/judges`, most: CAPS.judgeChars, day: CAPS.dayChars - CAPS.castingFirst } : { bot: s.bot, most: CAPS.botChars - (s.spare ?? 0), day: CAPS.dayChars });
 /** A picture is booked as one character of text, which is also how they're counted. */
 export const PICTURE = { kind: "text", chars: 1 } as const;
 
@@ -90,7 +91,7 @@ function supabase(url: string, key: string): StudioStore {
     },
     async pictures(bot) {
       const q = db.from("studio_usage").select("id", { count: "exact", head: true }).eq("kind", PICTURE.kind).eq("chars", PICTURE.chars);
-      const { count, error } = await (bot ? q.eq("bot", bot) : q.gte("at", new Date(day(Date.now()) * 86_400_000 - 5.5 * 3600_000).toISOString()));
+      const { count, error } = await (bot ? q.eq("bot", bot) : q.gte("at", midnight()));
       if (error) throw new Error(`Supabase: ${error.message}`);
       return count ?? 0;
     },
@@ -100,10 +101,14 @@ function supabase(url: string, key: string): StudioStore {
       return data ? Buffer.from(await data.arrayBuffer()) : null;
     },
     async spend(s) {
+      if (s.purse === "faceoff") { // face-offs have a daily limit of their own, on top of everybody's
+        const today = ok(await db.from("studio_usage").select("chars").like("bot", `%${FACEOFF}`).gte("at", midnight())) ?? [];
+        if (today.reduce((n, r) => n + (r.chars as number), 0) + s.chars > CAPS.faceoffDay) return { why: "faceoff" };
+      }
       const a = allowance(s), r = ok(await db.rpc("studio_spend", { p_visitor: s.visitor, p_address: s.address, p_bot: a.bot, p_kind: s.kind, p_chars: s.chars,
         p_visitor_builds: CAPS.visitorBuilds, p_address_builds: CAPS.addressBuilds, p_day_builds: s.dayBuilds, p_all_builds: CAPS.allBuilds,
         p_bot_chars: a.most, p_day_chars: a.day, p_all_chars: CAPS.allChars })) as { id?: number; why?: Refusal };
-      return r.why ? { why: r.why } : { id: String(r.id) };
+      return r.why ? { why: named(r.why, s) } : { id: String(r.id) };
     },
     async refund(id) { ok(await db.from("studio_usage").delete().eq("id", Number(id))); },
   };
@@ -146,7 +151,7 @@ function localFiles(): StudioStore {
     async audio(key) { try { return await readFile(join(dir, "audio", `${key}.wav`)); } catch { return null; } },
     spend: (s) => change((d) => {
       const why = refuse(d.usage, s, Date.now());
-      if (why) return { why };
+      if (why) return { why: named(why, s) };
       const id = newId();
       d.usage.push({ ...s, bot: allowance(s).bot, id, at: Date.now() });
       return { id };
@@ -155,6 +160,10 @@ function localFiles(): StudioStore {
   };
 }
 
+/** When today began in India. */
+const midnight = () => new Date(day(Date.now()) * 86_400_000 - 5.5 * 3600_000).toISOString();
+/** Running out of face-offs is not the same as running out of stories. */
+const named = (why: Refusal, s: Spend): Refusal => (s.purse === "faceoff" && (why === "bot" || why === "day") ? "faceoff" : why);
 const day = (at: number) => Math.floor((at + 5.5 * 3600_000) / 86_400_000); // days turn over at midnight in India
 
 /** The same rules as studio_spend() in supabase-studio.sql. */
@@ -167,6 +176,7 @@ function refuse(usage: (Spend & { at: number })[], s: Spend, now: number): Refus
     if (builds(today.filter((u) => u.visitor === s.visitor)) >= CAPS.visitorBuilds || builds(today.filter((u) => u.address === s.address)) >= CAPS.addressBuilds) return "visitor";
   } else if (chars(usage.filter((u) => u.bot === allowance(s).bot)) + s.chars > allowance(s).most) return "bot";
   if (chars(usage) + s.chars > CAPS.allChars) return "total";
+  if (s.purse === "faceoff" && chars(today.filter((u) => u.bot.endsWith(FACEOFF))) + s.chars > CAPS.faceoffDay) return "faceoff";
   if (chars(today) + s.chars > allowance(s).day) return "day";
   return null;
 }

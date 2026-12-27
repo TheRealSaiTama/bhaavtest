@@ -9,6 +9,7 @@ import { current, KINDS, STORIES, woman, language, LIMITS, movement, MODEL_NAMES
 import { BHAAV, bhaav, type Bhaav } from "@/lib/types";
 import { useDeck } from "@/lib/useDeck";
 import { Face } from "./Face";
+import { FaceOff, flip, SHORT } from "./FaceOff";
 import { AgainIcon, PlayIcon, StopIcon } from "./Icon";
 import { Mark } from "./Mark";
 import { Said } from "./Said";
@@ -88,6 +89,7 @@ export function Stage({ bot: given, children, waiting, problems = {}, direct, ea
       <div className="stage-floor">
         <div className="stage-face"><Face look={look} portrait={bot.portrait} feeling={feeling as Bhaav} mode={deck.playing ? "sound" : "still"} label={`${bot.name}'s face`} />{painting && !bot.portrait && <p className="painting" role="status">Painting their portrait</p>}</div>
         <Voice3D clip={clip} feeling={feeling} color={take && take.model !== "latest" ? "#858c89" : undefined} ground={WASH} usual={usual} seconds={takes.length > 1 ? seconds : undefined} deck={deck} index={deck.active} />
+        {takes.length > 1 && <div className="flip" role="group" aria-label="Which model performs it">{takes.map((t, n) => <button key={t.model} aria-pressed={deck.active === n} aria-label={MODEL_NAMES[t.model]} disabled={!deck.clips} onClick={() => flip(deck, n)}>{SHORT[t.model]}</button>)}</div>}
         <div className="stage-line">
           <Said text={line.text} lang={l.code} clip={clip} deck={deck} missed={missed} />
           {line.en && <p className="subtitle">{line.en}</p>}
@@ -111,13 +113,12 @@ export function Stage({ bot: given, children, waiting, problems = {}, direct, ea
       </div>
       </div>
 
+      <FaceOff takes={takes} deck={deck} usual={usual} seconds={seconds} delivery={line.delivery} waiting={comparing} record={direct && take ? () => slots.slice(1).filter((s) => !current(bot, s)).forEach(direct.speak) : undefined} />
+
       <div className="wings">
         <div className="wing">
           <h3>{kind.name}</h3>
           <p>{kind.why}</p>
-          {takes.length > 1 && <div className="tabs" role="group" aria-label="Who performs it">{takes.map((t, n) => (
-            <button key={t.model} aria-pressed={deck.active === n} onClick={() => { unlock(); if (deck.playing) deck.select(n); else deck.play(n); }}>{t.model === "latest" ? "Latest model" : MODEL_NAMES[t.model]}</button>))}</div>}
-          {direct && takes.length === 1 && !comparing && <div className="row"><button className="plain-button" onClick={() => slots.slice(1).filter((s) => !current(bot, s)).forEach(direct.speak)}>Hear older models try it</button></div>}
           {[...slots, `story-${i}`].flatMap((s) => problems[s] ? [<p key={s} className="notice" role="alert">{problems[s]}</p>] : [])}
         </div>
 
