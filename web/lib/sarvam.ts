@@ -16,14 +16,15 @@ export class SarvamFailed extends Error {
 }
 const hide = (s: string) => { const name = privateName(); return (name ? s.replace(new RegExp(name.source, "gi"), "[latest]") : s).slice(0, 300); };
 
-async function call(path: string, body: object | FormData, seconds: number): Promise<Record<string, unknown>> {
+const whole = async (r: Response) => await r.json() as Record<string, unknown>;
+async function call<T = Record<string, unknown>>(path: string, body: object | FormData, seconds: number, read: (r: Response) => Promise<T> = whole as (r: Response) => Promise<T>): Promise<T> {
   for (let attempt = 1; ; attempt++) {
     let status = 0, detail = "";
     try {
       const form = body instanceof FormData;
       const r = await fetch(BASE + path, { method: "POST", signal: AbortSignal.timeout(seconds * 1000), cache: "no-store",
         headers: { "api-subscription-key": env("SARVAM_API_KEY"), ...(form ? {} : { "Content-Type": "application/json" }) }, body: form ? body : JSON.stringify(body) });
-      if (r.ok) return await r.json() as Record<string, unknown>;
+      if (r.ok) return await read(r);
       status = r.status; detail = await r.text().catch(() => "");
     } catch (e) { detail = e instanceof Error ? e.name : "network"; }
     const again = status === 0 || status === 429 || status >= 500;
@@ -34,11 +35,27 @@ async function call(path: string, body: object | FormData, seconds: number): Pro
   }
 }
 
-export async function chat(system: string, user: string, schema: object, temperature = 0.8): Promise<unknown> {
-  const r = await call("/v2/chat/completions", { model: "sarvam-105b-conversations", max_tokens: 1800, temperature,
+type Choices = { choices?: { message?: { content?: string }; delta?: { content?: string } }[] };
+/** Follows an answer while 105B is still writing it, and says which fields are finished. */
+const follow = (fields: string[], finished: (field: string) => void) => async (r: Response): Promise<string> => {
+  if (!r.headers.get("content-type")?.includes("event-stream") || !r.body) return ((await r.json()) as Choices).choices?.[0]?.message?.content ?? "";
+  const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+  let text = "", rest = "", at = -1;
+  for (;;) {
+    const { value, done } = await reader.read(), lines = (rest + (value ?? "")).split("\n");
+    rest = done ? "" : lines.pop()!;
+    for (const l of lines) if (l.startsWith("data:") && !l.includes("[DONE]")) try { text += (JSON.parse(l.slice(5)) as Choices).choices?.[0]?.delta?.content ?? ""; } catch { /* half a line, and the answer is checked as a whole anyway */ }
+    while (at + 1 < fields.length && text.includes(`"${fields[at + 1]}":`)) { if (at >= 0) finished(fields[at]!); at++; }
+    if (done) { if (at >= 0) finished(fields[at]!); return text; }
+  }
+};
+
+/** Pass `finished` to hear about each field as soon as it has been written. */
+export async function chat(system: string, user: string, schema: object, temperature = 0.8, finished?: (field: string) => void): Promise<unknown> {
+  const fields = Object.keys((schema as { properties?: object }).properties ?? {});
+  const text = await call("/v2/chat/completions", { model: "sarvam-105b-conversations", max_tokens: 1800, temperature, ...(finished && { stream: true }),
     messages: [{ role: "system", content: system }, { role: "user", content: user }],
-    response_format: { type: "json_schema", json_schema: { name: "bot", schema, strict: true } } }, 14);
-  const text = (r.choices as { message?: { content?: string } }[] | undefined)?.[0]?.message?.content ?? "";
+    response_format: { type: "json_schema", json_schema: { name: "bot", schema, strict: true } } }, 14, follow(fields, finished ?? (() => {})));
   try { return JSON.parse(text); } catch { return null; }
 }
 

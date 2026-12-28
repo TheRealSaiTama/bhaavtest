@@ -3,17 +3,20 @@ import { namesPrivateModel } from "./guard";
 import { dialectOf } from "./dialects";
 import { chat, translate } from "./sarvam";
 import { readLook } from "./look";
-import { brief, casting, clean, inScript, LIMITS, MEANING_SCHEMA, meaningBrief, readRole, readTelling, RETELL_SCHEMA, retellBrief, roleSchema, rough, shorten, withMeaning, woman, type Feeling, type Language, type Role, type Setup } from "./studio";
+import type { Tell } from "./studioServer";
+import { brief, casting, clean, inScript, LIMITS, MEANING_SCHEMA, meaningBrief, readRole, readTelling, RETELL_SCHEMA, retellBrief, roleSchema, rough, shorten, STORIES, withMeaning, woman, type Feeling, type Language, type Role, type Setup } from "./studio";
 
 /** Sarvam 105B writes the character straight in their own tongue. English comes last, as subtitles. */
-export async function write(l: Language, idea: string, more = ""): Promise<Setup & { scene: string }> {
+export async function write(l: Language, idea: string, more = "", tell: Tell = () => {}): Promise<Setup & { scene: string }> {
   let role: Role | null = null, best = Infinity;
   for (let i = 0; i < 4 && (best > 0) && !(role && i > 2); i++) {
-    const next = readRole(await chat(brief(l, dialectOf(more, l.id) ? more : idea), casting(l, idea, more), roleSchema(l)), l), n = next ? rough(next, l) : Infinity;
+    tell({ step: "write", draft: i });
+    const next = readRole(await chat(brief(l, dialectOf(more, l.id) ? more : idea), casting(l, idea, more), roleSchema(l), undefined, (f) => { if (STORIES.some((s) => s.id === f)) tell({ step: "story", id: f }); }), l), n = next ? rough(next, l) : Infinity;
     if (next && n < best) [role, best] = [next, n];
   }
   if (!role) throw new Error("105B sent no usable character");
   role = { ...role, greeting: shorten(role.greeting), lines: role.lines.map((x) => ({ ...x, text: shorten(x.text, LIMITS.story) })) };
+  tell({ step: "subtitles" });
   const lines = JSON.stringify({ greeting: role.greeting, ...Object.fromEntries(role.lines.map((x) => [x.kind, x.text])) });
   const written = role;
   for (let i = 0; i < 2 && !role.greetingEn; i++) role = withMeaning(written, l.script ? await chat(meaningBrief(l, written), lines, MEANING_SCHEMA).catch(() => null) : JSON.parse(lines));

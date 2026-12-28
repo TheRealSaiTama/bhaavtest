@@ -4,12 +4,15 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Portrait } from "@/lib/look";
 import { prime, unlock } from "@/lib/player";
-import { borrowed, current, language, LANGUAGES, LIMITS, TEN, voiceLike, type Bot, type Take } from "@/lib/studio";
+import { borrowed, current, language, LANGUAGES, LIMITS, STORIES, TEN, voiceLike, type Bot, type Take } from "@/lib/studio";
+import { staged, Told, type Step } from "@/lib/staged";
 import { BHAAV, bhaav, type Track } from "@/lib/types";
+import { Cues, Pen, type Cue } from "./Cues";
+import { Idea } from "./Idea";
 import { Kinetic } from "./Kinetic";
 import { PlayOne } from "./PlayOne";
 import { ShareRow } from "./Share";
-import { Rolling, Stage } from "./Stage";
+import { Stage } from "./Stage";
 
 /** Asks for one recording. The voice arrives first and can play at once, and the word check follows. */
 async function record(bot: string, slot: string, got: (take: Take) => void) {
@@ -35,12 +38,16 @@ async function record(bot: string, slot: string, got: (take: Take) => void) {
   } catch (e) { if (!heard) throw e; } // the voice made it, only its word check didn't
 }
 
-async function send<T>(path: string, body: object, method = "POST"): Promise<T> {
-  const r = await fetch(`/api/studio/${path}`, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
-  const data = await r?.json().catch(() => null) as (T & { error?: string }) | null;
-  if (!r?.ok || !data) throw new Error(data?.error ?? "The connection dropped. Try again.");
-  return data;
-}
+const send = <T,>(path: string, body: object, method = "POST", onStep?: (s: Step) => void) => staged<T>(`/api/studio/${path}`, body, onStep, method);
+/** Where 105B is with a new character. Every tick here is something the server has really finished. */
+interface Writing { at: number; draft: number; told: string[] }
+const BEGIN: Writing = { at: 0, draft: 0, told: [] };
+const writing = (w: Writing, s: Step): Writing => s.step === "write" ? { at: 1, draft: Number(s.draft), told: [] } : s.step === "story" ? { ...w, told: [...w.told, String(s.id)] } : s.step === "subtitles" ? { ...w, at: 2 } : w;
+const cast = (w: Writing): Cue[] => [
+  { id: "read", text: w.at ? "The idea is fine" : "Reading your idea" },
+  { id: `write-${w.draft}`, text: w.at > 1 ? "Five stories written" : w.draft ? "That draft was flat, so 105B is writing a better one" : "Sarvam 105B is writing their five stories", parts: STORIES.map((k) => ({ name: bhaav(k.id).en, ink: bhaav(k.id).ink, on: bhaav(k.id).text, done: w.told.includes(k.id) })) },
+  { id: "subtitles", text: "Picking a face and adding English subtitles" },
+];
 const said = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong. Try again.");
 export const HANDOFF = "bhaavtest-idea"; // the homepage leaves an idea here, so only a real press can start a build
 
@@ -50,8 +57,10 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   const [busy, setBusy] = useState<"" | "write" | "rewrite" | "save" | "publish">("");
   const [waiting, setWaiting] = useState<ReadonlySet<string>>(new Set());
   const [problems, setProblems] = useState<Record<string, string>>({});
+  const [hello, setHello] = useState<"" | "now">("");
+  const [draft, setDraft] = useState(BEGIN), [doors, setDoors] = useState({ safe: false, takes: 0 }), [lost, setLost] = useState<{ idea: string; track: Track; retry: boolean } | null>(null);
   const [took, setTook] = useState<number | null>(null), [fresh, setFresh] = useState("");
-  const result = useRef<HTMLElement>(null), live = useRef(bot), scene = useRef(0);
+  const result = useRef<HTMLElement>(null), form = useRef<HTMLFormElement>(null), live = useRef(bot), scene = useRef(0);
   live.current = bot;
   const ready = Boolean(bot && presets.some((p) => p.id === bot.id));
   const problem = (where: string, text: string) => setProblems((p) => ({ ...p, [where]: text }));
@@ -61,7 +70,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
 
   // One recording per scene at a time, and never before a change to the voice or the line has been saved.
   // The drawn face performs straight away. Paintings replace it one frame at a time: the resting face, the talking one, then a feeling when its story comes up.
-  const [painting, setPainting] = useState(false), faces = useRef<{ id: string; keys: Record<string, string>; asked: Set<string>; off: boolean }>({ id: "", keys: {}, asked: new Set(), off: false });
+  const [painting, setPainting] = useState(""), faces = useRef<{ id: string; keys: Record<string, string>; asked: Set<string>; off: boolean }>({ id: "", keys: {}, asked: new Set(), off: false });
   const paint = useCallback(async (id: string, frame: string) => {
     const f = faces.current;
     if (f.id !== id || f.off || f.asked.has(frame) || (frame !== "rest" && !f.keys.rest)) return;
@@ -74,10 +83,11 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   }, [change]);
   const sit = useCallback(async (b: Bot, first: string) => {
     faces.current = { id: b.id, keys: {}, asked: new Set(), off: false };
-    setPainting(true);
+    setPainting("Painting their portrait");
     await paint(b.id, "rest");
+    if (faces.current.id === b.id && faces.current.keys.rest) setPainting("Teaching it to talk");
     await Promise.all([paint(b.id, "talk"), paint(b.id, first)]);
-    setPainting(false);
+    setPainting("");
     const now = live.current; // a story they moved on to while the first pictures were being painted
     if (now?.id === b.id && now.lines[scene.current]) await paint(b.id, now.lines[scene.current]!.delivery);
   }, [paint]);
@@ -112,28 +122,40 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
     await Promise.all([lead, ...[0, 1].map(async () => { for (let s = todo.shift(); s; s = todo.shift()) await speak(b.id, s); })]);
   }, [speak]);
 
+  /** Each hello shows up as Mayura finishes it. */
+  const greet = useCallback(async (id: string) => {
+    problem("greetings", ""); setHello("now");
+    try {
+    const { greetings } = await send<{ greetings: Bot["greetings"] }>("greetings", { bot: id }, "POST", (s) => { if (s.step === "hello") change(id, (b) => ({ ...b, greetings: { ...b.greetings, [String(s.lang)]: String(s.text) } })); });
+    change(id, (b) => ({ ...b, greetings }));
+    } finally { setHello(""); }
+  }, [change]);
+
   const build = useCallback(async (what: string, where: Track) => {
     const began = performance.now();
-    setBusy("write"); setProblems({}); setBot(null); setTook(null);
+    setBusy("write"); setProblems({}); setBot(null); setTook(null); setDraft(BEGIN); setLost(null);
+    live.current = null;
     try {
-      const { bot: made } = await send<{ bot: Bot }>("build", { idea: what, track: where });
+      const { bot: made } = await send<{ bot: Bot }>("build", { idea: what, track: where }, "POST", (s) => setDraft((w) => writing(w, s)));
+      setIdea((now) => (now.trim() === what ? "" : now)); // the box is ready for the next idea
       setBot(made); setBusy("");
       setFresh(made.id);
       scene.current = 0;
       void sit(made, made.lines[0]!.delivery);
       await sayAll(made, () => setTook((t) => t ?? performance.now() - began));
-      const { greetings } = await send<{ greetings: Bot["greetings"] }>("greetings", { bot: made.id });
-      change(made.id, (b) => ({ ...b, greetings }));
-    } catch (e) { problem(live.current ? "greetings" : "build", said(e)); }
+      await greet(made.id);
+    } catch (e) { if (live.current) problem("greetings", said(e)); else { problem("build", said(e)); setLost({ idea: what, track: where, retry: !(e instanceof Told) || e.retry }); } }
     setBusy("");
-  }, [sayAll, change, sit]);
+  }, [sayAll, sit, greet]);
 
   useEffect(() => {
     let left = "";
     try { left = sessionStorage.getItem(HANDOFF) ?? ""; sessionStorage.removeItem(HANDOFF); } catch { /* storage can be off */ }
     if (!left) return;
-    setIdea(left);
-    if (open) void build(left, "hinglish");
+    let what = left, where: Track = "hinglish";
+    try { const h = JSON.parse(left) as { idea: string; track: Track }; what = h.idea; where = h.track; } catch { /* an older tab left plain text */ }
+    setIdea(what); setTrack(where);
+    if (open) void build(what, where);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { if (busy === "write" || (bot && start === bot.id)) (result.current?.querySelector(".stage") ?? result.current)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [busy === "write", start]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -176,27 +198,26 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   async function rewrite(prompt: string, to: Track) {
     if (!bot) return;
     const id = bot.id;
-    setBusy("rewrite"); setProblems({});
+    setBusy("rewrite"); setProblems({}); setDraft(BEGIN);
     try {
-      const { bot: next } = await send<{ bot: Bot }>("rewrite", { bot: id, prompt, track: to });
+      const { bot: next } = await send<{ bot: Bot }>("rewrite", { bot: id, prompt, track: to }, "POST", (s) => setDraft((w) => writing(w, s)));
       setBot(next); setBusy("");
       await sayAll(next);
-      const { greetings } = await send<{ greetings: Bot["greetings"] }>("greetings", { bot: id });
-      change(id, (b) => ({ ...b, greetings }));
+      await greet(id).catch((e) => problem("greetings", said(e)));
     } catch (e) { problem("setup", said(e)); }
     setBusy("");
   }
 
   async function publish() {
     if (!bot) return;
-    setBusy("publish"); problem("publish", "");
-    try { const { bot: out } = await send<{ bot: Bot }>("publish", { bot: bot.id }); change(bot.id, (b) => ({ ...b, published: true, takes: { ...b.takes, ...out.takes } })); }
+    setBusy("publish"); problem("publish", ""); setDoors({ safe: false, takes: 0 });
+    try { const { bot: out } = await send<{ bot: Bot }>("publish", { bot: bot.id }, "POST", (s) => setDoors((d) => (s.step === "safe" ? { ...d, safe: true } : { ...d, takes: d.takes + 1 }))); change(bot.id, (b) => ({ ...b, published: true, takes: { ...b.takes, ...out.takes } })); }
     catch (e) { problem("publish", said(e)); }
     setBusy("");
   }
 
   const pick = (p: Bot) => {
-    setBot(p); setProblems({}); setTook(null);
+    setBot(p); setProblems({}); setTook(null); setLost(null);
     requestAnimationFrame(() => (result.current?.querySelector(".stage") ?? result.current)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   };
   const locked = ready || !open;
@@ -204,20 +225,17 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   return (
     <article className="page studio">
       <Kinetic as="h1">Cast a voice</Kinetic>
-      <p className="lead">{open ? "Say who you want to hear. They walk in talking like themselves, tell you five stories, and face judges from fifteen towns across India. Then strangers decide if they believed it." : "These four are ready to perform. Play their stories, then decide if you believe them. New casting is closed right now."}</p>
+      <p className="lead">{open ? "Describe anyone. They walk in, talk like it and tell you five stories. Then strangers decide if they believed it." : "These four are ready to perform. Play their stories, then decide if you believe them. New casting is closed right now."}</p>
 
-      {open && <form className="idea" onSubmit={(e) => { e.preventDefault(); unlock(); if (idea.trim()) void build(idea.trim(), track); }}>
-        <label className="sr" htmlFor="idea">Who&apos;s walking in?</label>
-        <textarea id="idea" rows={2} maxLength={LIMITS.idea} value={idea} placeholder="A Haryanvi gym coach who can&apos;t watch one more bad squat" onChange={(e) => setIdea(e.target.value.replace(/\n/g, " "))}
-          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
+      {open && <form ref={form} className="idea" onSubmit={(e) => { e.preventDefault(); unlock(); if (busy === "write") return; if (idea.trim()) void build(idea.trim(), track); else document.getElementById("idea")?.focus(); }}>
+        <Idea wide id="idea" label="Who do you want to hear?" value={idea} onChange={setIdea} onPick={(i, t) => { setIdea(i); setTrack(t); }} onEnter={() => form.current?.requestSubmit()} />
         <div className="row">
           <label className="pick">Speaks
             <select value={track} onChange={(e) => setTrack(e.target.value as Track)}>{LANGUAGES.map((l) => <option key={l.id} value={l.id}>{l.name}{l.guest ? ", Hindi voice" : ""}</option>)}</select>
           </label>
-          <button className="next" disabled={!idea.trim() || busy === "write"}>Call them in</button>
+          <button className="next" disabled={busy === "write"}>{busy === "write" ? "They\u2019re on their way" : "Call them in"}</button>
         </div>
         <p className="hint">Name a place and they&apos;ll talk like it: Rohtak, Dadar, Madurai, Old Hyderabad, Thrissur.</p>
-        {problems.build && <p className="notice" role="alert">{problems.build}</p>}
       </form>}
 
       {presets.length > 0 && <div className="shelf" role="group" aria-label="Already cast">
@@ -227,7 +245,7 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
       </div>}
 
       <section ref={result} className="made" aria-live="off">
-        {busy === "write" && <div className="green-room"><Rolling>Sarvam 105B is getting them into character</Rolling></div>}
+        {(busy === "write" || lost) && !bot && <div className="green-room"><Cues title={lost ? "They didn\u2019t make it to the stage" : "Backstage"} cues={cast(draft)} at={draft.at} trouble={lost ? problems.build : undefined} {...(lost?.retry === false ? { againText: "Change the idea", again: () => { setIdea(lost.idea); setLost(null); document.getElementById("idea")?.focus(); } } : { again: () => { unlock(); void build(lost!.idea, lost!.track); } })} /></div>}
         {bot && <>
           <Stage key={`${bot.id}/${bot.track}`} bot={bot} eager={fresh === bot.id} judges={`/judges/${bot.id}`} painting={painting} onScene={(n) => { scene.current = n; if (!locked && bot.lines[n]) void paint(bot.id, bot.lines[n]!.delivery); }} waiting={waiting} problems={problems} {...(locked ? {} : { direct: {
             speak: (slot: string) => void speak(bot.id, slot),
@@ -238,8 +256,8 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
             {took !== null && <p className="took">On stage in {Math.max(2, Math.round(took / 1000))} seconds</p>}
           </Stage>
 
-          <Settings key={`${bot.id}/${bot.track}/${bot.prompt}`} bot={bot} locked={locked} busy={busy} onSave={save} onRewrite={rewrite} problem={problems.setup} />
-          <Greetings bot={bot} locked={locked} waiting={waiting} problems={problems} onSpeak={(slot) => speak(bot.id, slot)} />
+          <Settings key={`${bot.id}/${bot.track}/${bot.prompt}`} bot={bot} locked={locked} busy={busy} draft={draft} onSave={save} onRewrite={rewrite} problem={problems.setup} />
+          <Greetings bot={bot} locked={locked} waiting={waiting} problems={problems} translating={hello === "now"} onSpeak={(slot) => speak(bot.id, slot)} onAgain={() => void greet(bot.id).catch((e) => problem("greetings", said(e)))} />
 
           <section className="judge">
             <Kinetic as="h3">{`Would strangers believe ${bot.name}?`}</Kinetic>
@@ -249,7 +267,8 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
               <div className="row"><ShareRow path={`/bot/${bot.id}/test`} text={`${bot.name} is auditioning. Do you believe the voice?`} /></div>
             </> : <>
               <p>Their stories give the feeling away, so listeners first hear them say one neutral sentence three ways. Then they get a story, and one question: did you believe it?</p>
-              <div className="row"><button className="next" disabled={!open || Boolean(busy)} onClick={publish}>{busy === "publish" ? "Opening the doors" : "Let strangers judge"}</button></div>
+              <div className="row"><button className="next" disabled={!open || Boolean(busy)} onClick={publish}>{busy === "publish" ? "Opening the doors" : problems.publish ? "Try again" : "Let strangers judge"}</button></div>
+              {busy === "publish" && <Cues at={doors.safe ? doors.takes >= 3 ? 2 : 1 : 0} cues={[{ id: "safe", text: "Checking it\u2019s fit for a public page" }, { id: "takes", text: "Recording three blind takes", parts: [1, 2, 3].map((n) => ({ name: `Take ${n}`, ink: "var(--ink-black)", done: doors.takes >= n })) }, { id: "open", text: "Opening their page" }]} />}
             </>}
             {problems.publish && <p role="alert">{problems.publish}</p>}
           </section>
@@ -262,8 +281,8 @@ export function Studio({ presets, open, start, recent }: { presets: Bot[]; open:
   );
 }
 
-function Settings({ bot, locked, busy, problem, onSave, onRewrite }: {
-  bot: Bot; locked: boolean; busy: string; problem: string | undefined;
+function Settings({ bot, locked, busy, draft, problem, onSave, onRewrite }: {
+  bot: Bot; locked: boolean; busy: string; draft: Writing; problem: string | undefined;
   onSave: (p: Partial<Pick<Bot, "voice" | "style">>) => void; onRewrite: (prompt: string, track: Track) => void;
 }) {
   const [prompt, setPrompt] = useState(bot.prompt), [track, setTrack] = useState(bot.track), l = language(bot.track)!;
@@ -279,17 +298,17 @@ function Settings({ bot, locked, busy, problem, onSave, onRewrite }: {
         <label className="pick">Language<select value={track} onChange={(e) => setTrack(e.target.value as Track)}>{LANGUAGES.map((x) => <option key={x.id} value={x.id}>{x.name}{x.guest ? ", Hindi voice" : ""}</option>)}</select></label>
         <label className="pick">Voice<select value={bot.voice} disabled={Boolean(busy) || track !== bot.track} onChange={(e) => onSave({ voice: e.target.value })}>{l.voices.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}</select></label>
         <label className="pick">Usual feeling<select value={bot.style} disabled={Boolean(busy)} onChange={(e) => onSave({ style: e.target.value })}>{BHAAV.map((b) => <option key={b.id} value={b.id}>{b.en}</option>)}</select></label>
-        {changed && <button className="next" disabled={Boolean(busy)} onClick={() => onRewrite(prompt.trim(), track)}>{busy === "rewrite" ? "Rewriting" : "Write new stories"}</button>}
-        {busy === "rewrite" && <Rolling>Sarvam 105B is getting them back into character</Rolling>}
+        {changed && <button className="next" disabled={Boolean(busy)} onClick={() => onRewrite(prompt.trim(), track)}>{busy === "rewrite" ? "Rewriting" : problem ? "Try again" : "Write new stories"}</button>}
+        {busy === "rewrite" && <Cues cues={cast(draft)} at={draft.at} />}
         {problem && <p className="notice" role="alert">{problem}</p>}
       </div>
     </div>
   );
 }
 
-export function Greetings({ bot, locked, waiting, problems, onSpeak }: { bot: Bot; locked: boolean; waiting: ReadonlySet<string>; problems: Record<string, string>; onSpeak: (slot: string) => void }) {
+export function Greetings({ bot, locked, waiting, problems, translating, onSpeak, onAgain }: { bot: Bot; locked: boolean; waiting: ReadonlySet<string>; problems: Record<string, string>; translating: boolean; onSpeak: (slot: string) => void; onAgain?: () => void }) {
   const rows = [language(bot.track)!, ...TEN.filter((l) => l.id !== bot.track)];
-  const some = Object.keys(bot.greetings).length > 0;
+  const next = rows.find((l) => l.id !== bot.track && !bot.greetings[l.id]);
   return (
     <section aria-label="Their hello in other languages">
       <h3>The same hello in {TEN.length} languages</h3>
@@ -299,13 +318,13 @@ export function Greetings({ bot, locked, waiting, problems, onSpeak }: { bot: Bo
           const slot = `greet-${l.id}`, text = l.id === bot.track ? bot.greeting : bot.greetings[l.id], take = current(bot, slot);
           return (
             <li key={l.id}>
-              <div><p>{l.name}{borrowed(l, l.id === bot.track ? bot.voice : voiceLike(l, bot.voice).id) ? ", read by a Hindi voice" : ""}</p>{text ? <p className="said" lang={l.code}>{text}</p> : <p className="said faint">{some || locked ? "Not translated" : "Translating"}</p>}{problems[slot] && <p role="alert">{problems[slot]}</p>}</div>
+              <div><p>{l.name}{borrowed(l, l.id === bot.track ? bot.voice : voiceLike(l, bot.voice).id) ? ", read by a Hindi voice" : ""}</p>{text ? <p className="said" lang={l.code}>{text}</p> : <p className="said faint">{translating ? (l.id === next?.id ? <>Mayura is on this one<Pen /></> : "Next in line") : locked || problems.greetings || Object.keys(bot.greetings).length ? "Not translated" : "After the stories"}</p>}{problems[slot] && <p role="alert">{problems[slot]}</p>}</div>
               {take ? <PlayOne key={take.key} clip={take.key} label={`the greeting in ${l.name}`} /> : !locked && text && <button className="play small" disabled={waiting.has(slot)} onClick={() => onSpeak(slot)}>{waiting.has(slot) ? "Speaking" : "Say it"}</button>}
             </li>
           );
         })}
       </ul>
-      {problems.greetings && <p className="notice" role="alert">{problems.greetings}</p>}
+      {problems.greetings && <div className="notice" role="alert"><p>{problems.greetings}</p>{onAgain && <button className="plain-button" onClick={onAgain}>Translate the rest</button>}</div>}
     </section>
   );
 }

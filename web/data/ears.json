@@ -1,0 +1,70 @@
+{
+ "made": "2026-12-28",
+ "voices": [
+  {
+   "key": "eeb450858b7e",
+   "truth": "happy"
+  },
+  {
+   "key": "1e99fdcb61aa",
+   "truth": "sad"
+  },
+  {
+   "key": "64112f2df19b",
+   "truth": "angry"
+  },
+  {
+   "key": "828725b8ae96",
+   "truth": "fear"
+  },
+  {
+   "key": "155493a0f3df",
+   "truth": "confused"
+  },
+  {
+   "key": "2052ccddf544",
+   "truth": "whisper"
+  },
+  {
+   "key": "a6618a7f88ae",
+   "truth": "plain"
+  },
+  {
+   "key": "78c50f5d83a0",
+   "truth": "angry"
+  },
+  {
+   "key": "e672ce77548a",
+   "truth": "sad"
+  },
+  {
+   "key": "140b91985519",
+   "truth": "happy"
+  },
+  {
+   "key": "897c37639768",
+   "truth": "fear"
+  },
+  {
+   "key": "851bf4ea46ea",
+   "truth": "confused"
+  }
+ ],
+ "judges": {
+  "kusum": "fear plain sad happy fear plain angry fear angry plain fear fear",
+  "dard": "sad whisper sad sad fear sad fear sad sad plain fear sad",
+  "shinde": "angry plain plain plain fear sad angry angry angry angry fear plain",
+  "taar": "fear plain plain plain fear sad plain plain plain plain plain plain",
+  "googly": "fear angry confused angry fear angry fear angry angry angry fear happy",
+  "sollmani": "fear plain angry angry fear fear angry angry happy plain fear plain",
+  "nibaran": "fear fear sad plain fear fear angry confused happy angry fear plain",
+  "bimla": "fear confused plain plain fear confused angry happy angry angry fear plain",
+  "balkar": "angry confused happy happy fear fear fear plain happy happy fear happy",
+  "mirchi": "fear plain plain fear fear fear fear plain happy angry fear fear",
+  "kesar": "fear plain happy plain fear fear plain confused happy sad fear sad",
+  "surekha": "fear angry angry angry fear fear fear plain plain angry fear sad",
+  "lallan": "fear angry plain plain fear plain fear plain plain angry fear plain",
+  "srinu": "fear plain happy happy fear happy fear plain happy happy fear plain",
+  "ajji": "fear confused happy plain fear confused fear fear happy happy fear fear"
+ }
+}

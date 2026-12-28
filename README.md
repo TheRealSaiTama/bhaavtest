@@ -27,6 +27,8 @@ Built by Team SaiTama for the Sarvam Year-End Hackathon 2026, Beta Testers track
 | AI judges against human ears: both sides on one scale, feeling by feeling, on `/results` and every published voice | Working, fills up as people answer |
 | Model face-off: one line from the latest model, v4 Flash and v3, with their shapes side by side | Working |
 | [Field report](https://bhaavtest.vercel.app/report): what broke on Sarvam's stack, with a clip for each finding | Working |
+| Ear test result card on [`/friends`](https://bhaavtest.vercel.app/friends): your score, fifteen AI judges on the same voices, and a link to challenge a friend | Working |
+| Live progress: every long wait shows what's done and what's being made, as the server finishes it | Working |
 | Verdict poster: a picture of the judges' toughest line and both scores | Working |
 | Judge lab: 15 AI judges in three benches, each asking and answering back out loud in their own language | Working |
 | 3D voices that move with the sound, and a 3D board of what people heard | Working |
@@ -79,6 +81,16 @@ If there's a Gemini key, an image model then paints the same character: one rest
 The judges are a text model. They read the words, what Saaras wrote down and what we measured, and they can't hear. So their marks sit next to the human votes and never go into the score. What was measured also puts a ceiling on what they can give: lost words cap "believed" at 5, and a flat shout caps "feeling" at 6. The rules are in `web/lib/judges.ts` and the cast is in `web/lib/bench.ts`.
 
 The four ready-made voices have already faced all three benches. Those twelve shows are saved files, so they play with no calls to anyone. We rewrote their lines by hand, and the page says so. The marks are the ones 105B gave each answer. A voice you cast yourself gets a live run that nobody edits.
+
+### You against fifteen AI judges
+
+`/friends` plays everyone the same twelve voices, plus two attention checks. We gave the fifteen AI judges that test too, blind, one voice at a time, with the words, what Saaras wrote down and the meter readings. They averaged 1.7 of 12, which is what guessing gets. That run is `bench/judge_ears.ts`, and every answer is in `web/data/ears.json`.
+
+A result is twelve digits in the address (`/friends/012335623033`): one answer for each voice, and no name. The page, the picture and the preview on X are all worked out from those digits, so nothing about a visitor is stored for it (`web/lib/friends.ts`).
+
+### Nobody waits in silence
+
+Casting, judging, translating and publishing send a line to the browser each time a step is really finished, and 105B's answers are read while they're being written. So a tick next to a story or a judge means that part exists. If the server says nothing for 25 seconds, the page stops waiting and offers another try (`web/lib/staged.ts`, `web/components/Cues.tsx`).
 
 ### AI judges against human ears
 
@@ -164,9 +176,12 @@ These are the Windows commands. On macOS or Linux, use `.venv/bin/python bench/r
 
 Each response is saved in `bench/cache`, so running a command again only pays for new clips. When a run ends, the clips are levelled and written to `web/public/a`, with their details in `web/data/manifest.json`. Their file names say nothing about the emotion, so nobody can peek.
 
-Two more steps use other Sarvam products. Both show what they would do until you add `--go`.
+Three more steps use other Sarvam products. All of them show what they would do until you add `--go`.
 
 ```powershell
+# the fifteen AI judges take the /friends test (needs Node 22 and ffmpeg)
+node --experimental-strip-types bench/judge_ears.ts --go
+
 # Mayura puts the neutral line into nine more languages (bench/suites/india.yaml)
 .venv\Scripts\python bench\translate.py --go
 

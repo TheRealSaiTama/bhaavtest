@@ -33,6 +33,20 @@ export async function answer(work: () => Promise<object | Response>): Promise<Re
     return Response.json(body, { status });
   }
 }
+export type Tell = (row: { step: string; [more: string]: unknown }) => void;
+const TYPE = { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store, no-transform" };
+/** For work people wait for. Every step is sent the moment it's really done, and the answer comes last. Set cookies before this, because the page has already begun by then. */
+export function staged(work: (tell: Tell) => Promise<object>): Response {
+  const write = new TextEncoder();
+  return new Response(new ReadableStream({
+    async start(to) {
+      let open = true; // a visitor may leave halfway, and the work is still finished and saved
+      const row = (o: object) => { if (open) try { to.enqueue(write.encode(`${JSON.stringify(o)}\n`)); } catch { open = false; } };
+      try { row({ done: await work(row) }); } catch (e) { const { status, ...said } = explain(e); row({ ...said, retry: status >= 500 }); }
+      if (open) try { to.close(); } catch { /* they left */ }
+    },
+  }), { headers: TYPE });
+}
 /** What a visitor may know about something that went wrong. */
 export function explain(e: unknown): { error: string; why?: string; status: number } {
   if (e instanceof Bad) return { error: e.message, status: 400 };

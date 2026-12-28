@@ -5,6 +5,7 @@ import { unlock } from "@/lib/player";
 import { MODEL_NAMES, movement, type StudioModel, type Take } from "@/lib/studio";
 import { bhaav } from "@/lib/types";
 import type { DeckState } from "@/lib/useDeck";
+import { Cues } from "./Cues";
 import { PlayIcon, StopIcon } from "./Icon";
 import { Voice3D } from "./Voice3D";
 
@@ -13,7 +14,7 @@ export const SHORT: Record<StudioModel, string> = { latest: "Latest", flash: "v4
 export const flip = (deck: DeckState, i: number) => { unlock(); if (deck.playing && deck.active === i) deck.stop(); else if (deck.playing) deck.select(i); else deck.play(i); };
 
 /** Three models read one line. They share a scale, so a longer or taller shape really is longer or higher. */
-export function FaceOff({ takes, deck, usual, seconds, delivery, record, waiting }: { takes: Take[]; deck: DeckState; usual: number | null; seconds: number; delivery: string; /** Live characters only. */ record?: (() => void) | undefined; waiting: boolean }) {
+export function FaceOff({ takes, deck, usual, seconds, delivery, record, waiting, recording }: { takes: Take[]; deck: DeckState; usual: number | null; seconds: number; delivery: string; /** Live characters only. */ record?: (() => void) | undefined; waiting: boolean; /** Flash, then v3. */ recording: boolean[] }) {
   const lanes = takes.map((t, i) => { const c = deck.clips?.[i], m = c && movement(c.trace.pitch, t.seconds, t.text); return { t, i, c, pitch: m?.semitones ?? null, pace: m?.pace ?? null, loud: c ? swing(c.trace) : null }; });
   const widest = Math.max(...lanes.map((l) => l.pitch ?? 0)), loudest = Math.max(...lanes.map((l) => l.loud ?? 0));
   if (takes.length < 2 && !record && !waiting) return null;
@@ -40,6 +41,7 @@ export function FaceOff({ takes, deck, usual, seconds, delivery, record, waiting
           );
         })}
       </ul> : <div className="row">{record && <button className="next" onClick={record} disabled={waiting}>{waiting ? "Recording Flash and v3" : "Bring in Flash and v3"}</button>}<p className="note">It records this one line twice more. A live voice gets about two face-offs.</p></div>}
+      {waiting && <div className="row"><Cues at={0} cues={[{ id: "both", text: "Recording the same line twice more", parts: [{ name: "Bulbul v4 Flash", ink: "#858c89", done: !recording[0] }, { name: "Bulbul v3", ink: "#858c89", done: !recording[1] }] }]} /></div>}
       {takes.length > 1 && deck.clips && <p className="note">A lamp marks the widest swing. More movement isn&apos;t always better acting, so trust your ears first.</p>}
     </section>
   );

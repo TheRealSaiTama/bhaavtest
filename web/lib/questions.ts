@@ -108,12 +108,18 @@ export class Bank {
     return c ? keyOf(c) : null;
   }
 
+  /** The twelve voices on /friends, always in this order. Result links count on it. */
+  friends(): string[] {
+    return TOGETHER.flatMap(([line, delivery]) => {
+      const c = this.clips.find((x) => this.canGuess(x) && x.model === "latest" && x.line === line && x.delivery === delivery && x.take === 1);
+      return c ? [keyOf(c)] : [];
+    });
+  }
+
   /** The same voices for everyone who opens it, in a different order each time, so answers pile up on a few clips. */
   together(random = Math.random): Question[] {
     const ask = (c: Clip): Question => ({ q: keyOf(c), kind: "guess", clips: [keyOf(c)] });
-    const voices = TOGETHER.flatMap(([line, delivery]) =>
-      this.clips.find((c) => this.canGuess(c) && c.model === "latest" && c.line === line && c.delivery === delivery && c.take === 1) ?? []);
-    const round = shuffle(voices, random).map(ask);
+    const round = shuffle(this.friends().map((k) => this.byKey.get(k)!), random).map(ask);
     const checks = (["hi", "en"] as const).flatMap((t) => this.clips.find((c) => c.suite === "checks" && c.track === t) ?? []);
     checks.forEach((c, i) => { if (round.length >= 4) round.splice(i === 0 ? 3 : round.length - 2, 0, ask(c)); });
     return round;

@@ -11,7 +11,10 @@ import { BHAAV, bhaav, bhaavName, toDo, TRACKS, USUAL, type Question, type Revea
 import { useDeck } from "@/lib/useDeck";
 import { PlayIcon, StopIcon } from "./Icon";
 
+import type { Result } from "@/lib/friends";
+import { Pen } from "./Cues";
 import { Kinetic } from "./Kinetic";
+import type { ResultCard } from "./ResultCard";
 import { Said } from "./Said";
 import { CopyLink, ShareRow } from "./Share";
 import { Voice3D } from "./Voice3D";
@@ -25,17 +28,19 @@ const PEEK = 24; // --peek in globals.css
 const buzz = (ms: number) => { try { navigator.vibrate?.(ms); } catch { /* not every phone allows it */ } };
 
 async function fetchRound(tracks: Track[]): Promise<Question[]> {
-  const r = await fetch(`/api/round?tracks=${tracks.join(",")}`);
+  const r = await fetch(`/api/round?tracks=${tracks.join(",")}`, { signal: AbortSignal.timeout(12_000) });
   const { questions } = (await r.json()) as { questions: Question[] };
   if (!r.ok || !questions.length) throw new Error("no round");
   return questions;
 }
 
 /** The whole game: paper, one voice you can turn, seven inks, and the truth. */
-export function Machine({ questions, available, speaks, source, sample, title, back, aside }: {
+export function Machine({ questions, available, speaks, source, sample, title, intro, back, aside, friends }: {
   /** `available` is what the picker offers. Leave it empty when everyone should hear the same round. */
   questions: Question[]; available: Track[]; speaks: Track[]; source: "arena" | "link" | "bot"; sample?: { key: string; delivery: string };
-  title?: string;
+  title?: string; intro?: string;
+  /** Everyone hears the same twelve voices and gets a result card. `rival` is the score they were sent. */
+  friends?: { rival: number | null };
   /** Where a studio voice's results live. */
   back?: string;
   /** Shares the first screen, then slides away once a voice plays. */
@@ -51,6 +56,7 @@ export function Machine({ questions, available, speaks, source, sample, title, b
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const [problem, setProblem] = useState<"" | "vote" | "round">("");
   const [waiting, setWaiting] = useState(false);
+  const [slow, setSlow] = useState(false), [card, setCard] = useState<{ r: Result; View: typeof ResultCard } | "failed" | null>(null), together = Boolean(friends) && from === source && round === questions;
   const [opened, setOpened] = useState(true); // false once the printed headline has served its purpose
 
   const box = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), printed = useRef<HTMLDivElement>(null), names = useRef<HTMLDivElement>(null);
@@ -130,8 +136,9 @@ export function Machine({ questions, available, speaks, source, sample, title, b
     if (!question || !ready || (answer && problem !== "vote")) return;
     setAnswer(choice); setProblem("");
     buzz(12);
+    const late = setTimeout(() => setSlow(true), 1200);
     try {
-      const r = await fetch("/api/vote", { method: "POST", headers: { "Content-Type": "application/json" },
+      const r = await fetch("/api/vote", { method: "POST", signal: AbortSignal.timeout(12_000), headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ q: question.q, answer: choice, source: from, ms: performance.now() - began.current }) });
       if (!r.ok) throw new Error(String(r.status));
       const seen = (await r.json()) as Reveal;
@@ -141,6 +148,7 @@ export function Machine({ questions, available, speaks, source, sample, title, b
     } catch {
       setProblem("vote");
     }
+    clearTimeout(late); setSlow(false);
   }
 
   // The truth floods the band from the key that was right.
@@ -230,7 +238,14 @@ export function Machine({ questions, available, speaks, source, sample, title, b
     const watch = new ResizeObserver(place);
     watch.observe(box.current!);
     return () => watch.disconnect();
-  }, [done, scored]);
+  }, [done, scored, card]);
+
+  // The answers to all twelve voices only reach the browser once all twelve have been given.
+  const finish = useCallback(() => {
+    setCard(null);
+    Promise.all([import("@/lib/friends"), import("./ResultCard")]).then(([{ encode, readResult }, { ResultCard: View }]) => { const code = encode(new Map(answers.map((a) => [a.question.q, a.answer]))); const r = code && readResult(code); setCard(r ? { r, View } : "failed"); }, () => setCard("failed"));
+  }, [answers]);
+  useEffect(() => { if (done && together) finish(); }, [done, together, finish]);
 
   const text = `I heard ${right} of ${scored.length} feelings right in these voices. Can you beat me?`;
   async function share() {
@@ -258,7 +273,7 @@ export function Machine({ questions, available, speaks, source, sample, title, b
 
       {opened && <div className="printed" ref={printed} inert={!idle}>
         <Kinetic as="h1">{title ? title : source === "link" ? (questions[0]?.kind === "who" ? "Which one is the human?" : "What is this voice feeling?") : "Did humans hear it?"}</Kinetic>
-        <p>{who ? "One of these voices is a person. The other is an AI." : back ? "An AI is up for the part. Hear three blind takes and one scene, and say what you felt." : "An AI was told to act one feeling. Play it and say what you hear."}</p>
+        <p>{intro ? intro : who ? "One of these voices is a person. The other is an AI." : back ? "An AI is up for the part. Hear three blind takes and one scene, and say what you felt." : "An AI was told to act one feeling. Play it and say what you hear."}</p>
         <div className="row">
           {(question?.clips ?? [""]).map((c, i, all) => (
             <button key={c || i} className="play" disabled={!deck.clips} onClick={() => play(i)}><PlayIcon />{all.length > 1 ? `Play voice ${i + 1}` : "Play the voice"}</button>
@@ -308,6 +323,7 @@ export function Machine({ questions, available, speaks, source, sample, title, b
             <button key={b.id} data-key={b.id} className="slab" disabled={!ready || Boolean(answer && problem !== "vote")} aria-pressed={answer === b.id} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties}
               onPointerDown={() => buzz(6)} onClick={() => choose(b.id)}><span>{b.en}</span><span lang="hi">{b.hi}</span></button>
           ))}
+          {slow && !reveal && <p className="alert" role="status">Saving your answer <Pen /></p>}
           {problem === "vote" && <p className="alert" role="alert">Your answer didn&apos;t go through. Check your connection, then press it again.</p>}
         </div>
       )}
@@ -318,7 +334,7 @@ export function Machine({ questions, available, speaks, source, sample, title, b
           <Truth reveal={reveal} answer={answer!} question={question} />
           {!reveal.check && !sold && <Flags key={question.q} q={question.q} words={reveal.words} />}
           <div className="go">
-            <button className="next" onClick={next} disabled={waiting}>{lastOfLink ? "Play a full round" : at + 1 < round.length ? "Next voice" : back ? "Hear the verdict" : "See your sheet"}</button>
+            <button className="next" onClick={next} disabled={waiting}>{lastOfLink ? "Play a full round" : at + 1 < round.length ? "Next voice" : back ? "Hear the verdict" : together ? "See your result" : "See your sheet"}</button>
             {problem === "round" && <p role="alert">The next round didn&apos;t load. Try again.</p>}
           </div>
         </div>
@@ -326,6 +342,9 @@ export function Machine({ questions, available, speaks, source, sample, title, b
 
       {done && (
         <>
+          {together && card && card !== "failed" && <card.View r={card.r} rival={friends!.rival} again={() => void another()} waiting={waiting} trouble={problem === "round"} />}
+          {together && card === "failed" && <div className="score"><Kinetic>{`You heard ${right} of ${scored.length}`}</Kinetic><p>Your result card didn&apos;t load.</p><div className="row"><button className="next" onClick={finish}>Try again</button></div></div>}
+          {together && card && card !== "failed" && <h2 className="sheet-title">The twelve voices, as you heard them</h2>}
           <ol className="sheet" ref={sheet}>
             {scored.map((a) => (
               <li key={a.question.q}>
@@ -335,7 +354,7 @@ export function Machine({ questions, available, speaks, source, sample, title, b
               </li>
             ))}
           </ol>
-          <div className="score" ref={panel}>
+          {!together && <div className="score" ref={panel}>
             <Kinetic>{`You heard ${right} of ${scored.length}`}</Kinetic>
             {believed && <p className="belief-said">And you believed the character: <strong>{BELIEF[Number(believed) - 1]!.toLowerCase()}</strong>.</p>}
             <div className="row">
@@ -343,13 +362,13 @@ export function Machine({ questions, available, speaks, source, sample, title, b
               <ShareRow path={from === "bot" && back ? `${back}/test` : `/score/${right}-${scored.length}`} text={text} />
             </div>
             <div className="row">
-              <button className="plain-button" onClick={another} disabled={waiting}>{from === "bot" ? "Play the full test" : "Play another round"}</button>
+              <button className="plain-button" onClick={another} disabled={waiting}>{waiting ? "Shuffling new voices" : from === "bot" ? "Play the full test" : "Play another round"}</button>
               <Link className="plain-button" href="/results">See the results</Link>
             </div>
             {others.of >= 5 && <p>Other listeners were right {others.right} of {others.of} times on these voices.</p>}
             {!scored.some((a) => a.reveal.saved) && <p>These answers weren&apos;t saved, because this site isn&apos;t collecting results yet.</p>}
             {problem === "round" && <p role="alert">The next round didn&apos;t load. Try again.</p>}
-          </div>
+          </div>}
         </>
       )}
       <noscript><p className="alert">BhaavTest plays and draws voices in your browser, so it needs JavaScript.</p></noscript>

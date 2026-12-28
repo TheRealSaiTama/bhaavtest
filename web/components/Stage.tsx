@@ -11,7 +11,7 @@ import { useDeck } from "@/lib/useDeck";
 import { Face } from "./Face";
 import { FaceOff, flip, SHORT } from "./FaceOff";
 import { AgainIcon, PlayIcon, StopIcon } from "./Icon";
-import { Mark } from "./Mark";
+import { Cues, Pen } from "./Cues";
 import { Said } from "./Said";
 import { Slam } from "./Shutter";
 import { Voice3D } from "./Voice3D";
@@ -19,14 +19,11 @@ import { Voice3D } from "./Voice3D";
 const WASH = "#eef0ed";
 const buzz = (ms: number) => { try { navigator.vibrate?.(ms); } catch { /* not every phone allows it */ } };
 
-/** The disc rolls while Sarvam works. */
-export const Rolling = ({ children }: { children: React.ReactNode }) => <p className="rolling" role="status"><Mark size={30} />{children}</p>;
-
 /** One character, five stories, one face and one big voice. Press a story and they perform it. */
-export function Stage({ bot: given, children, waiting, problems = {}, direct, eager = false, onScene, judges, painting = false }: {
+export function Stage({ bot: given, children, waiting, problems = {}, direct, eager = false, onScene, judges, painting = "" }: {
   bot: Bot;
   /** Where the five judges sit. */
-  judges?: string | undefined; painting?: boolean;
+  judges?: string | undefined; /** What the painter is doing right now. */ painting?: string;
   /** Who they are, printed over the stage. */
   children?: React.ReactNode;
   /** Just cast, so the first scene plays by itself. */
@@ -47,7 +44,7 @@ export function Stage({ bot: given, children, waiting, problems = {}, direct, ea
   const takes = useMemo(() => slots.flatMap((s) => current(bot, s) ?? []), [bot, i]); // eslint-disable-line react-hooks/exhaustive-deps
   const deck = useDeck(useMemo(() => takes.map((t) => t.key), [takes])), take: Take | undefined = takes[deck.active] ?? takes[0], clip = deck.clips?.[deck.active];
   const usual = useMemo(() => (deck.clips && deck.clips.length > 1 ? sharedPitch(deck.clips.map((c) => c.trace)) : null), [deck.clips]);
-  const seconds = Math.max(1, ...takes.map((t) => t.seconds)), speaking = waiting?.has(slots[0]!), comparing = slots.slice(1).some((s) => waiting?.has(s));
+  const seconds = Math.max(1, ...takes.map((t) => t.seconds)), speaking = waiting?.has(slots[0]!), comparing = slots.slice(1).some((s) => waiting?.has(s)), rewriting = waiting?.has(`story-${i}`);
   const feeling = !take || take.model === "latest" ? line.delivery : "plain", how = clip && take && movement(clip.trace.pitch, take.seconds, take.text);
 
   // A chosen scene plays the moment it can. Until then `asked` shows that the press was heard.
@@ -87,14 +84,15 @@ export function Stage({ bot: given, children, waiting, problems = {}, direct, ea
       <div className="theatre">
       <div className="stage-top"><div>{children}</div>{judges && <Slam href={judges}>Test with the Judge Panel</Slam>}</div>
       <div className="stage-floor">
-        <div className="stage-face"><Face look={look} portrait={bot.portrait} feeling={feeling as Bhaav} mode={deck.playing ? "sound" : "still"} label={`${bot.name}'s face`} />{painting && !bot.portrait && <p className="painting" role="status">Painting their portrait</p>}</div>
+        <div className="stage-face"><Face look={look} portrait={bot.portrait} feeling={feeling as Bhaav} mode={deck.playing ? "sound" : "still"} label={`${bot.name}'s face`} />{painting && !bot.portrait && <p className="painting" role="status">{painting}<Pen /></p>}</div>
         <Voice3D clip={clip} feeling={feeling} color={take && take.model !== "latest" ? "#858c89" : undefined} ground={WASH} usual={usual} seconds={takes.length > 1 ? seconds : undefined} deck={deck} index={deck.active} />
         {takes.length > 1 && <div className="flip" role="group" aria-label="Which model performs it">{takes.map((t, n) => <button key={t.model} aria-pressed={deck.active === n} aria-label={MODEL_NAMES[t.model]} disabled={!deck.clips} onClick={() => flip(deck, n)}>{SHORT[t.model]}</button>)}</div>}
         <div className="stage-line">
           <Said text={line.text} lang={l.code} clip={clip} deck={deck} missed={missed} />
           {line.en && <p className="subtitle">{line.en}</p>}
         </div>
-        {(speaking || comparing) && <Rolling>{speaking ? "Recording this story" : "Recording the older models"}</Rolling>}
+        {(speaking || rewriting) && <Cues className="on-stage" at={rewriting ? 0 : 1} cues={[{ id: "write", text: rewriting ? "Writing a new story" : "Story written" }, { id: "say", text: `Recording ${bot.name}` }, { id: "play", text: "Plays by itself" }]} />}
+        {trouble && !speaking && !rewriting && direct && !take && <Cues className="on-stage" at={1} cues={[{ id: "write", text: "Story written" }, { id: "say", text: "The recording didn\u2019t come through" }]} trouble={trouble} again={() => press(i)} />}
         {deck.failed && <button className="plain-button" onClick={deck.retry}>The audio didn&apos;t load. Try again</button>}
       </div>
 
@@ -104,7 +102,7 @@ export function Stage({ bot: given, children, waiting, problems = {}, direct, ea
           return (
             <div key={n} className="key-cell" data-on={on || undefined} style={{ "--ink": b.ink, "--on": b.text } as React.CSSProperties}>
             <button className="key" aria-pressed={on} aria-busy={busy || undefined} disabled={!current(bot, `line-${n}`) && !direct} onPointerDown={() => buzz(6)} onClick={() => press(n)}>
-              <span className="key-icon">{busy ? <span className="rolling"><Mark size={24} /></span> : on && deck.playing ? <StopIcon /> : <PlayIcon />}</span><strong>{b.en}</strong><span>{busy ? (writing ? "Writing a new one" : on ? "Plays when ready" : "Recording") : k.name}</span>
+              <span className="key-icon">{busy ? <Pen /> : on && deck.playing ? <StopIcon /> : <PlayIcon />}</span><strong>{b.en}</strong><span>{busy ? (writing ? "Writing a new one" : on ? "Plays when ready" : "Recording") : k.name}</span>
             </button>
             {can && <button className="again" disabled={Boolean(waiting?.has(`story-${n}`) || waiting?.has(`line-${n}`))} onClick={() => retell(n)}><AgainIcon />New story<span className="sr">, {b.en}</span></button>}
             </div>
@@ -113,7 +111,7 @@ export function Stage({ bot: given, children, waiting, problems = {}, direct, ea
       </div>
       </div>
 
-      <FaceOff takes={takes} deck={deck} usual={usual} seconds={seconds} delivery={line.delivery} waiting={comparing} record={direct && take ? () => slots.slice(1).filter((s) => !current(bot, s)).forEach(direct.speak) : undefined} />
+      <FaceOff takes={takes} deck={deck} usual={usual} seconds={seconds} delivery={line.delivery} waiting={comparing} recording={slots.slice(1).map((s) => Boolean(waiting?.has(s)))} record={direct && take ? () => slots.slice(1).filter((s) => !current(bot, s)).forEach(direct.speak) : undefined} />
 
       <div className="wings">
         <div className="wing">
